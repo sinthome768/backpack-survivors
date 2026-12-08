@@ -370,9 +370,24 @@ public partial class Main
         _refreshShop.EmitSignal(BaseButton.SignalName.Pressed);
         Check(_gold == beforeRefresh - ShopStock.RefreshCost, "A regular refresh must charge the displayed price");
         ShowWaveSummary(15, 3);
-        Check(_rewardTitle.Text == "第 2 波已守住" && _summary.GetNode<Label>("Science").Text == "+3 科研点" &&
-            _summary.GetNode<Label>("GoldLabel").Text == UiText.Ore && _summary.GetNode<Label>("Gold").Text == "+15",
-            "Chinese settlement must localize the wave title and numeric rewards");
+        Check(_rewardTitle.Text == "第 2 波已守住" && _summary.GetNode<Label>("Science").Text == "+3" &&
+            _summary.GetNode<Label>("Gold").Text == "+15" && _summary.GetNode<Label>("Experience").Text == $"+{_waveExperience}" &&
+            !_summary.GetNode<Control>("SoulProgress").Visible,
+            "Chinese settlement must localize the title and display numeric rewards beside the icons");
+        foreach (var (name, english, chinese) in new[]
+        {
+            ("KillsIcon", "Enemies defeated", "击杀数"),
+            ("ExperienceIcon", "Experience", "经验"),
+            ("GoldIcon", "Ore", "矿石"),
+            ("ScienceIcon", "Research points", "科研点"),
+            ("HealthIcon", "Hull integrity", "基地生命"),
+        })
+        {
+            var icon = _summary.GetNode<TextureRect>(name);
+            Check(icon.Texture.GetSize() == new Vector2(16, 16) && icon.MouseFilter != Control.MouseFilterEnum.Ignore &&
+                icon.TooltipText == english && icon.Atr(icon.TooltipText) == chinese,
+                "The reward icon must expose a localized tooltip: " + name);
+        }
         await WaitForPage();
 
         async Task VerifyResearchDescriptions()

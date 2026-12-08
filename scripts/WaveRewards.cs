@@ -88,12 +88,11 @@ public partial class Main
         _rewardTitle.Text = endless > 0 ? UiText.Format("Endless {0} cleared", endless)
             : UiText.Format("Wave {0} cleared", _wave + 1);
         _summary.GetNode<Label>("Kills").Text = _waveKills.ToString();
-        _summary.GetNode<Label>("Experience").Text = UiText.Format("+{0} XP", _waveExperience);
+        _summary.GetNode<Label>("Experience").Text = $"+{_waveExperience}";
         _summary.GetNode<Label>("Gold").Text = $"+{gold}";
-        _summary.GetNode<Label>("Science").Text = UiText.Format("+{0} RP", science);
-        var soulBalance = _summary.GetNode<Label>("Souls");
-        soulBalance.Visible = _druid;
-        soulBalance.Text = UiText.Format("{0}/{1} souls", _souls, SoulsPerPoint);
+        _summary.GetNode<Label>("Science").Text = $"+{science}";
+        _summary.GetNode<Control>("SoulProgress").Visible = _druid;
+        _summary.GetNode<Label>("SoulProgress/Souls").Text = $"{_souls}/{SoulsPerPoint}";
         _summary.GetNode<Label>("Health").Text = $"{_health}/{MaxHealth}";
         _continue.Text = _wave == Balance.Waves.Length - 1 ? "Continue" :
             _pendingRewards > 0 ? UiText.Format("Level up ({0})", _pendingRewards) : "Enter shop";

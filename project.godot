@@ -33,3 +33,7 @@ theme/custom_font="res://assets/fonts/InterfaceFont.tres"
 [internationalization]
 
 locale/translations=PackedStringArray("res://assets/localization/zh_CN.po")
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

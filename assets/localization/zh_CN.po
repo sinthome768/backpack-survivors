@@ -549,8 +549,14 @@ msgstr "击杀数"
 msgid "Experience"
 msgstr "经验"
 
+msgid "Ore"
+msgstr "矿石"
+
 msgid "Research points"
 msgstr "科研点"
+
+msgid "Souls"
+msgstr "灵魂"
 
 msgid "Hull integrity"
 msgstr "基地生命"

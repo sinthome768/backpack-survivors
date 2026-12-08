@@ -918,8 +918,8 @@ public partial class Main : Control
             button.Disabled = !_researchPanel.Visible || !IsStudyAvailable(tech);
 
             button.ThemeTypeVariation = owned ? "ResearchActive" : "ResearchIdle";
-            if (tech == Tech.Locks)
-                button.GetNode<Node2D>("Padlock").Modulate = button.GetThemeColor(button.Disabled ? "icon_disabled_color" : "icon_normal_color");
+            if (tech == Tech.Locks && button.GetNodeOrNull<Node2D>("Padlock") is { } padlock)
+                padlock.Modulate = button.GetThemeColor(button.Disabled ? "icon_disabled_color" : "icon_normal_color");
             button.Modulate = excluded ? new Color(0.40f, 0.39f, 0.38f) :
                 !reachable ? new Color(0.72f, 0.71f, 0.69f) : Colors.White;
         }

@@ -6,6 +6,12 @@
 [ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/simple.png" id="border"]
 
 [ext_resource type="PackedScene" path="res://scenes/EquippedGrid.tscn" id="board"]
+[ext_resource type="Texture2D" path="res://assets/ui/wave-rewards/kills.svg" id="kills_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wave-rewards/experience.svg" id="experience_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wave-rewards/ore.svg" id="ore_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wave-rewards/research.svg" id="research_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wave-rewards/health.svg" id="health_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wave-rewards/souls.svg" id="souls_icon"]
 
 [sub_resource type="StyleBoxTexture" id="Frame"]
 texture = ExtResource("border")
@@ -65,21 +71,21 @@ offset_right = 960.0
 offset_bottom = 606.0
 
 
-[node name="KillsLabel" type="Label" parent="Summary"]
-offset_left = 42.0
-offset_top = 12.0
-offset_right = 390.0
-offset_bottom = 58.0
-theme_override_font_sizes/font_size = 26
-text = "Enemies defeated"
-horizontal_alignment = 0
-vertical_alignment = 1
-
+[node name="KillsIcon" type="TextureRect" parent="Summary"]
+offset_left = 164.0
+offset_top = 19.0
+offset_right = 196.0
+offset_bottom = 51.0
+tooltip_text = "Enemies defeated"
+mouse_filter = 1
+texture = ExtResource("kills_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Kills" type="Label" parent="Summary"]
-offset_left = 398.0
+offset_left = 278.0
 offset_top = 12.0
-offset_right = 594.0
+offset_right = 474.0
 offset_bottom = 58.0
 theme_override_font_sizes/font_size = 30
 text = ""
@@ -87,21 +93,21 @@ horizontal_alignment = 2
 vertical_alignment = 1
 theme_override_colors/font_color = Color(1, 0.78, 0.43, 1)
 
-[node name="ExperienceLabel" type="Label" parent="Summary"]
-offset_left = 42.0
-offset_top = 62.0
-offset_right = 390.0
-offset_bottom = 108.0
-theme_override_font_sizes/font_size = 26
-text = "Experience"
-horizontal_alignment = 0
-vertical_alignment = 1
-
+[node name="ExperienceIcon" type="TextureRect" parent="Summary"]
+offset_left = 164.0
+offset_top = 69.0
+offset_right = 196.0
+offset_bottom = 101.0
+tooltip_text = "Experience"
+mouse_filter = 1
+texture = ExtResource("experience_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Experience" type="Label" parent="Summary"]
-offset_left = 398.0
+offset_left = 278.0
 offset_top = 62.0
-offset_right = 594.0
+offset_right = 474.0
 offset_bottom = 108.0
 theme_override_font_sizes/font_size = 30
 text = ""
@@ -109,21 +115,21 @@ horizontal_alignment = 2
 vertical_alignment = 1
 theme_override_colors/font_color = Color(1, 0.78, 0.43, 1)
 
-[node name="GoldLabel" type="Label" parent="Summary"]
-offset_left = 42.0
-offset_top = 112.0
-offset_right = 390.0
-offset_bottom = 158.0
-theme_override_font_sizes/font_size = 26
-text = ""
-horizontal_alignment = 0
-vertical_alignment = 1
-
+[node name="GoldIcon" type="TextureRect" parent="Summary"]
+offset_left = 164.0
+offset_top = 119.0
+offset_right = 196.0
+offset_bottom = 151.0
+tooltip_text = "Ore"
+mouse_filter = 1
+texture = ExtResource("ore_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Gold" type="Label" parent="Summary"]
-offset_left = 398.0
+offset_left = 278.0
 offset_top = 112.0
-offset_right = 594.0
+offset_right = 474.0
 offset_bottom = 158.0
 theme_override_font_sizes/font_size = 30
 text = ""
@@ -131,32 +137,47 @@ horizontal_alignment = 2
 vertical_alignment = 1
 theme_override_colors/font_color = Color(1, 0.78, 0.43, 1)
 
-[node name="ScienceLabel" type="Label" parent="Summary"]
-offset_left = 42.0
-offset_top = 162.0
-offset_right = 390.0
-offset_bottom = 208.0
-theme_override_font_sizes/font_size = 26
-text = "Research points"
-horizontal_alignment = 0
-vertical_alignment = 1
+[node name="ScienceIcon" type="TextureRect" parent="Summary"]
+offset_left = 164.0
+offset_top = 169.0
+offset_right = 196.0
+offset_bottom = 201.0
+tooltip_text = "Research points"
+mouse_filter = 1
+texture = ExtResource("research_icon")
+expand_mode = 1
+stretch_mode = 5
 
-
-[node name="Souls" type="Label" parent="Summary"]
+[node name="SoulProgress" type="HBoxContainer" parent="Summary"]
 visible = false
-offset_left = 249.0
+offset_left = 270.0
 offset_top = 162.0
-offset_right = 414.0
+offset_right = 360.0
 offset_bottom = 208.0
+tooltip_text = "Souls"
+mouse_filter = 1
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Summary/SoulProgress"]
+self_modulate = Color(0.66, 0.86, 0.78, 1)
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("souls_icon")
+stretch_mode = 5
+
+[node name="Souls" type="Label" parent="Summary/SoulProgress"]
+layout_mode = 2
 theme_override_font_sizes/font_size = 19
 theme_override_colors/font_color = Color(0.66, 0.86, 0.78, 1)
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Science" type="Label" parent="Summary"]
-offset_left = 398.0
+offset_left = 278.0
 offset_top = 162.0
-offset_right = 594.0
+offset_right = 474.0
 offset_bottom = 208.0
 theme_override_font_sizes/font_size = 30
 text = ""
@@ -164,21 +185,21 @@ horizontal_alignment = 2
 vertical_alignment = 1
 theme_override_colors/font_color = Color(1, 0.78, 0.43, 1)
 
-[node name="HealthLabel" type="Label" parent="Summary"]
-offset_left = 42.0
-offset_top = 212.0
-offset_right = 390.0
-offset_bottom = 258.0
-theme_override_font_sizes/font_size = 26
-text = "Hull integrity"
-horizontal_alignment = 0
-vertical_alignment = 1
-
+[node name="HealthIcon" type="TextureRect" parent="Summary"]
+offset_left = 164.0
+offset_top = 219.0
+offset_right = 196.0
+offset_bottom = 251.0
+tooltip_text = "Hull integrity"
+mouse_filter = 1
+texture = ExtResource("health_icon")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Health" type="Label" parent="Summary"]
-offset_left = 398.0
+offset_left = 278.0
 offset_top = 212.0
-offset_right = 594.0
+offset_right = 474.0
 offset_bottom = 258.0
 theme_override_font_sizes/font_size = 30
 text = ""

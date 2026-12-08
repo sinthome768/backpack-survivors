@@ -157,7 +157,7 @@ public partial class Main
         Check(_souls == 0 && _waveSoulResearch == 1, "18 souls yield exactly one RP including carry");
         FinishWave(true);
         await WaitForUi();
-        Check(_summary.GetNode<Label>("Souls").Text.Contains("0/18"), "settlement uses the 18-soul threshold");
+        Check(_summary.GetNode<Label>("SoulProgress/Souls").Text == "0/18", "settlement uses the 18-soul threshold");
         _research.Reset(false);
         Check(_research.Catalog.ContainsKey(Tech.Salvage) && _research.Catalog.ContainsKey(Tech.Mining) &&
             _research.Catalog.ContainsKey(Tech.Grant) && !_research.Catalog.ContainsKey(Tech.TotemResonance) &&

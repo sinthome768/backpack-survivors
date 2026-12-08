@@ -174,4 +174,5 @@ RetroPrimary/colors/font_color = Color(1, 0.72, 0.29, 1)
 RetroPrimary/styles/hover = SubResource("PrimaryHover")
 RetroPrimary/styles/normal = SubResource("Primary")
 TooltipLabel/colors/font_color = Color(0.92, 0.9, 0.85, 1)
+TooltipLabel/font_sizes/font_size = 20
 TooltipPanel/styles/panel = SubResource("Tooltip")

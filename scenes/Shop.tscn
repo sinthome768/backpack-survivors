@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/sap-chalice.svg" id="dr_sap-chalice"]
 [ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/raven-totem.svg" id="dr_raven-totem"]
 [ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/hunt-mark.svg" id="dr_hunt-mark"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-shop-voucher.svg" id="dr_voucher"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-stock-lock.svg" id="dr_stock_lock"]
 [ext_resource type="PackedScene" path="res://scenes/BalanceReadout.tscn" id="balance_readout"]
 
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
@@ -648,7 +650,7 @@ offset_left = 432.0
 offset_top = 145.0
 offset_right = 496.0
 offset_bottom = 209.0
-icon = ExtResource("tome")
+icon = ExtResource("dr_voucher")
 
 [node name="BaseI" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
 offset_left = 608.0
@@ -711,6 +713,7 @@ offset_left = 432.0
 offset_top = 409.0
 offset_right = 496.0
 offset_bottom = 473.0
+icon = ExtResource("dr_stock_lock")
 
 
 [node name="BaseIII" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
@@ -768,23 +771,6 @@ offset_top = 577.0
 offset_right = 960.0
 offset_bottom = 641.0
 icon = ExtResource("dr_hunt-mark")
-
-[node name="Padlock" type="Node2D" parent="ResearchPanel/DruidStudies/Locks"]
-position = Vector2(6, 5)
-scale = Vector2(2, 2)
-
-[node name="Shackle" type="Line2D" parent="ResearchPanel/DruidStudies/Locks/Padlock"]
-points = PackedVector2Array(9,13,9,7,11,5,16,5,18,7,18,13)
-width = 2.0
-default_color = Color(0.95, 0.94, 0.91, 1)
-
-[node name="Body" type="Polygon2D" parent="ResearchPanel/DruidStudies/Locks/Padlock"]
-polygon = PackedVector2Array(6,12,20,12,20,21,6,21)
-color = Color(0.95, 0.94, 0.91, 1)
-
-[node name="Keyhole" type="Polygon2D" parent="ResearchPanel/DruidStudies/Locks/Padlock"]
-polygon = PackedVector2Array(12,14,15,14,15,18,12,18)
-color = Color(0.15, 0.13, 0.11, 1)
 
 [node name="Tip" type="PanelContainer" parent="ResearchPanel"]
 visible = false
