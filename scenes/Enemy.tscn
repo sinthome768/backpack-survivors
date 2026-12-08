@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Enemy.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/battle/crawler.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/battle/armored.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/battle/crawler_walk.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/battle/armored_walk.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/battle/crawler_attack.png" id="crawler_attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/armored_attack.png" id="armored_attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/crawler_death.png" id="crawler_death"]
+[ext_resource type="Texture2D" path="res://assets/battle/armored_death.png" id="armored_death"]
+[ext_resource type="Shader" path="res://scenes/EnemyHit.gdshader" id="hit"]
+
+[sub_resource type="ShaderMaterial" id="crawler_hit"]
+resource_local_to_scene = true
+shader = ExtResource("hit")
+shader_parameter/hit_color = Color(0.39, 0.94, 0.96, 1)
+
+[sub_resource type="ShaderMaterial" id="armor_hit"]
+resource_local_to_scene = true
+shader = ExtResource("hit")
+shader_parameter/hit_color = Color(1, 0.78, 0.45, 1)
+
+[sub_resource type="AtlasTexture" id="CrawlerStep1"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerStep2"]
+atlas = ExtResource("4")
+region = Rect2(20, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerStep3"]
+atlas = ExtResource("4")
+region = Rect2(40, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerAttack0"]
+atlas = ExtResource("crawler_attack")
+region = Rect2(0, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerAttack1"]
+atlas = ExtResource("crawler_attack")
+region = Rect2(28, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerAttack2"]
+atlas = ExtResource("crawler_attack")
+region = Rect2(56, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerAttack3"]
+atlas = ExtResource("crawler_attack")
+region = Rect2(84, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerAttack4"]
+atlas = ExtResource("crawler_attack")
+region = Rect2(112, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerAttack5"]
+atlas = ExtResource("crawler_attack")
+region = Rect2(140, 0, 28, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerDeath0"]
+atlas = ExtResource("crawler_death")
+region = Rect2(0, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerDeath1"]
+atlas = ExtResource("crawler_death")
+region = Rect2(20, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerDeath2"]
+atlas = ExtResource("crawler_death")
+region = Rect2(40, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerDeath3"]
+atlas = ExtResource("crawler_death")
+region = Rect2(60, 0, 20, 16)
+
+[sub_resource type="AtlasTexture" id="CrawlerDeath4"]
+atlas = ExtResource("crawler_death")
+region = Rect2(80, 0, 20, 16)
+
+[sub_resource type="SpriteFrames" id="CrawlerWalk"]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": SubResource("CrawlerDeath0")},
+{"duration": 1.0, "texture": SubResource("CrawlerDeath1")},
+{"duration": 1.0, "texture": SubResource("CrawlerDeath2")},
+{"duration": 1.0, "texture": SubResource("CrawlerDeath3")},
+{"duration": 1.0, "texture": SubResource("CrawlerDeath4")}
+],
+"loop": false,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": SubResource("CrawlerAttack0")},
+{"duration": 1.0, "texture": SubResource("CrawlerAttack1")},
+{"duration": 1.0, "texture": SubResource("CrawlerAttack2")},
+{"duration": 1.0, "texture": SubResource("CrawlerAttack3")},
+{"duration": 1.0, "texture": SubResource("CrawlerAttack4")},
+{"duration": 1.0, "texture": SubResource("CrawlerAttack5")}
+],
+"loop": true,
+"name": &"attack",
+"speed": 7.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": SubResource("CrawlerStep1")
+}, {
+"duration": 1.0,
+"texture": SubResource("CrawlerStep2")
+}, {
+"duration": 1.0,
+"texture": SubResource("CrawlerStep3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="ArmoredStep1"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredStep2"]
+atlas = ExtResource("5")
+region = Rect2(26, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredStep3"]
+atlas = ExtResource("5")
+region = Rect2(52, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredAttack0"]
+atlas = ExtResource("armored_attack")
+region = Rect2(0, 0, 34, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredAttack1"]
+atlas = ExtResource("armored_attack")
+region = Rect2(34, 0, 34, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredAttack2"]
+atlas = ExtResource("armored_attack")
+region = Rect2(68, 0, 34, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredAttack3"]
+atlas = ExtResource("armored_attack")
+region = Rect2(102, 0, 34, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredAttack4"]
+atlas = ExtResource("armored_attack")
+region = Rect2(136, 0, 34, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredAttack5"]
+atlas = ExtResource("armored_attack")
+region = Rect2(170, 0, 34, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredDeath0"]
+atlas = ExtResource("armored_death")
+region = Rect2(0, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredDeath1"]
+atlas = ExtResource("armored_death")
+region = Rect2(26, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredDeath2"]
+atlas = ExtResource("armored_death")
+region = Rect2(52, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredDeath3"]
+atlas = ExtResource("armored_death")
+region = Rect2(78, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="ArmoredDeath4"]
+atlas = ExtResource("armored_death")
+region = Rect2(104, 0, 26, 22)
+
+[sub_resource type="SpriteFrames" id="ArmoredWalk"]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": SubResource("ArmoredDeath0")},
+{"duration": 1.0, "texture": SubResource("ArmoredDeath1")},
+{"duration": 1.0, "texture": SubResource("ArmoredDeath2")},
+{"duration": 1.0, "texture": SubResource("ArmoredDeath3")},
+{"duration": 1.0, "texture": SubResource("ArmoredDeath4")}
+],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 1.0, "texture": SubResource("ArmoredAttack0")},
+{"duration": 1.0, "texture": SubResource("ArmoredAttack1")},
+{"duration": 1.0, "texture": SubResource("ArmoredAttack2")},
+{"duration": 1.0, "texture": SubResource("ArmoredAttack3")},
+{"duration": 1.0, "texture": SubResource("ArmoredAttack4")},
+{"duration": 1.0, "texture": SubResource("ArmoredAttack5")}
+],
+"loop": true,
+"name": &"attack",
+"speed": 6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": SubResource("ArmoredStep1")
+}, {
+"duration": 1.0,
+"texture": SubResource("ArmoredStep2")
+}, {
+"duration": 1.0,
+"texture": SubResource("ArmoredStep3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 7.5
+}]
+
+[node name="Enemy" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Crawler" type="AnimatedSprite2D" parent="."]
+material = SubResource("crawler_hit")
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("CrawlerWalk")
+animation = &"walk"
+
+[node name="Armored" type="AnimatedSprite2D" parent="."]
+material = SubResource("armor_hit")
+visible = false
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("ArmoredWalk")
+animation = &"walk"

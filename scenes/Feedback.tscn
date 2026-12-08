@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/space_quest.ogg" id="space_quest"]
+[ext_resource type="AudioStream" path="res://assets/audio/hover.wav" id="hover"]
+[ext_resource type="AudioStream" path="res://assets/audio/confirm.wav" id="confirm"]
+[ext_resource type="AudioStream" path="res://assets/audio/place.wav" id="place"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/pulse_fire_1.wav" id="pulse_fire_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/pulse_fire_2.wav" id="pulse_fire_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/pulse_fire_3.wav" id="pulse_fire_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/mortar_fire.wav" id="mortar_fire"]
+[ext_resource type="AudioStream" path="res://assets/audio/mortar_blast.wav" id="mortar_blast"]
+[ext_resource type="AudioStream" path="res://assets/audio/crawler_hit.wav" id="crawler_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/armor_hit.wav" id="armor_hit"]
+
+[sub_resource type="AudioStreamRandomizer" id="pulse_set"]
+streams_count = 3
+stream_0/stream = ExtResource("pulse_fire_1")
+stream_1/stream = ExtResource("pulse_fire_2")
+stream_2/stream = ExtResource("pulse_fire_3")
+
+[sub_resource type="Animation" id="seal"]
+resource_name = "seal"
+length = 0.175
+tracks/0/type = "value"
+tracks/0/path = NodePath("Top:anchor_bottom")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.045, 0.12, 0.175), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [0.0, 0.08, 0.41, 0.5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Bottom:anchor_top")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.045, 0.12, 0.175), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [1.0, 0.92, 0.59, 0.5]}
+
+[sub_resource type="AnimationLibrary" id="sealLib"]
+_data = {&"seal": SubResource("seal")}
+
+[node name="Feedback" type="CanvasLayer"]
+layer = 8
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+stream = ExtResource("space_quest")
+volume_db = -12.0
+autoplay = true
+
+[node name="Hover" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("hover")
+volume_db = -19.0
+
+[node name="Confirm" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("confirm")
+volume_db = -10.0
+
+[node name="Place" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("place")
+volume_db = -11.0
+
+[node name="PulseFire" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = SubResource("pulse_set")
+volume_db = -9.0
+max_polyphony = 3
+
+[node name="MortarFire" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("mortar_fire")
+volume_db = -11.0
+max_polyphony = 2
+
+[node name="MortarBlast" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("mortar_blast")
+volume_db = -8.0
+max_polyphony = 2
+
+[node name="CrawlerHit" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("crawler_hit")
+volume_db = -11.0
+max_polyphony = 3
+
+[node name="ArmorHit" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("armor_hit")
+volume_db = -10.0
+max_polyphony = 3
+
+[node name="Shutter" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+clip_contents = true
+
+[node name="Top" type="ColorRect" parent="Shutter"]
+anchor_right = 1.0
+mouse_filter = 2
+clip_contents = true
+color = Color(0.068, 0.067, 0.074, 1)
+
+[node name="Lip" type="ColorRect" parent="Shutter/Top"]
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.37, 0.31, 0.23, 1)
+
+[node name="Latch" type="ColorRect" parent="Shutter/Top"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.0
+offset_right = 22.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(0.91, 0.62, 0.26, 1)
+
+[node name="Bottom" type="ColorRect" parent="Shutter"]
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+clip_contents = true
+color = Color(0.068, 0.067, 0.074, 1)
+
+[node name="Lip" type="ColorRect" parent="Shutter/Bottom"]
+anchor_right = 1.0
+offset_top = 1.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.37, 0.31, 0.23, 1)
+
+[node name="Latch" type="ColorRect" parent="Shutter/Bottom"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.0
+offset_right = 22.0
+offset_top = 1.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.91, 0.62, 0.26, 1)
+
+[node name="Motion" type="AnimationPlayer" parent="Shutter"]
+libraries = {&"": SubResource("sealLib")}

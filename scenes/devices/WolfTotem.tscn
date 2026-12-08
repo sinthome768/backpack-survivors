@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/druid/wolf_totem.png" id="atlas"]
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 1.00000000
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Machine:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.25000000, 0.50000000, 0.75000000), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3]}
+
+[sub_resource type="Animation" id="summon"]
+resource_name = "summon"
+length = 0.60000000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Machine:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.10000000, 0.20000000, 0.30000000, 0.40000000, 0.50000000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [8, 9, 10, 11, 12, 13]}
+markers = [{"color": Color(0.59, 0.74, 0.54, 1), "name": &"spawn", "time": 0.30000000}]
+metadata/spawn_frame = 3
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"idle": SubResource("idle"),
+&"summon": SubResource("summon")
+}
+
+[node name="WolfTotem" type="Node2D"]
+texture_filter = 1
+
+[node name="Machine" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("atlas")
+hframes = 8
+vframes = 2
+frame = 0
+
+[node name="SummonOrigin" type="Marker2D" parent="."]
+position = Vector2(16, 12)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+autoplay = "idle"

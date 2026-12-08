@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/PulseBolt.cs" id="1"]
+
+[node name="PulseBolt" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.345, 0.867, 0.875, 1)
+polygon = PackedVector2Array(-8, -2, -4, -2, -4, -3, 0, -3, 0, 3, -4, 3, -4, 2, -8, 2)
+
+[node name="Tip" type="Polygon2D" parent="."]
+color = Color(0.949, 0.937, 0.914, 1)
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 2, 0, 2)
+
+[node name="Pellet" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.99, 0.71, 0.35, 1)
+polygon = PackedVector2Array(-4,-1,-2,-1,-2,-2,1,-2,1,-1,2,-1,2,1,1,1,1,2,-2,2,-2,1,-4,1)

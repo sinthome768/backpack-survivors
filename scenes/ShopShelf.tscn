@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ShopShelf.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ShopCard.tscn" id="card"]
+
+[node name="ShopShelf" type="Control"]
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Offer1" parent="." instance=ExtResource("card")]
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 148.0
+offset_bottom = 254.0
+
+[node name="Offer2" parent="." instance=ExtResource("card")]
+offset_left = 155.0
+offset_top = 0.0
+offset_right = 293.0
+offset_bottom = 254.0
+
+[node name="Offer3" parent="." instance=ExtResource("card")]
+offset_left = 300.0
+offset_top = 0.0
+offset_right = 438.0
+offset_bottom = 254.0

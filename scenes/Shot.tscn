@@ -1,0 +1,246 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Shot.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/battle/mortar_muzzle.png" id="mortar_muzzle"]
+[ext_resource type="Texture2D" path="res://assets/battle/crawler_impact.png" id="crawler_impact"]
+[ext_resource type="Texture2D" path="res://assets/battle/armor_impact.png" id="armor_impact"]
+[ext_resource type="Texture2D" path="res://assets/battle/mortar_blast.png" id="mortar_blast"]
+
+[ext_resource type="Texture2D" path="res://assets/battle/pellet_hit.png" id="pellet_hit"]
+[ext_resource type="Texture2D" path="res://assets/battle/rail_hit.png" id="rail_hit"]
+[ext_resource type="Texture2D" path="res://assets/battle/arc_hit.png" id="arc_hit"]
+[ext_resource type="Texture2D" path="res://assets/battle/heavy_blast.png" id="heavy_blast"]
+[ext_resource type="Texture2D" path="res://assets/battle/stasis_blast.png" id="stasis_blast"]
+
+[sub_resource type="AtlasTexture" id="mortar_muzzle_0"]
+atlas = ExtResource("mortar_muzzle")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="mortar_muzzle_1"]
+atlas = ExtResource("mortar_muzzle")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="mortar_muzzle_2"]
+atlas = ExtResource("mortar_muzzle")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="mortar_muzzle_3"]
+atlas = ExtResource("mortar_muzzle")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="mortar_muzzle_4"]
+atlas = ExtResource("mortar_muzzle")
+region = Rect2(160, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="mortar_muzzle_5"]
+atlas = ExtResource("mortar_muzzle")
+region = Rect2(200, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="crawler_impact_0"]
+atlas = ExtResource("crawler_impact")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="crawler_impact_1"]
+atlas = ExtResource("crawler_impact")
+region = Rect2(28, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="crawler_impact_2"]
+atlas = ExtResource("crawler_impact")
+region = Rect2(56, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="crawler_impact_3"]
+atlas = ExtResource("crawler_impact")
+region = Rect2(84, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="crawler_impact_4"]
+atlas = ExtResource("crawler_impact")
+region = Rect2(112, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="armor_impact_0"]
+atlas = ExtResource("armor_impact")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="armor_impact_1"]
+atlas = ExtResource("armor_impact")
+region = Rect2(28, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="armor_impact_2"]
+atlas = ExtResource("armor_impact")
+region = Rect2(56, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="armor_impact_3"]
+atlas = ExtResource("armor_impact")
+region = Rect2(84, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="armor_impact_4"]
+atlas = ExtResource("armor_impact")
+region = Rect2(112, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_0"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_1"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_2"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(108, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_3"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(162, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_4"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(216, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_5"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(270, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="mortar_blast_6"]
+atlas = ExtResource("mortar_blast")
+region = Rect2(324, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="pellet_hit_0"]
+atlas = ExtResource("pellet_hit")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="pellet_hit_1"]
+atlas = ExtResource("pellet_hit")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="pellet_hit_2"]
+atlas = ExtResource("pellet_hit")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="pellet_hit_3"]
+atlas = ExtResource("pellet_hit")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="pellet_hit_4"]
+atlas = ExtResource("pellet_hit")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="rail_hit_0"]
+atlas = ExtResource("rail_hit")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="rail_hit_1"]
+atlas = ExtResource("rail_hit")
+region = Rect2(28, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="rail_hit_2"]
+atlas = ExtResource("rail_hit")
+region = Rect2(56, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="rail_hit_3"]
+atlas = ExtResource("rail_hit")
+region = Rect2(84, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="rail_hit_4"]
+atlas = ExtResource("rail_hit")
+region = Rect2(112, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="arc_hit_0"]
+atlas = ExtResource("arc_hit")
+region = Rect2(0, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="arc_hit_1"]
+atlas = ExtResource("arc_hit")
+region = Rect2(22, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="arc_hit_2"]
+atlas = ExtResource("arc_hit")
+region = Rect2(44, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="arc_hit_3"]
+atlas = ExtResource("arc_hit")
+region = Rect2(66, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="arc_hit_4"]
+atlas = ExtResource("arc_hit")
+region = Rect2(88, 0, 22, 22)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_0"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_1"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_2"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(108, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_3"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(162, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_4"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(216, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_5"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(270, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_6"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(324, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="heavy_blast_7"]
+atlas = ExtResource("heavy_blast")
+region = Rect2(378, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_0"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_1"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_2"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(108, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_3"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(162, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_4"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(216, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_5"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(270, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_6"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(324, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="stasis_blast_7"]
+atlas = ExtResource("stasis_blast")
+region = Rect2(378, 0, 54, 54)
+
+[sub_resource type="SpriteFrames" id="fx"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("pellet_hit_0")}, {"duration": 1.0, "texture": SubResource("pellet_hit_1")}, {"duration": 1.0, "texture": SubResource("pellet_hit_2")}, {"duration": 1.0, "texture": SubResource("pellet_hit_3")}, {"duration": 1.0, "texture": SubResource("pellet_hit_4")}], "loop": false, "name": &"pellet_hit", "speed": 32.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("rail_hit_0")}, {"duration": 1.0, "texture": SubResource("rail_hit_1")}, {"duration": 1.0, "texture": SubResource("rail_hit_2")}, {"duration": 1.0, "texture": SubResource("rail_hit_3")}, {"duration": 1.0, "texture": SubResource("rail_hit_4")}], "loop": false, "name": &"rail_hit", "speed": 34.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("arc_hit_0")}, {"duration": 1.0, "texture": SubResource("arc_hit_1")}, {"duration": 1.0, "texture": SubResource("arc_hit_2")}, {"duration": 1.0, "texture": SubResource("arc_hit_3")}, {"duration": 1.0, "texture": SubResource("arc_hit_4")}], "loop": false, "name": &"arc_hit", "speed": 32.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("heavy_blast_0")}, {"duration": 1.0, "texture": SubResource("heavy_blast_1")}, {"duration": 1.0, "texture": SubResource("heavy_blast_2")}, {"duration": 1.0, "texture": SubResource("heavy_blast_3")}, {"duration": 1.0, "texture": SubResource("heavy_blast_4")}, {"duration": 1.0, "texture": SubResource("heavy_blast_5")}, {"duration": 1.0, "texture": SubResource("heavy_blast_6")}, {"duration": 1.0, "texture": SubResource("heavy_blast_7")}], "loop": false, "name": &"heavy_blast", "speed": 25.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("stasis_blast_0")}, {"duration": 1.0, "texture": SubResource("stasis_blast_1")}, {"duration": 1.0, "texture": SubResource("stasis_blast_2")}, {"duration": 1.0, "texture": SubResource("stasis_blast_3")}, {"duration": 1.0, "texture": SubResource("stasis_blast_4")}, {"duration": 1.0, "texture": SubResource("stasis_blast_5")}, {"duration": 1.0, "texture": SubResource("stasis_blast_6")}, {"duration": 1.0, "texture": SubResource("stasis_blast_7")}], "loop": false, "name": &"stasis_blast", "speed": 23.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("mortar_muzzle_0")}, {"duration": 1.0, "texture": SubResource("mortar_muzzle_1")}, {"duration": 1.0, "texture": SubResource("mortar_muzzle_2")}, {"duration": 1.0, "texture": SubResource("mortar_muzzle_3")}, {"duration": 1.0, "texture": SubResource("mortar_muzzle_4")}, {"duration": 1.0, "texture": SubResource("mortar_muzzle_5")}], "loop": false, "name": &"mortar_muzzle", "speed": 39.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("crawler_impact_0")}, {"duration": 1.0, "texture": SubResource("crawler_impact_1")}, {"duration": 1.0, "texture": SubResource("crawler_impact_2")}, {"duration": 1.0, "texture": SubResource("crawler_impact_3")}, {"duration": 1.0, "texture": SubResource("crawler_impact_4")}], "loop": false, "name": &"crawler_impact", "speed": 37.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("armor_impact_0")}, {"duration": 1.0, "texture": SubResource("armor_impact_1")}, {"duration": 1.0, "texture": SubResource("armor_impact_2")}, {"duration": 1.0, "texture": SubResource("armor_impact_3")}, {"duration": 1.0, "texture": SubResource("armor_impact_4")}], "loop": false, "name": &"armor_impact", "speed": 37.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("mortar_blast_0")}, {"duration": 1.0, "texture": SubResource("mortar_blast_1")}, {"duration": 1.0, "texture": SubResource("mortar_blast_2")}, {"duration": 1.0, "texture": SubResource("mortar_blast_3")}, {"duration": 1.0, "texture": SubResource("mortar_blast_4")}, {"duration": 1.0, "texture": SubResource("mortar_blast_5")}, {"duration": 1.0, "texture": SubResource("mortar_blast_6")}], "loop": false, "name": &"mortar_blast", "speed": 31.0}]
+
+[node name="Shot" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("fx")
+animation = &"mortar_muzzle"
+script = ExtResource("script")

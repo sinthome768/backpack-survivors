@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ModuleCorners.cs" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/module-corners/leaf.png" id="leaf"]
+[ext_resource type="Texture2D" path="res://assets/ui/module-corners/twig.png" id="twig"]
+[ext_resource type="Texture2D" path="res://assets/ui/module-corners/plate.png" id="plate"]
+
+[node name="ModuleCorners" type="Control"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("script")
+Leaf = ExtResource("leaf")
+Twig = ExtResource("twig")
+Plate = ExtResource("plate")
+
+[node name="TopLeft" type="TextureRect" parent="."]
+anchor_right = 0.3
+anchor_bottom = 0.3
+expand_mode = 1
+mouse_filter = 2
+
+[node name="TopRight" type="TextureRect" parent="."]
+anchor_left = 0.7
+anchor_right = 1.0
+anchor_bottom = 0.3
+expand_mode = 1
+flip_h = true
+mouse_filter = 2
+
+[node name="BottomLeft" type="TextureRect" parent="."]
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 1.0
+expand_mode = 1
+flip_v = true
+mouse_filter = 2
+
+[node name="BottomRight" type="TextureRect" parent="."]
+anchor_left = 0.7
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+flip_h = true
+flip_v = true
+mouse_filter = 2

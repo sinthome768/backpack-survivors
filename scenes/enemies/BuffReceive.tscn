@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/buff_receive_receive.png" id="receive"]
+
+[sub_resource type="AtlasTexture" id="receive_1"]
+atlas = ExtResource("receive")
+region = Rect2(0, 0, 18, 12)
+
+[sub_resource type="AtlasTexture" id="receive_2"]
+atlas = ExtResource("receive")
+region = Rect2(18, 0, 18, 12)
+
+[sub_resource type="AtlasTexture" id="receive_3"]
+atlas = ExtResource("receive")
+region = Rect2(36, 0, 18, 12)
+
+[sub_resource type="AtlasTexture" id="receive_4"]
+atlas = ExtResource("receive")
+region = Rect2(54, 0, 18, 12)
+
+[sub_resource type="AtlasTexture" id="receive_5"]
+atlas = ExtResource("receive")
+region = Rect2(72, 0, 18, 12)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("receive_1")}, {"duration": 1.0, "texture": SubResource("receive_2")}, {"duration": 1.0, "texture": SubResource("receive_3")}, {"duration": 1.0, "texture": SubResource("receive_4")}, {"duration": 1.0, "texture": SubResource("receive_5")}],
+"loop": false,
+"name": &"receive",
+"speed": 12.0
+}]
+
+[node name="BuffReceive" type="AnimatedSprite2D"]
+z_index = 5
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("frames")
+animation = &"receive"

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BackpackBoard.cs" id="board"]
+[ext_resource type="PackedScene" path="res://scenes/ModuleSlot.tscn" id="slot"]
+[ext_resource type="PackedScene" path="res://scenes/ExpansionCell.tscn" id="add"]
+
+[node name="EquippedGrid" type="Control"]
+mouse_filter = 2
+script = ExtResource("board")
+SlotScene = ExtResource("slot")
+ExpansionScene = ExtResource("add")

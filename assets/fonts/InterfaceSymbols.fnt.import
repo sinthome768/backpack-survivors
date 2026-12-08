@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://chr8fjy0wlqw3"
+path="res://.godot/imported/InterfaceSymbols.fnt-e1934fe63adbcb0dca6a8ca49cfe8b43.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/InterfaceSymbols.fnt"
+dest_files=["res://.godot/imported/InterfaceSymbols.fnt-e1934fe63adbcb0dca6a8ca49cfe8b43.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

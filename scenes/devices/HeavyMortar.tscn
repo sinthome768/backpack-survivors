@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/devices/mortar_options/HeavyMortarA.tscn" id="model"]
+
+[node name="HeavyMortar" instance=ExtResource("model")]

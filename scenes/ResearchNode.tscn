@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback"]
+
+[node name="Study" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+script = ExtResource("feedback")
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 28
+theme_override_constants/icon_max_width = 32
+theme_override_constants/h_separation = 0
+icon_alignment = 1
+expand_icon = true

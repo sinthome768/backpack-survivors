@@ -1,0 +1,7 @@
+/.godot/
+/.codegraph/
+/.vs/
+/bin/
+/obj/
+/qa/results/*.log
+!/qa/results/2026-12-07-batch-spawns.log

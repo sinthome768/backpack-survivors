@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://qa/EnemyTrial.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/Main.tscn" id="2"]
+
+[node name="EnemyTrial" type="Node"]
+script = ExtResource("1")
+
+[node name="Game" parent="." instance=ExtResource("2")]
+EnemyVariantScenes = Dictionary[String, PackedScene]({})
+BuffReceiveScene = null

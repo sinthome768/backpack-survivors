@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback"]
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/weathered_temple.png" id="frame"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.071, 0.070, 0.076, 1)
+
+[sub_resource type="StyleBoxTexture" id="Border"]
+texture = ExtResource("frame")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25, 0.17, 0.09, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.72, 0.29, 1)
+
+[sub_resource type="ButtonGroup" id="Resolutions"]
+
+[node name="VideoSettings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("theme")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.044, 0.052, 1)
+
+[node name="Surface" type="Panel" parent="."]
+offset_left = 354.0
+offset_top = 190.0
+offset_right = 926.0
+offset_bottom = 530.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Border" type="Panel" parent="."]
+offset_left = 346.0
+offset_top = 182.0
+offset_right = 934.0
+offset_bottom = 538.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 412.0
+offset_top = 212.0
+offset_right = 868.0
+offset_bottom = 262.0
+theme_override_font_sizes/font_size = 38
+text = "Video Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResolutionLabel" type="Label" parent="."]
+offset_left = 412.0
+offset_top = 280.0
+offset_right = 868.0
+offset_bottom = 316.0
+theme_override_font_sizes/font_size = 22
+text = "Window Resolution"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resolution1280" type="Button" parent="."]
+offset_left = 412.0
+offset_top = 325.0
+offset_right = 548.0
+offset_bottom = 369.0
+mouse_default_cursor_shape = 2
+auto_translate_mode = 2
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Resolutions")
+text = "1280×720"
+script = ExtResource("feedback")
+
+[node name="Resolution1600" type="Button" parent="."]
+offset_left = 572.0
+offset_top = 325.0
+offset_right = 708.0
+offset_bottom = 369.0
+mouse_default_cursor_shape = 2
+auto_translate_mode = 2
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Resolutions")
+text = "1600×900"
+script = ExtResource("feedback")
+
+[node name="Resolution1920" type="Button" parent="."]
+offset_left = 732.0
+offset_top = 325.0
+offset_right = 868.0
+offset_bottom = 369.0
+mouse_default_cursor_shape = 2
+auto_translate_mode = 2
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 22
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Resolutions")
+button_pressed = true
+text = "1920×1080"
+script = ExtResource("feedback")
+
+[node name="Back" type="Button" parent="."]
+offset_left = 478.0
+offset_top = 434.0
+offset_right = 630.0
+offset_bottom = 474.0
+theme_type_variation = &"RetroCompact"
+text = "Back"
+script = ExtResource("feedback")
+
+[node name="Apply" type="Button" parent="."]
+offset_left = 650.0
+offset_top = 434.0
+offset_right = 802.0
+offset_bottom = 474.0
+theme_type_variation = &"RetroPrimary"
+text = "Apply"
+script = ExtResource("feedback")

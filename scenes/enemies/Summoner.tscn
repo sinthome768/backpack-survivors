@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/nest_walk.png" id="walk"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/nest_attack.png" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/nest_death.png" id="death"]
+[ext_resource type="Texture2D" path="res://assets/battle/enemies/nest_summon.png" id="summon"]
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("walk")
+region = Rect2(0, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("walk")
+region = Rect2(24, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("walk")
+region = Rect2(48, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="walk_4"]
+atlas = ExtResource("walk")
+region = Rect2(72, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("attack")
+region = Rect2(0, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("attack")
+region = Rect2(32, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("attack")
+region = Rect2(64, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="attack_4"]
+atlas = ExtResource("attack")
+region = Rect2(96, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="attack_5"]
+atlas = ExtResource("attack")
+region = Rect2(128, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="attack_6"]
+atlas = ExtResource("attack")
+region = Rect2(160, 0, 32, 22)
+
+[sub_resource type="AtlasTexture" id="death_1"]
+atlas = ExtResource("death")
+region = Rect2(0, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="death_2"]
+atlas = ExtResource("death")
+region = Rect2(24, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="death_3"]
+atlas = ExtResource("death")
+region = Rect2(48, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="death_4"]
+atlas = ExtResource("death")
+region = Rect2(72, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="death_5"]
+atlas = ExtResource("death")
+region = Rect2(96, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="death_6"]
+atlas = ExtResource("death")
+region = Rect2(120, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="summon_1"]
+atlas = ExtResource("summon")
+region = Rect2(0, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="summon_2"]
+atlas = ExtResource("summon")
+region = Rect2(24, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="summon_3"]
+atlas = ExtResource("summon")
+region = Rect2(48, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="summon_4"]
+atlas = ExtResource("summon")
+region = Rect2(72, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="summon_5"]
+atlas = ExtResource("summon")
+region = Rect2(96, 0, 24, 22)
+
+[sub_resource type="AtlasTexture" id="summon_6"]
+atlas = ExtResource("summon")
+region = Rect2(120, 0, 24, 22)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("walk_1")}, {"duration": 1.0, "texture": SubResource("walk_2")}, {"duration": 1.0, "texture": SubResource("walk_3")}, {"duration": 1.0, "texture": SubResource("walk_4")}],
+"loop": true,
+"name": &"walk",
+"speed": 7.5
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("attack_1")}, {"duration": 1.0, "texture": SubResource("attack_2")}, {"duration": 1.0, "texture": SubResource("attack_3")}, {"duration": 1.0, "texture": SubResource("attack_4")}, {"duration": 1.0, "texture": SubResource("attack_5")}, {"duration": 1.0, "texture": SubResource("attack_6")}],
+"loop": true,
+"name": &"attack",
+"speed": 7.5
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("death_1")}, {"duration": 1.0, "texture": SubResource("death_2")}, {"duration": 1.0, "texture": SubResource("death_3")}, {"duration": 1.0, "texture": SubResource("death_4")}, {"duration": 1.0, "texture": SubResource("death_5")}, {"duration": 1.0, "texture": SubResource("death_6")}],
+"loop": false,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("summon_1")}, {"duration": 1.0, "texture": SubResource("summon_2")}, {"duration": 1.0, "texture": SubResource("summon_3")}, {"duration": 1.0, "texture": SubResource("summon_4")}, {"duration": 1.0, "texture": SubResource("summon_5")}, {"duration": 1.0, "texture": SubResource("summon_6")}],
+"loop": false,
+"name": &"summon",
+"speed": 7.5
+}]
+
+[node name="Summoner" instance=ExtResource("base")]
+
+[node name="Summoner" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("frames")
+animation = &"walk"
+metadata/action_offset = Vector2(-20, 20)

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/BoostCable.cs" id="cable"]
+[ext_resource type="Shader" path="res://scenes/CableCurrent.gdshader" id="current"]
+
+[sub_resource type="ShaderMaterial" id="flow"]
+resource_local_to_scene = true
+shader = ExtResource("current")
+
+[node name="BoostCable" type="Line2D"]
+texture_filter = 1
+width = 5.0
+joint_mode = 1
+default_color = Color(0.13, 0.20, 0.30, 1)
+script = ExtResource("cable")
+
+[node name="Core" type="Line2D" parent="."]
+material = SubResource("flow")
+texture_mode = 2
+width = 8.0
+joint_mode = 1
+default_color = Color(0.26, 0.43, 0.65, 1)
+
+[node name="PlugA" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-3,-4, 3,-4, 3,4, -3,4)
+color = Color(0.31, 0.39, 0.49, 1)
+
+[node name="Band" type="Polygon2D" parent="PlugA"]
+polygon = PackedVector2Array(0,-4, 2,-4, 2,4, 0,4)
+color = Color(0.63, 0.70, 0.78, 1)
+
+[node name="PlugB" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-3,-4, 3,-4, 3,4, -3,4)
+color = Color(0.31, 0.39, 0.49, 1)
+
+[node name="Band" type="Polygon2D" parent="PlugB"]
+polygon = PackedVector2Array(0,-4, 2,-4, 2,4, 0,4)
+color = Color(0.63, 0.70, 0.78, 1)

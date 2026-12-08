@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback"]
+
+[sub_resource type="StyleBoxFlat" id="HitArea"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="HoverArea"]
+bg_color = Color(0.21, 0.16, 0.10, 0.45)
+
+[sub_resource type="StyleBoxFlat" id="OffTrack"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.105, 0.102, 0.11, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43, 0.40, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="OnTrack"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.30, 0.20, 0.10, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.72, 0.29, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+corner_detail = 1
+anti_aliasing = false
+
+[node name="Switch" type="Button"]
+offset_right = 64.0
+offset_bottom = 38.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("HitArea")
+theme_override_styles/hover = SubResource("HoverArea")
+theme_override_styles/pressed = SubResource("HitArea")
+theme_override_styles/hover_pressed = SubResource("HoverArea")
+toggle_mode = true
+button_pressed = true
+script = ExtResource("feedback")
+
+[node name="OffTrack" type="Panel" parent="."]
+visible = false
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 60.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("OffTrack")
+
+[node name="Thumb" type="ColorRect" parent="OffTrack"]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 23.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.58, 0.55, 0.50, 1)
+
+[node name="OnTrack" type="Panel" parent="."]
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 60.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("OnTrack")
+
+[node name="Thumb" type="ColorRect" parent="OnTrack"]
+offset_left = 33.0
+offset_top = 5.0
+offset_right = 51.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(1, 0.74, 0.33, 1)

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/druid/fx_dive.png" id="atlas"]
+
+[sub_resource type="Animation" id="impact"]
+resource_name = "impact"
+length = 0.42857143
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.07142857, 0.14285714, 0.21428571, 0.28571429, 0.35714286), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3, 4, 5]}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"impact": SubResource("impact")
+}
+
+[node name="DiveEffect" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -2)
+scale = Vector2(2, 2)
+texture = ExtResource("atlas")
+hframes = 8
+vframes = 1
+frame = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+autoplay = "impact"

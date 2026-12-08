@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[node name="WaveRow" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="Wave" type="Label" parent="."]
+theme_override_colors/font_color = Color(1, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="Income" type="Label" parent="."]
+autowrap_mode = 3
+
+[node name="Health" type="Label" parent="."]
+autowrap_mode = 3
+
+[node name="Purchases" type="Label" parent="."]
+theme_override_colors/font_color = Color(0.77, 0.74, 0.68, 1)
+autowrap_mode = 3
+
+[node name="Divider" type="HSeparator" parent="."]
+custom_minimum_size = Vector2(0, 18)

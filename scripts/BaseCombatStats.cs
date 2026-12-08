@@ -1,0 +1,51 @@
+internal sealed record BaseCombatStats(
+    decimal BonusDamage = 0,
+    int AttackSpeedPercent = 0,
+    int DamagePercent = 0,
+    int CritChancePercent = 20,
+    int CritDamagePercent = 150,
+    decimal FinalMultiplier = 1,
+    int BonusRange = 0,
+    int ArmoredDamagePercent = 0,
+    int BonusHealth = 0,
+    int ContactReduction = 0)
+{
+    public bool SpeedAffectsSummonsOnly { get; init; }
+    public int FinisherDamage { get; init; }
+    public int HealOnKill { get; init; }
+    public int SummonHealth { get; init; }
+    public int IndependentDamage { get; init; }
+
+    public decimal NormalDamage(Module weapon, int adjacentDamage) =>
+        (weapon.Damage + BonusDamage * weapon.DamageScalingPercent / 100m + adjacentDamage + IndependentDamage)
+        * (1 + DamagePercent / 100m) * FinalMultiplier;
+
+    public float ShotInterval(Module weapon) => SpeedAffectsSummonsOnly ? weapon.Interval : weapon.Interval / (1 + AttackSpeedPercent / 100f);
+    public float WeaponRange(Module weapon) => weapon.Range + BonusRange;
+
+    public static int HealthLoss(decimal damage) =>
+        (int)decimal.Round(damage, System.MidpointRounding.AwayFromZero);
+
+    public string WeaponTooltip(Module weapon, int adjacentDamage = 0)
+    {
+        string extra = weapon.HasExtraShot ? "\n" + UiText.Translate("50% chance of one extra shot") : "";
+        string interval = UiText.Format("Shot interval  {0:0.0} s", ShotInterval(weapon));
+        string range = UiText.Format("Range  {0:0.##}", WeaponRange(weapon));
+        if (weapon.Damage == 0)
+            return $"{weapon.Name}\n{weapon.Description}\n{interval}\n{range}{extra}";
+        int damage = HealthLoss(NormalDamage(weapon, adjacentDamage));
+        string displayed = weapon.DeviceScene == "ScatterGun"
+            ? $"{HealthLoss(NormalDamage(weapon, adjacentDamage) / 3)} x 3" : damage.ToString();
+        string linked = adjacentDamage > 0 ? UiText.Format(" (+{0} linked)", adjacentDamage) : "";
+        string knockback = weapon.Knockback.Distance > 0
+            ? "\n" + UiText.Format("Knockback  {0} px", weapon.Knockback.Distance) : "";
+        return $"{weapon.Name}\n" + UiText.Format("Damage  {0}", displayed) + $"{linked}\n{interval}\n{range}{knockback}\n" +
+            UiText.Format("Crit  {0}% / {1}%", CritChancePercent, CritDamagePercent) + extra;
+    }
+
+    public decimal ShotDamage(Module weapon, int adjacentDamage, int rollFrom1To100)
+    {
+        decimal damage = NormalDamage(weapon, adjacentDamage);
+        return rollFrom1To100 <= CritChancePercent ? damage * CritDamagePercent / 100m : damage;
+    }
+}

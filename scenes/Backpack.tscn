@@ -1,0 +1,349 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/simple.png" id="frame"]
+
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/ModuleSlot.tscn" id="2"]
+
+[ext_resource type="PackedScene" path="res://scenes/FloatingModule.tscn" id="floating"]
+[ext_resource type="PackedScene" path="res://scenes/EquippedGrid.tscn" id="grid"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.072, 0.071, 0.076, 1)
+
+[sub_resource type="StyleBoxTexture" id="Border"]
+texture = ExtResource("frame")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="ModuleMenuPanel"]
+bg_color = Color(0.076, 0.073, 0.08, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.72, 0.62, 0.46, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 4
+
+[node name="Inventory" type="Control"]
+mouse_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("theme")
+
+[node name="Loadout" type="Control" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_top = 96.0
+offset_right = 340.0
+offset_bottom = 638.0
+mouse_filter = 2
+
+[node name="PackFrame" type="Panel" parent="Loadout"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 404.0
+offset_bottom = 245.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="StorageFrame" type="Panel" parent="Loadout"]
+offset_left = 0.0
+offset_top = 259.0
+offset_right = 404.0
+offset_bottom = 542.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="PackBorder" type="Panel" parent="Loadout"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 404.0
+offset_bottom = 245.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="StorageBorder" type="Panel" parent="Loadout"]
+offset_left = 0.0
+offset_top = 259.0
+offset_right = 404.0
+offset_bottom = 542.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="BackpackLabel" type="Label" parent="Loadout"]
+anchor_right = 1.0
+offset_top = 4.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.90, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "Equipped"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Backpack" parent="Loadout" instance=ExtResource("grid")]
+offset_left = 102.0
+offset_top = 34.0
+offset_right = 302.0
+offset_bottom = 234.0
+
+[node name="StorageLabel" type="Label" parent="Loadout"]
+anchor_right = 1.0
+offset_top = 263.0
+offset_bottom = 295.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.90, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "Storage"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Storage" type="GridContainer" parent="Loadout"]
+offset_left = 42.0
+offset_top = 292.0
+offset_right = 362.0
+offset_bottom = 532.0
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 8
+
+[node name="Cell0" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell1" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell2" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell3" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell4" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell5" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell6" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell7" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell8" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell9" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell10" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell11" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell12" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell13" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell14" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell15" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell16" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell17" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell18" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell19" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell20" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell21" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell22" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell23" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell24" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell25" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell26" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell27" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell28" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell29" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell30" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell31" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell32" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell33" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell34" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell35" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell36" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell37" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell38" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell39" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell40" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell41" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell42" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell43" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell44" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell45" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell46" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="Cell47" instance=ExtResource("2") parent="Loadout/Storage"]
+layout_mode = 2
+
+[node name="FloatingModule" parent="." instance=ExtResource("floating")]
+
+[node name="ModuleMenu" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dismiss" type="Control" parent="ModuleMenu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="Panel" type="Panel" parent="ModuleMenu"]
+offset_right = 300.0
+offset_bottom = 201.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("ModuleMenuPanel")
+
+[node name="ModuleName" type="Label" parent="ModuleMenu/Panel"]
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 286.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+
+[node name="Description" type="Label" parent="ModuleMenu/Panel"]
+offset_left = 14.0
+offset_top = 41.0
+offset_right = 286.0
+offset_bottom = 77.0
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Transfer" type="Button" parent="ModuleMenu/Panel"]
+script = ExtResource("feedback_button")
+offset_left = 12.0
+offset_top = 82.0
+offset_right = 288.0
+offset_bottom = 114.0
+alignment = 0
+theme_type_variation = &"RetroCompact"
+
+[node name="Rotate" type="Button" parent="ModuleMenu/Panel"]
+script = ExtResource("feedback_button")
+offset_left = 12.0
+offset_top = 119.0
+offset_right = 288.0
+offset_bottom = 151.0
+alignment = 0
+text = "Rotate"
+theme_type_variation = &"RetroCompact"
+
+[node name="Sell" type="Button" parent="ModuleMenu/Panel"]
+script = ExtResource("feedback_button")
+offset_left = 12.0
+offset_top = 156.0
+offset_right = 288.0
+offset_bottom = 188.0
+alignment = 0
+text = "Sell"
+theme_type_variation = &"RetroCompact"
+
+[node name="Price" type="Label" parent="ModuleMenu/Panel/Sell"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -10.0
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Upgrade" type="Button" parent="ModuleMenu/Panel"]
+visible = false
+offset_left = 12.0
+offset_top = 193.0
+offset_right = 288.0
+offset_bottom = 225.0
+text = "Upgrade"
+tooltip_text = "Locks this weapon in place. Offline next wave."
+alignment = 0
+theme_type_variation = &"RetroCompact"
+script = ExtResource("feedback_button")

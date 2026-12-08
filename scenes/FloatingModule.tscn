@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FloatingModule.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/ModuleSlot.tscn" id="slot"]
+
+[node name="FloatingModule" type="Control"]
+visible = false
+mouse_filter = 2
+z_index = 8
+script = ExtResource("script")
+SlotScene = ExtResource("slot")
+
+[node name="Shadows" type="Control" parent="."]
+offset_left = 3.0
+offset_top = 5.0
+mouse_filter = 2
+
+[node name="Tile" type="ColorRect" parent="Shadows"]
+visible = false
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Piece" type="Control" parent="."]
+mouse_filter = 2

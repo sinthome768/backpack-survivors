@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dou8c4bx0d3bg"]
+
+[ext_resource type="Script" uid="uid://ddy8sln36a0ai" path="res://scripts/Main.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/SpecialEnemy.tscn" id="special_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BroodLarva.tscn" id="brood_larva"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Runner.tscn" id="runner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Splitter.tscn" id="splitter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Larva.tscn" id="larva"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Tank.tscn" id="tank"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Summoner.tscn" id="summoner"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Buffer.tscn" id="buffer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BuffReceive.tscn" id="buff_receive"]
+[ext_resource type="PackedScene" path="res://scenes/Shot.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/Battle.tscn" id="Battle"]
+[ext_resource type="PackedScene" path="res://scenes/CharacterSelect.tscn" id="CharacterSelect"]
+[ext_resource type="PackedScene" path="res://scenes/DifficultySelect.tscn" id="DifficultySelect"]
+[ext_resource type="PackedScene" path="res://scenes/Feedback.tscn" id="Feedback"]
+[ext_resource type="PackedScene" path="res://scenes/FloatingText.tscn" id="FloatingText"]
+[ext_resource type="PackedScene" path="res://scenes/MainMenu.tscn" id="MainMenu"]
+[ext_resource type="PackedScene" path="res://scenes/History.tscn" id="History"]
+[ext_resource type="PackedScene" path="res://scenes/MortarShell.tscn" id="MortarShell"]
+[ext_resource type="PackedScene" path="res://scenes/PulseBolt.tscn" id="PulseBolt"]
+[ext_resource type="PackedScene" path="res://scenes/Results.tscn" id="Results"]
+[ext_resource type="PackedScene" path="res://scenes/SettingsMenu.tscn" id="Settings"]
+[ext_resource type="PackedScene" path="res://scenes/Shop.tscn" id="Shop"]
+[ext_resource type="PackedScene" path="res://scenes/VideoSettings.tscn" id="VideoSettings"]
+[ext_resource type="PackedScene" path="res://scenes/WaveRewards.tscn" id="WaveRewards"]
+
+[node name="Main" type="Control" unique_id=890184303]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+FloatingTextScene = ExtResource("FloatingText")
+EnemyScene = ExtResource("3")
+SpecialEnemyScene = ExtResource("special_enemy")
+EnemyVariantScenes = Dictionary[String, PackedScene]({
+"BroodLarva": ExtResource("brood_larva"),
+"Buffer": ExtResource("buffer"),
+"Larva": ExtResource("larva"),
+"Runner": ExtResource("runner"),
+"Splitter": ExtResource("splitter"),
+"Summoner": ExtResource("summoner"),
+"Tank": ExtResource("tank")
+})
+BuffReceiveScene = ExtResource("buff_receive")
+ShotScene = ExtResource("4")
+PulseBoltScene = ExtResource("PulseBolt")
+MortarShellScene = ExtResource("MortarShell")
+
+[node name="MainMenu" parent="." unique_id=970644131 instance=ExtResource("MainMenu")]
+layout_mode = 1
+
+[node name="History" parent="." instance=ExtResource("History")]
+visible = false
+layout_mode = 1
+
+[node name="Settings" parent="." unique_id=249548951 instance=ExtResource("Settings")]
+visible = false
+layout_mode = 1
+
+[node name="VideoSettings" parent="." instance=ExtResource("VideoSettings")]
+visible = false
+layout_mode = 1
+
+[node name="CharacterSelect" parent="." unique_id=1565157736 instance=ExtResource("CharacterSelect")]
+visible = false
+layout_mode = 1
+
+[node name="DifficultySelect" parent="." instance=ExtResource("DifficultySelect")]
+visible = false
+layout_mode = 1
+
+[node name="Battle" parent="." unique_id=1586715635 instance=ExtResource("Battle")]
+visible = false
+layout_mode = 1
+
+[node name="Shop" parent="." unique_id=1592346352 instance=ExtResource("Shop")]
+visible = false
+layout_mode = 1
+
+[node name="WaveRewards" parent="." unique_id=1905642315 instance=ExtResource("WaveRewards")]
+visible = false
+layout_mode = 1
+
+[node name="Results" parent="." unique_id=1746105648 instance=ExtResource("Results")]
+visible = false
+layout_mode = 1
+
+[node name="Feedback" parent="." unique_id=329030035 instance=ExtResource("Feedback")]

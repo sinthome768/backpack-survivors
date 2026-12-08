@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="Cell"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.13, 0.118, 0.10, 1)
+border_color = Color(0.32, 0.30, 0.27, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="Highlight"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.96, 0.70, 0.31, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.48, 1)
+
+[node name="AddCell" type="Button"]
+custom_minimum_size = Vector2(40, 40)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/normal = SubResource("Cell")
+theme_override_styles/hover = SubResource("Highlight")
+theme_override_styles/pressed = SubResource("Highlight")
+theme_override_styles/focus = SubResource("Highlight")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.84, 0.73, 0.55, 1)
+theme_override_colors/font_hover_color = Color(0.10, 0.07, 0.04, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.07, 0.04, 1)
+theme_override_colors/font_focus_color = Color(0.10, 0.07, 0.04, 1)
+text = "+"

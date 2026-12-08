@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/devices/weapon_upgrade_rig.png" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="Pose0"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose1"]
+atlas = ExtResource("atlas")
+region = Rect2(18, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose2"]
+atlas = ExtResource("atlas")
+region = Rect2(36, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose3"]
+atlas = ExtResource("atlas")
+region = Rect2(54, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose4"]
+atlas = ExtResource("atlas")
+region = Rect2(72, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose5"]
+atlas = ExtResource("atlas")
+region = Rect2(90, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose6"]
+atlas = ExtResource("atlas")
+region = Rect2(108, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="Pose7"]
+atlas = ExtResource("atlas")
+region = Rect2(126, 0, 18, 16)
+
+[sub_resource type="SpriteFrames" id="Construction"]
+animations = [{
+"frames": [
+    { "duration": 1.2, "texture": SubResource("Pose0") },
+    { "duration": 1.0, "texture": SubResource("Pose1") },
+    { "duration": 1.6, "texture": SubResource("Pose2") },
+    { "duration": 0.6, "texture": SubResource("Pose3") },
+    { "duration": 0.8, "texture": SubResource("Pose4") },
+    { "duration": 1.2, "texture": SubResource("Pose5") },
+    { "duration": 1.4, "texture": SubResource("Pose6") },
+    { "duration": 2.2, "texture": SubResource("Pose7") }
+],
+"loop": true,
+"name": &"work",
+"speed": 10.0
+}]
+
+[node name="WeaponUpgradeRig" type="Node2D"]
+texture_filter = 1
+z_index = 1
+
+[node name="Hammer" type="AnimatedSprite2D" parent="."]
+position = Vector2(-26, -30)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Construction")
+animation = &"work"
+autoplay = "work"
+centered = false
+
+[node name="HammerContact" type="Marker2D" parent="."]
+position = Vector2(-22, -10)

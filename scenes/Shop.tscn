@@ -1,0 +1,816 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/soul-collector.svg" id="dr_collector"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/wolf-totem.svg" id="dr_wolf-totem"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/fang-stone.svg" id="dr_fang-stone"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/bark-wrap.svg" id="dr_bark-wrap"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/cat-totem.svg" id="dr_cat-totem"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/bear-totem.svg" id="dr_bear-totem"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/calling-drum.svg" id="dr_calling-drum"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/sap-chalice.svg" id="dr_sap-chalice"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/raven-totem.svg" id="dr_raven-totem"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/hunt-mark.svg" id="dr_hunt-mark"]
+[ext_resource type="PackedScene" path="res://scenes/BalanceReadout.tscn" id="balance_readout"]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/tiny-lore/icons/icon_closed_tome.png" id="tome"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/simple.png" id="frame"]
+
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+
+[ext_resource type="PackedScene" path="res://scenes/ResearchNode.tscn" id="tech"]
+[ext_resource type="PackedScene" path="res://scenes/ShopShelf.tscn" id="shelf"]
+[ext_resource type="PackedScene" path="res://scenes/Backpack.tscn" id="inventory"]
+[ext_resource type="PackedScene" path="res://scenes/BaseStatsGrid.tscn" id="stats"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/salvager.svg" id="ic_salvager"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/mining-core.svg" id="ic_mining_core"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/fire-control.svg" id="ic_fire_control"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/pulse-gun.svg" id="ic_pulse_gun"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/mortar.svg" id="ic_mortar"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/scatter-gun.svg" id="ic_scatter_gun"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/sample-analyzer.svg" id="ic_sample_analyzer"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/amplifier-coil.svg" id="ic_amplifier_coil"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/overload-reactor.svg" id="ic_overload_reactor"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/heavy-mortar.svg" id="ic_heavy_mortar"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/cooling-fan.svg" id="ic_cooling_fan"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/railgun.svg" id="ic_railgun"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/scatter-gun.svg" id="ic_scatter_gun"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.072, 0.071, 0.076, 1)
+
+[sub_resource type="StyleBoxTexture" id="Border"]
+texture = ExtResource("frame")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="Status"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+bg_color = Color(0.12, 0.106, 0.09, 1)
+border_color = Color(0.46, 0.39, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="SmallAction"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.46, 0.39, 0.28, 1)
+bg_color = Color(0.11, 0.10, 0.09, 1)
+
+[sub_resource type="StyleBoxFlat" id="SmallHover"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.72, 0.29, 1)
+bg_color = Color(0.23, 0.16, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="SmallDisabled"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.21, 0.18, 1)
+bg_color = Color(0.077, 0.074, 0.074, 1)
+
+[sub_resource type="Animation" id="unfold"]
+resource_name = "unfold"
+length = 0.14
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:position:y")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.075, 0.14), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [10.0, 2.0, 0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:modulate:a")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.075, 0.14), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.0, 0.82, 1.0]}
+
+[sub_resource type="AnimationLibrary" id="unfoldLib"]
+_data = {&"unfold": SubResource("unfold")}
+
+[sub_resource type="StyleBoxFlat" id="ResearchFlashBorder"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.72, 0.29, 1)
+
+[sub_resource type="Animation" id="ResearchFlash"]
+resource_name = "flash"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.15, 0.48, 0.9, 1.2), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [1.0, 1.0, 0.0, 0.0, 1.0]}
+
+[sub_resource type="AnimationLibrary" id="ResearchFlashLibrary"]
+_data = {&"flash": SubResource("ResearchFlash")}
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("theme")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.044, 0.052, 1)
+
+[node name="Title" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -532.0
+offset_top = 24.0
+offset_right = -407.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+text = "Shop"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Gold" parent="." instance=ExtResource("balance_readout")]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_top = 42.0
+offset_right = 61.0
+offset_bottom = 80.0
+Caption = ""
+
+[node name="Science" parent="." instance=ExtResource("balance_readout")]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 73.0
+offset_top = 42.0
+offset_right = 230.0
+offset_bottom = 80.0
+Caption = ""
+
+[node name="Research" type="Button" parent="."]
+script = ExtResource("feedback_button")
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 236.0
+offset_top = 43.0
+offset_right = 340.0
+offset_bottom = 81.0
+tooltip_text = "Research"
+theme_override_font_sizes/font_size = 24
+text = ""
+theme_type_variation = &"RetroCompact"
+
+[node name="AvailableBorder" type="Panel" parent="Research"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ResearchFlashBorder")
+
+[node name="Motion" type="AnimationPlayer" parent="Research/AvailableBorder"]
+libraries = {&"": SubResource("ResearchFlashLibrary")}
+
+[node name="ShelfPanel" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -532.0
+offset_top = 96.0
+offset_right = -84.0
+offset_bottom = 638.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Border" type="Panel" parent="ShelfPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="UpperShelf" parent="." instance=ExtResource("shelf")]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -532.0
+offset_top = 107.0
+offset_right = -84.0
+offset_bottom = 361.0
+
+[node name="LowerShelf" parent="." instance=ExtResource("shelf")]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -532.0
+offset_top = 372.0
+offset_right = -84.0
+offset_bottom = 626.0
+
+[node name="RefreshShop" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -201.0
+offset_top = 43.0
+offset_right = -84.0
+offset_bottom = 81.0
+script = ExtResource("feedback_button")
+theme_type_variation = &"RetroCompact"
+text = ""
+
+[node name="StartWave" type="Button" parent="."]
+script = ExtResource("feedback_button")
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 162.0
+offset_top = 651.0
+offset_right = 340.0
+offset_bottom = 697.0
+text = "Next Wave"
+theme_type_variation = &"RetroPrimary"
+
+[node name="BaseStatsPanel" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 354.0
+offset_top = 96.0
+offset_right = 532.0
+offset_bottom = 295.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Border" type="Panel" parent="BaseStatsPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="Title" type="Label" parent="BaseStatsPanel"]
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 164.0
+offset_bottom = 36.0
+mouse_filter = 2
+text = "Base stats"
+vertical_alignment = 1
+
+[node name="Stats" parent="BaseStatsPanel" instance=ExtResource("stats")]
+anchor_right = 1.0
+offset_left = 42.0
+offset_top = 40.0
+offset_right = -14.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 7
+
+[node name="Inventory" parent="." instance=ExtResource("inventory")]
+
+[node name="ResearchPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Backdrop" type="ColorRect" parent="ResearchPanel"]
+offset_top = -10.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.024, 0.023, 0.026, 0.88)
+
+[node name="Surface" type="Panel" parent="ResearchPanel"]
+offset_left = 238.0
+offset_top = 47.0
+offset_right = 1042.0
+offset_bottom = 673.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="ResearchBorder" type="Panel" parent="ResearchPanel"]
+offset_left = 238.0
+offset_top = 47.0
+offset_right = 1042.0
+offset_bottom = 673.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="Title" type="Label" parent="ResearchPanel"]
+offset_left = 272.0
+offset_top = 67.0
+offset_right = 502.0
+offset_bottom = 121.0
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.86, 0.82, 0.73, 1)
+theme_override_font_sizes/font_size = 36
+text = "Research"
+
+[node name="Gold" parent="ResearchPanel" instance=ExtResource("balance_readout")]
+offset_left = 598.0
+offset_top = 74.0
+offset_right = 725.0
+offset_bottom = 112.0
+Caption = ""
+
+[node name="Points" parent="ResearchPanel" instance=ExtResource("balance_readout")]
+offset_left = 753.0
+offset_top = 74.0
+offset_right = 868.0
+offset_bottom = 112.0
+Caption = ""
+
+[node name="Close" type="Button" parent="ResearchPanel"]
+offset_left = 895.0
+offset_top = 74.0
+offset_right = 1007.0
+offset_bottom = 112.0
+text = "Close"
+theme_type_variation = &"RetroCompact"
+script = ExtResource("feedback_button")
+
+[node name="Branches" type="Node2D" parent="ResearchPanel"]
+
+[node name="Tier2" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(640, 227, 640, 295)
+width = 4.0
+default_color = Color(0.53, 0.44, 0.31, 1)
+
+[node name="Support0" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(608, 195, 540, 195, 540, 177, 496, 177)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="SupportFork0" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(540, 195, 540, 229, 394, 229, 394, 213, 384, 213)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Choice0" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(672, 195, 740, 195, 740, 177, 784, 177)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="ChoiceFork0" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(740, 195, 740, 229, 886, 229, 886, 213, 896, 213)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Tier3" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(640, 359, 640, 427)
+width = 4.0
+default_color = Color(0.53, 0.44, 0.31, 1)
+
+[node name="Support1" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(608, 327, 540, 327, 540, 327, 496, 327)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Choice1" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(672, 327, 740, 327, 740, 309, 784, 309)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="ChoiceFork1" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(740, 327, 740, 361, 886, 361, 886, 345, 896, 345)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Tier4" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(640, 491, 640, 559)
+width = 4.0
+default_color = Color(0.53, 0.44, 0.31, 1)
+
+[node name="Support2" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(608, 459, 540, 459, 540, 441, 496, 441)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="SupportFork2" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(540, 459, 540, 493, 394, 493, 394, 477, 384, 477)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Choice2" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(672, 459, 740, 459, 740, 441, 784, 441)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="ChoiceFork2" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(740, 459, 740, 493, 886, 493, 886, 477, 896, 477)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Support3" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(608, 591, 540, 591, 540, 573, 496, 573)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="SupportFork3" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(540, 591, 540, 625, 394, 625, 394, 609, 384, 609)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Choice3" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(672, 591, 740, 591, 740, 573, 784, 573)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="ChoiceFork3" type="Line2D" parent="ResearchPanel/Branches"]
+points = PackedVector2Array(740, 591, 740, 625, 886, 625, 886, 609, 896, 609)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Studies" type="Control" parent="ResearchPanel"]
+mouse_filter = 2
+
+[node name="UpgradedStockLink" type="Line2D" parent="ResearchPanel/Studies"]
+points = PackedVector2Array(384, 327, 432, 327)
+width = 2.0
+default_color = Color(0.32, 0.30, 0.26, 1)
+
+[node name="Salvage" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 181.0
+offset_right = 384.0
+offset_bottom = 245.0
+icon = ExtResource("ic_salvager")
+
+[node name="Vouchers" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 145.0
+offset_right = 496.0
+offset_bottom = 209.0
+icon = ExtResource("tome")
+
+[node name="BaseI" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 163.0
+offset_right = 672.0
+offset_bottom = 227.0
+text = "I"
+
+[node name="Mining" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 145.0
+offset_right = 848.0
+offset_bottom = 209.0
+icon = ExtResource("ic_mining_core")
+
+[node name="Grant" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 181.0
+offset_right = 960.0
+offset_bottom = 245.0
+theme_override_font_sizes/font_size = 32
+text = ""
+
+[node name="Workshop" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 295.0
+offset_right = 496.0
+offset_bottom = 359.0
+icon = ExtResource("ic_fire_control")
+
+[node name="UpgradedStock" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 295.0
+offset_right = 384.0
+offset_bottom = 359.0
+icon = ExtResource("ic_scatter_gun")
+
+[node name="BaseII" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 295.0
+offset_right = 672.0
+offset_bottom = 359.0
+text = "II"
+
+[node name="Pulse" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 277.0
+offset_right = 848.0
+offset_bottom = 341.0
+icon = ExtResource("ic_pulse_gun")
+
+[node name="Shells" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 313.0
+offset_right = 960.0
+offset_bottom = 377.0
+icon = ExtResource("ic_mortar")
+
+[node name="Compact" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 445.0
+offset_right = 384.0
+offset_bottom = 509.0
+icon = ExtResource("ic_sample_analyzer")
+
+[node name="Locks" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 409.0
+offset_right = 496.0
+offset_bottom = 473.0
+
+
+[node name="BaseIII" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 427.0
+offset_right = 672.0
+offset_bottom = 491.0
+text = "III"
+
+[node name="Coils" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 409.0
+offset_right = 848.0
+offset_bottom = 473.0
+icon = ExtResource("ic_amplifier_coil")
+
+[node name="Independent" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 445.0
+offset_right = 960.0
+offset_bottom = 509.0
+icon = ExtResource("ic_overload_reactor")
+
+[node name="Armory" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 577.0
+offset_right = 384.0
+offset_bottom = 641.0
+icon = ExtResource("ic_heavy_mortar")
+
+[node name="Overdrive" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 541.0
+offset_right = 496.0
+offset_bottom = 605.0
+icon = ExtResource("ic_cooling_fan")
+
+[node name="BaseIV" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 559.0
+offset_right = 672.0
+offset_bottom = 623.0
+text = "IV"
+
+[node name="Armor" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 541.0
+offset_right = 848.0
+offset_bottom = 605.0
+icon = ExtResource("ic_railgun")
+
+[node name="Swarm" parent="ResearchPanel/Studies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 577.0
+offset_right = 960.0
+offset_bottom = 641.0
+icon = ExtResource("ic_scatter_gun")
+
+[node name="Padlock" type="Node2D" parent="ResearchPanel/Studies/Locks"]
+position = Vector2(6, 5)
+scale = Vector2(2, 2)
+
+[node name="Shackle" type="Line2D" parent="ResearchPanel/Studies/Locks/Padlock"]
+points = PackedVector2Array(9,13,9,7,11,5,16,5,18,7,18,13)
+width = 2.0
+default_color = Color(0.95, 0.94, 0.91, 1)
+
+[node name="Body" type="Polygon2D" parent="ResearchPanel/Studies/Locks/Padlock"]
+polygon = PackedVector2Array(6,12,20,12,20,21,6,21)
+color = Color(0.95, 0.94, 0.91, 1)
+
+[node name="Keyhole" type="Polygon2D" parent="ResearchPanel/Studies/Locks/Padlock"]
+polygon = PackedVector2Array(12,14,15,14,15,18,12,18)
+color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="DruidStudies" type="Control" parent="ResearchPanel"]
+visible = false
+mouse_filter = 2
+
+[node name="TotemResonance" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 181.0
+offset_right = 384.0
+offset_bottom = 245.0
+icon = ExtResource("dr_calling-drum")
+
+[node name="Vouchers" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 145.0
+offset_right = 496.0
+offset_bottom = 209.0
+icon = ExtResource("tome")
+
+[node name="BaseI" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 163.0
+offset_right = 672.0
+offset_bottom = 227.0
+text = "I"
+
+[node name="WolfVanguard" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 145.0
+offset_right = 848.0
+offset_bottom = 209.0
+icon = ExtResource("dr_wolf-totem")
+
+[node name="SoulGathering" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 181.0
+offset_right = 960.0
+offset_bottom = 245.0
+icon = ExtResource("dr_collector")
+
+[node name="TrailSense" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 295.0
+offset_right = 496.0
+offset_bottom = 359.0
+icon = ExtResource("dr_wolf-totem")
+
+[node name="BaseII" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 295.0
+offset_right = 672.0
+offset_bottom = 359.0
+text = "II"
+
+[node name="FangTraining" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 277.0
+offset_right = 848.0
+offset_bottom = 341.0
+icon = ExtResource("dr_fang-stone")
+
+[node name="ThickHide" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 313.0
+offset_right = 960.0
+offset_bottom = 377.0
+icon = ExtResource("dr_bark-wrap")
+
+[node name="KeenEyes" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 445.0
+offset_right = 384.0
+offset_bottom = 509.0
+icon = ExtResource("dr_cat-totem")
+
+[node name="Locks" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 409.0
+offset_right = 496.0
+offset_bottom = 473.0
+
+
+[node name="BaseIII" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 427.0
+offset_right = 672.0
+offset_bottom = 491.0
+text = "III"
+
+[node name="PackBond" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 409.0
+offset_right = 848.0
+offset_bottom = 473.0
+icon = ExtResource("dr_bear-totem")
+
+[node name="Menagerie" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 445.0
+offset_right = 960.0
+offset_bottom = 509.0
+icon = ExtResource("dr_calling-drum")
+
+[node name="Renewal" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 577.0
+offset_right = 384.0
+offset_bottom = 641.0
+icon = ExtResource("dr_sap-chalice")
+
+[node name="QuickCall" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 541.0
+offset_right = 496.0
+offset_bottom = 605.0
+icon = ExtResource("dr_calling-drum")
+
+[node name="BaseIV" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 559.0
+offset_right = 672.0
+offset_bottom = 623.0
+text = "IV"
+
+[node name="RazorClaws" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 784.0
+offset_top = 541.0
+offset_right = 848.0
+offset_bottom = 605.0
+icon = ExtResource("dr_raven-totem")
+
+[node name="FinishingInstinct" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 577.0
+offset_right = 960.0
+offset_bottom = 641.0
+icon = ExtResource("dr_hunt-mark")
+
+[node name="Padlock" type="Node2D" parent="ResearchPanel/DruidStudies/Locks"]
+position = Vector2(6, 5)
+scale = Vector2(2, 2)
+
+[node name="Shackle" type="Line2D" parent="ResearchPanel/DruidStudies/Locks/Padlock"]
+points = PackedVector2Array(9,13,9,7,11,5,16,5,18,7,18,13)
+width = 2.0
+default_color = Color(0.95, 0.94, 0.91, 1)
+
+[node name="Body" type="Polygon2D" parent="ResearchPanel/DruidStudies/Locks/Padlock"]
+polygon = PackedVector2Array(6,12,20,12,20,21,6,21)
+color = Color(0.95, 0.94, 0.91, 1)
+
+[node name="Keyhole" type="Polygon2D" parent="ResearchPanel/DruidStudies/Locks/Padlock"]
+polygon = PackedVector2Array(12,14,15,14,15,18,12,18)
+color = Color(0.15, 0.13, 0.11, 1)
+
+[node name="Tip" type="PanelContainer" parent="ResearchPanel"]
+visible = false
+z_index = 5
+custom_minimum_size = Vector2(296, 0)
+mouse_filter = 2
+theme_type_variation = &"TooltipPanel"
+
+[node name="Content" type="VBoxContainer" parent="ResearchPanel/Tip"]
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="ResearchPanel/Tip/Content"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.8, 0.51, 1)
+
+[node name="Effect" type="Label" parent="ResearchPanel/Tip/Content"]
+mouse_filter = 2
+autowrap_mode = 3
+custom_minimum_size = Vector2(272, 0)
+
+[node name="State" type="Label" parent="ResearchPanel/Tip/Content"]
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.64, 0.85, 0.9, 1)
+
+[node name="Motion" type="AnimationPlayer" parent="ResearchPanel"]
+libraries = {&"": SubResource("unfoldLib")}

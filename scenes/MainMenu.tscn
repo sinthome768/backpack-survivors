@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/weathered_temple.png" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/tiny-lore/icons/icon_lit_torch.png" id="torch"]
+
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.071, 0.070, 0.076, 1)
+
+[sub_resource type="StyleBoxTexture" id="Border"]
+texture = ExtResource("frame")
+texture_margin_left = 36.0
+texture_margin_top = 36.0
+texture_margin_right = 36.0
+texture_margin_bottom = 36.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("theme")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.044, 0.052, 1)
+
+[node name="MenuSurface" type="Panel" parent="."]
+offset_left = 354.0
+offset_top = 130.0
+offset_right = 926.0
+offset_bottom = 590.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="MenuBorder" type="Panel" parent="."]
+offset_left = 346.0
+offset_top = 122.0
+offset_right = 934.0
+offset_bottom = 598.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border")
+
+[node name="Torch" type="TextureRect" parent="."]
+offset_left = 616.0
+offset_top = 187.0
+offset_right = 664.0
+offset_bottom = 235.0
+mouse_filter = 2
+texture = ExtResource("torch")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+offset_left = 398.0
+offset_top = 245.0
+offset_right = 882.0
+offset_bottom = 325.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 48
+text = "Backpack Survivors"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="."]
+script = ExtResource("feedback_button")
+offset_left = 516.0
+offset_top = 330.0
+offset_right = 764.0
+offset_bottom = 376.0
+text = "Start"
+theme_type_variation = &"RetroCompact"
+
+[node name="History" type="Button" parent="."]
+script = ExtResource("feedback_button")
+offset_left = 516.0
+offset_top = 389.0
+offset_right = 764.0
+offset_bottom = 435.0
+text = "Run History"
+theme_type_variation = &"RetroCompact"
+
+[node name="Settings" type="Button" parent="."]
+script = ExtResource("feedback_button")
+offset_left = 516.0
+offset_top = 448.0
+offset_right = 764.0
+offset_bottom = 494.0
+text = "Settings"
+theme_type_variation = &"RetroCompact"
+
+[node name="Quit" type="Button" parent="."]
+script = ExtResource("feedback_button")
+offset_left = 516.0
+offset_top = 507.0
+offset_right = 764.0
+offset_bottom = 553.0
+text = "Quit"
+theme_type_variation = &"RetroCompact"
+

@@ -1,0 +1,913 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# 菜单与设置
+msgid "Backpack Survivors"
+msgstr "背包幸存者"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Video Settings"
+msgstr "视频设置"
+
+msgid "Window Resolution"
+msgstr "窗口分辨率"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Master Volume"
+msgstr "总音量"
+
+msgid "Music"
+msgstr "背景音乐"
+
+msgid "Sound Effects"
+msgstr "音效"
+
+msgid "Damage Numbers"
+msgstr "伤害跳字"
+
+msgid "Resource Numbers"
+msgstr "资源跳字"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Engineering Base"
+msgstr "工程基地"
+
+msgid "A standard engineering site that can upgrade weapons.\nStarts with one immovable mining device."
+msgstr "标准的工程类工地，可以升级武器。\n初始自带一个不可移动的采矿装置"
+
+msgid "Starting Stats"
+msgstr "初始属性"
+
+msgid "Deploy"
+msgstr "出击"
+
+msgid "Main Menu"
+msgstr "主菜单"
+
+
+# 商店、背包与战斗
+msgid "Shop"
+msgstr "商店"
+
+msgid "Research"
+msgstr "科研"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Free roll x{0}"
+msgstr "免费刷新 ×{0}"
+
+msgid "Next Wave"
+msgstr "下一波"
+
+msgid "Base stats"
+msgstr "基地属性"
+
+msgid "Flat damage"
+msgstr "额外伤害"
+
+msgid "Attack speed"
+msgstr "攻击速度"
+
+msgid "Damage bonus"
+msgstr "伤害加成"
+
+msgid "Crit chance"
+msgstr "暴击率"
+
+msgid "Crit damage"
+msgstr "暴击伤害"
+
+msgid "Range"
+msgstr "射程"
+
+msgid "Range  {0:0.##}"
+msgstr "射程  {0:0.##}"
+
+msgid "Boost Capacitor"
+msgstr "增压电容"
+
+msgid "Frequency Chip"
+msgstr "稳频芯片"
+
+msgid "Calibrator"
+msgstr "自校准处理器"
+
+msgid "Targeting Chip"
+msgstr "瞄准芯片"
+
+msgid "Impact Analyzer"
+msgstr "冲击分析仪"
+
+msgid "Range Antenna"
+msgstr "广域天线"
+
+msgid "Shell Analyzer"
+msgstr "甲壳分析仪"
+
+msgid "Support Frame"
+msgstr "承重骨架"
+
+msgid "Shock Mount"
+msgstr "抗震底座"
+
+msgid "Flat damage +{0}"
+msgstr "额外伤害 +{0}"
+
+msgid "Attack speed +{0}%"
+msgstr "攻击速度 +{0}%"
+
+msgid "Damage bonus +{0}%"
+msgstr "伤害加成 +{0}%"
+
+msgid "Crit chance +{0}%"
+msgstr "暴击率 +{0}%"
+
+msgid "Crit damage +{0}%"
+msgstr "暴击伤害 +{0}%"
+
+msgid "Weapon range +{0}"
+msgstr "武器射程 +{0}"
+
+msgid "Damage vs. armor +{0}%"
+msgstr "对重甲伤害 +{0}%"
+
+msgid "Max health +{0}"
+msgstr "生命上限 +{0}"
+
+msgid "Contact damage -{0}"
+msgstr "受到的接触伤害 -{0}"
+
+msgid "Every 2 equipped wave clears: {0}. Max {1}."
+msgstr "装备期间每守完两波，加成 {0}，最高 {1}。"
+
+msgid "Lock offer"
+msgstr "锁定商品"
+
+msgid "Unlock offer"
+msgstr "解锁商品"
+
+msgid "Equipped"
+msgstr "装备区"
+
+msgid "Storage"
+msgstr "仓库"
+
+msgid "Equip"
+msgstr "装备"
+
+msgid "Unequip"
+msgstr "卸下"
+
+msgid "Rotate"
+msgstr "旋转"
+
+msgid "Sell"
+msgstr "出售"
+
+msgid "Upgrade"
+msgstr "升级"
+
+msgid "Locks this weapon in place. Offline next wave."
+msgstr "锁定武器位置，下一波停火。"
+
+msgid "Upgrading during the next wave."
+msgstr "下一波施工，期间停火。"
+
+msgid "Upgrade +{0}   {1} [ore]   ·   1 wave"
+msgstr "升至 +{0}　{1} [ore] · 1波"
+
+msgid "{0}. Offline next wave."
+msgstr "{0}。下一波停火。"
+
+msgid "Upgrading · offline for one wave"
+msgstr "升级施工中，停火一波"
+
+msgid "OFF"
+msgstr "停火"
+
+msgid "CRIT"
+msgstr "暴击"
+
+msgid "+6HP"
+msgstr "+6血"
+
+msgid "Equip a weapon."
+msgstr "请先装备武器。"
+
+msgid "+{0}RP"
+msgstr "+{0}研"
+
+msgid "+{0} SH"
+msgstr "+{0}护盾"
+
+msgid "Wave {0}/{1}"
+msgstr "第 {0}/{1} 波"
+
+msgid "{0:00}s"
+msgstr "{0:00}秒"
+
+msgid "{0} left"
+msgstr "剩余 {0} 只"
+
+msgid "Cleared"
+msgstr "清场"
+
+msgid "FINISH"
+msgstr "完成"
+
+msgid "+{0} XP"
+msgstr "+{0} 经验"
+
+msgid "+{0} RP"
+msgstr "+{0} 科研点"
+
+
+# 武器与设备
+msgid "Common"
+msgstr "普通"
+
+msgid "Uncommon"
+msgstr "罕见"
+
+msgid "Rare"
+msgstr "稀有"
+
+msgid "Very Rare"
+msgstr "非常稀有"
+
+msgid "Mining Shaft"
+msgstr "矿井"
+
+msgid "Pulse Gun"
+msgstr "脉冲枪"
+
+msgid "Mortar"
+msgstr "迫击炮"
+
+msgid "Boost Coil"
+msgstr "增幅线圈"
+
+msgid "Refinery"
+msgstr "精炼炉"
+
+msgid "Sample Analyzer"
+msgstr "样本分析仪"
+
+msgid "Repair Station"
+msgstr "维修站"
+
+msgid "Scatter Gun"
+msgstr "近防霰弹炮"
+
+msgid "Cooling Fan"
+msgstr "冷却风扇"
+
+msgid "Stasis Launcher"
+msgstr "阻滞发射器"
+
+msgid "Railgun"
+msgstr "穿甲轨道炮"
+
+msgid "Buffer Armor"
+msgstr "缓冲装甲"
+
+msgid "Fire Control"
+msgstr "火控阵列"
+
+msgid "Arc Tower"
+msgstr "连锁电弧塔"
+
+msgid "Overload Reactor"
+msgstr "过载反应堆"
+
+msgid "Heavy Mortar"
+msgstr "重型迫击炮"
+
+msgid "Deep Refinery"
+msgstr "深层精炼炉"
+
+msgid "Alien Booster"
+msgstr "异星增幅器"
+
+msgid "Fires every {0:0.##}s for {1} damage."
+msgstr "每 {0:0.##} 秒射击，造成 {1} 点伤害。"
+
+msgid "Deals {1} damage in an area."
+msgstr "造成 {1} 点范围伤害。"
+
+msgid "Each shared edge grants +{0} weapon damage."
+msgstr "每条接触边使武器伤害 +{0}。"
+
+msgid "Adjacent weapons gain +{0} damage."
+msgstr "相邻武器伤害 +{0}。"
+
+msgid "Produce {0} [ore] every 20 seconds of combat."
+msgstr "每战斗 20 秒产出 {0} [ore]。"
+
+msgid "Earn 2 RP per wave."
+msgstr "每波获得 2 科研点。"
+
+msgid "Heal 6 HP every 5s."
+msgstr "每 5 秒恢复 6 生命。"
+
+msgid "3 pellets at close range."
+msgstr "近距离扇射 3 枚弹丸。"
+
+msgid "Linked weapons: +20% speed."
+msgstr "相邻武器攻击速度 +20%。"
+
+msgid "Area slow: 35% for 1.5s."
+msgstr "范围减速 35%，持续 1.5 秒。"
+
+msgid "Pierces 3. Targets armor first."
+msgstr "贯穿 3 个目标，优先瞄准重甲。"
+
+msgid "Start each wave with 18 shield."
+msgstr "每波开始获得 18 护盾。"
+
+msgid "Adjacent or diagonal: +20% crit chance, +25% crit damage."
+msgstr "相邻含斜向：暴击率 +20%，暴伤 +25%。"
+
+msgid "Chains to 5: 18 / 12 / 8 / 6 / 6. Only jumps 2 and 3 can repeat at half damage."
+msgstr "最多连锁 5 个目标，伤害 18 / 12 / 8 / 6 / 6。仅第 2、3 段可半伤回击。"
+
+msgid "Up to 2 cells in a straight line: +35% attack speed, +15% damage."
+msgstr "横竖两格内的武器攻速 +35%，伤害 +15%。"
+
+msgid "Deals {1} area damage at long range."
+msgstr "远程造成 {1} 点范围伤害。"
+
+msgid "Area slow: 35% for {0:0.#}s."
+msgstr "范围减速 35%，持续 {0:0.#} 秒。"
+
+msgid "{0:0.##} base damage."
+msgstr "基础伤害 {0:0.##}。"
+
+msgid "+0.5s slow duration"
+msgstr "减速时间 +0.5 秒"
+
+msgid "+25% of base damage"
+msgstr "增加初始基础伤害的 25%"
+
+msgid "+25% attack speed"
+msgstr "攻击速度 +25%"
+
+msgid "50% chance of one extra shot"
+msgstr "50% 概率额外发射一发"
+
+msgid "Shot interval  {0:0.0} s"
+msgstr "射击间隔 {0:0.0} 秒"
+
+msgid " (+{0} linked)"
+msgstr "（相邻加伤 +{0}）"
+
+msgid "Damage  {0}"
+msgstr "伤害 {0}"
+
+msgid "Knockback  {0} px"
+msgstr "击退 {0} 像素"
+
+msgid "Crit  {0}% / {1}%"
+msgstr "暴击率 {0}% / 暴伤 {1}%"
+
+
+# 科研
+msgid "Base I"
+msgstr "大本营 I"
+
+msgid "Basic equipment and supplies."
+msgstr "开放基础设备与补给。"
+
+msgid "Parts recovery"
+msgstr "零件回收"
+
+msgid "Sell any item for 3 extra [ore]."
+msgstr "每次出售任意物品额外获得 3 [ore]。"
+
+msgid "Shop vouchers"
+msgstr "商店券"
+
+msgid "After each wave, reset free shop refreshes to 2."
+msgstr "每波结束后，免费刷新次数重置为 2 次。"
+
+msgid "Increased output"
+msgstr "增产"
+
+msgid "Mining Shafts, Refineries and Deep Refineries each produce 1 extra [ore] every 20 seconds of combat."
+msgstr "中央矿井、精炼炉和深层精炼炉每台每战斗 20 秒多产 1 [ore]。"
+
+msgid "Startup capital"
+msgstr "启动资金"
+
+msgid "Receive 18 [ore] immediately."
+msgstr "立即获得 18 [ore]。"
+
+msgid "Base II"
+msgstr "大本营 II"
+
+msgid "Heavy Mortar and uncommon equipment can appear in shops."
+msgstr "商店可刷出重型迫击炮和罕见设备。"
+
+msgid "Weapon workshop"
+msgstr "武器工坊"
+
+msgid "Upgrade equipped weapons to +4. Each refit takes one wave."
+msgstr "已装备的武器最高升至 +4，每次改装耗时一波。"
+
+msgid "Upgraded stock"
+msgstr "强化货源"
+
+msgid "New shop stock can include weapons upgraded to +1 through +4."
+msgstr "商店补货时有概率出现 +1 至 +4 的强化武器。"
+
+msgid "Pulse tuning"
+msgstr "脉冲调校"
+
+msgid "Pulse guns gain 1 damage per shot."
+msgstr "脉冲枪每发伤害 +1。"
+
+msgid "Wide shells"
+msgstr "广域炮弹"
+
+msgid "Mortar and Heavy Mortar blast radius +10%."
+msgstr "迫击炮和重型迫击炮爆炸半径 +10%。"
+
+msgid "Base III"
+msgstr "大本营 III"
+
+msgid "Deep Refinery, Alien Booster and rare equipment enter the shop pool."
+msgstr "商店可刷出深层精炼炉、异星增幅器和稀有设备。"
+
+msgid "Compact lab"
+msgstr "微型实验室"
+
+msgid "Sample analyzers occupy two cells and keep their full output."
+msgstr "样本分析仪缩至两格，产出不变。"
+
+msgid "Stock locks"
+msgstr "货品锁定"
+
+msgid "Toggle the lock on any offer to keep it across refreshes and waves."
+msgstr "锁定的商品会保留到下次刷新和后续波次。"
+
+msgid "Coil optimization"
+msgstr "线圈优化"
+
+msgid "Boost coils grant +2 weapon damage per shared edge."
+msgstr "增幅线圈每与武器共用一条边，该武器伤害 +2。"
+
+msgid "Self powered"
+msgstr "独立供能"
+
+msgid "Weapons without an adjacent booster gain +4 damage."
+msgstr "未与增幅模块相邻的武器伤害 +4。"
+
+msgid "Base IV"
+msgstr "大本营 IV"
+
+msgid "Very rare equipment enters the shop. Newly stocked weapons are at least +1."
+msgstr "商店可刷出非常稀有的设备，新上架的武器至少为 +1。"
+
+msgid "Select armory"
+msgstr "精选军备"
+
+msgid "Reveal one upgraded weapon to purchase here before the next wave."
+msgstr "随机提供一件已升级的武器，可在下波前于此购买。"
+
+msgid "Overdrive"
+msgstr "超载射击"
+
+msgid "Fire 15% faster during the first and last 10 seconds of every wave."
+msgstr "每波前 10 秒和最后 10 秒，攻击速度提高 15%。"
+
+msgid "Armor piercing"
+msgstr "穿甲弹"
+
+msgid "Deal 15% more damage to armored enemies."
+msgstr "对装甲敌人的伤害 +15%。"
+
+msgid "Swarm rounds"
+msgstr "杀虫弹"
+
+msgid "Deal 15% more damage to ordinary enemies."
+msgstr "对非装甲敌人的伤害 +15%。"
+
+msgid "{0}  /  {1} [ore]"
+msgstr "{0} / {1} [ore]"
+
+msgid "Researched"
+msgstr "已研究"
+
+msgid "Excluded by {0}"
+msgstr "已选择互斥科技：{0}"
+
+msgid "{0} RP"
+msgstr "{0} 科研点"
+
+msgid "  /  Requires Base {0}"
+msgstr " / 需要大本营 {0}"
+
+msgid "  /  Requires {0}"
+msgstr " / 需要「{0}」"
+
+msgid "  /  Need {0} more"
+msgstr " / 还差 {0} 点"
+
+msgid "Alternative to {0}"
+msgstr "与「{0}」互斥"
+
+
+# 结算与升级
+msgid "Enemies defeated"
+msgstr "击杀数"
+
+msgid "Experience"
+msgstr "经验"
+
+msgid "Research points"
+msgstr "科研点"
+
+msgid "Hull integrity"
+msgstr "基地生命"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Wave {0} cleared"
+msgstr "第 {0} 波已守住"
+
+msgid "Level up ({0})"
+msgstr "升级（{0}）"
+
+msgid "Enter shop"
+msgstr "进入商店"
+
+msgid "Evacuate"
+msgstr "撤离"
+
+msgid "Evacuated"
+msgstr "成功撤离"
+
+msgid "Failed"
+msgstr "基地失守"
+
+msgid "Level {0} upgrade"
+msgstr "{0} 级奖励"
+
+msgid "Place a backpack cell"
+msgstr "选择装备格位置"
+
+msgid "Damage  +2"
+msgstr "额外伤害 +2"
+
+msgid "Attack speed  +10%"
+msgstr "攻击速度 +10%"
+
+msgid "Damage multiplier  +10%"
+msgstr "伤害加成 +10%"
+
+msgid "Critical chance  +5%"
+msgstr "暴击率 +5%"
+
+msgid "Critical damage  +20%"
+msgstr "暴击伤害 +20%"
+
+msgid "Expand backpack  +1 cell"
+msgstr "扩建装备区 +1 格"
+
+msgid "Run History"
+msgstr "游戏历史"
+
+msgid "Open records folder"
+msgstr "打开记录文件夹"
+
+msgid "No runs recorded yet"
+msgstr "还没有对局记录"
+
+msgid "Unfinished"
+msgstr "未完成"
+
+msgid "{0:yyyy-MM-dd HH:mm}   {1} · W{2}"
+msgstr "{0:yyyy-MM-dd HH:mm}   {1} · 第{2}波"
+
+msgid "Wave {0}   ·   {1}"
+msgstr "第 {0} 波   ·   {1}"
+
+msgid "Ore +{0}  (base {1} + devices {2})     RP +{3}     XP +{4}     Kills {5}"
+msgstr "矿石 +{0}（基础 {1} + 设备 {2}）    科研 +{3}    经验 +{4}    击杀 {5}"
+
+msgid "HP   Start {0}     Lowest {1}     Last {2}/{3}"
+msgstr "生命    开波 {0}    最低 {1}    最后 {2}/{3}"
+
+msgid "No purchases"
+msgstr "无购买记录"
+
+msgid "{0} ({1} [ore])"
+msgstr "{0}（{1} [ore]）"
+
+msgid "Purchased   {0}"
+msgstr "已购    {0}"
+
+msgid "Enter endless"
+msgstr "进入无尽模式"
+
+msgid "End run"
+msgstr "结束本局"
+
+msgid "Victory"
+msgstr "胜利"
+
+msgid "Endless {0}"
+msgstr "无尽第 {0} 波"
+
+msgid "Endless {0} cleared"
+msgstr "无尽第 {0} 波已守住"
+
+msgid "{0:yyyy-MM-dd HH:mm}   {1} · Endless {2}"
+msgstr "{0:yyyy-MM-dd HH:mm}   {1} · 无尽第 {2} 波"
+
+msgid "Endless {0}   ·   {1}"
+msgstr "无尽第 {0} 波   ·   {1}"
+
+msgid "Select Difficulty"
+msgstr "选择难度"
+
+msgid "Standard enemy health"
+msgstr "敌人生命正常"
+
+msgid "Standard enemy damage"
+msgstr "敌人伤害正常"
+
+msgid "{0:0}% less enemy health"
+msgstr "敌人生命减少 {0:0}%"
+
+msgid "{0:0}% less enemy damage"
+msgstr "敌人伤害减少 {0:0}%"
+
+msgid "More expensive shops"
+msgstr "更贵的商店"
+
+msgid "Fully heal between waves"
+msgstr "波间总是恢复满生命值"
+
+msgid "Two bosses on wave 15"
+msgstr "第 15 波同时出现两个 Boss"
+
+msgid "Heal {0}% of missing HP between waves"
+msgstr "波间只恢复缺失生命值的 {0}%"
+
+msgid "Start Game"
+msgstr "开始游戏"
+
+msgid "Druid"
+msgstr "德鲁伊"
+
+msgid "Totems summon animals throughout each wave."
+msgstr "图腾在战斗中持续召唤动物。"
+
+msgid "Wolf Totem"
+msgstr "狼图腾"
+
+msgid "Bear Totem"
+msgstr "熊图腾"
+
+msgid "Raven Totem"
+msgstr "渡鸦图腾"
+
+msgid "Cat Totem"
+msgstr "猫图腾"
+
+msgid "Wolves intercept nearby enemies."
+msgstr "狼主动迎击附近的敌人。"
+
+msgid "Bears guard the totem. Every fourth hit strikes an area."
+msgstr "熊守卫图腾，每第四击造成范围伤害。"
+
+msgid "Untargetable ravens dive at enemy support."
+msgstr "渡鸦免伤，俯冲优先攻击支援怪。"
+
+msgid "Cats blink to the weakest enemy and vanish after striking."
+msgstr "瞬移抓击残血敌人，随后隐去。"
+
+msgid "Summon health"
+msgstr "召唤物生命"
+
+msgid "Summon damage"
+msgstr "召唤物攻击"
+
+msgid "Summon rate"
+msgstr "召唤速度"
+
+msgid "Summon multiplier"
+msgstr "召唤物伤害加成"
+
+msgid "Summon crit chance"
+msgstr "召唤物暴击率"
+
+msgid "Summon crit damage"
+msgstr "召唤物暴击伤害"
+
+msgid "Summon damage  +1"
+msgstr "召唤物攻击  +1"
+
+msgid "Summon rate  +10%"
+msgstr "召唤速度  +10%"
+
+msgid "Summon multiplier  +10%"
+msgstr "召唤物伤害加成  +10%"
+
+msgid "Summon crit chance  +5%"
+msgstr "召唤物暴击率  +5%"
+
+msgid "Summon crit damage  +20%"
+msgstr "召唤物暴击伤害  +20%"
+
+msgid "Summon health  +8"
+msgstr "召唤物生命  +8"
+
+msgid "HP {0}   Damage {1}"
+msgstr "生命 {0}   攻击 {1}"
+
+msgid "Summon {0:0.#}s   Attack {1:0.##}s"
+msgstr "召唤间隔 {0:0.#} 秒   攻击间隔 {1:0.##} 秒"
+
+msgid "Summon stats"
+msgstr "召唤属性"
+
+msgid "Max HP"
+msgstr "生命上限"
+
+msgid "Chains up to five hits."
+msgstr "最多连锁五段。"
+
+msgid "Bark Wrap"
+msgstr "树皮护腕"
+
+msgid "Fang Stone"
+msgstr "磨牙石"
+
+msgid "Calling Drum"
+msgstr "唤兽鼓"
+
+msgid "Hunt Mark"
+msgstr "猎印"
+
+msgid "Blood Sigil"
+msgstr "吸血印记"
+
+msgid "Linked summons: +12 HP."
+msgstr "相邻图腾：动物生命 +12。"
+
+msgid "Linked summons: +3 attack."
+msgstr "相邻图腾：动物攻击 +3。"
+
+msgid "Linked totems: +25% summon rate."
+msgstr "相邻图腾：召唤速度 +25%。"
+
+msgid "Linked hits: +6 damage at 20 HP or less."
+msgstr "相邻动物对余血≤20的目标额外造成6伤害。"
+
+msgid "Linked summons: heal 5 HP on a killing strike."
+msgstr "相邻图腾：动物击杀回血5点。"
+
+msgid "Grove I"
+msgstr "林地 I"
+
+msgid "Wolf Totems and Soul Collectors enter the shop."
+msgstr "商店开放狼图腾与灵魂收集器。"
+
+msgid "Grove II"
+msgstr "林地 II"
+
+msgid "Cat Totems enter the shop."
+msgstr "商店开放猫图腾。"
+
+msgid "Trail sense"
+msgstr "追踪本能"
+
+msgid "Animals detect enemies 40 pixels farther away."
+msgstr "动物的索敌范围增加 40 像素。"
+
+msgid "Honed fangs"
+msgstr "磨砺利牙"
+
+msgid "Animals gain 3 attack."
+msgstr "动物攻击力增加 3。"
+
+msgid "Thick hide"
+msgstr "厚皮"
+
+msgid "Animals gain 14 maximum HP."
+msgstr "动物生命上限增加 14。"
+
+msgid "Grove III"
+msgstr "林地 III"
+
+msgid "Bear Totems enter the shop."
+msgstr "商店开放熊图腾。"
+
+msgid "Keen eyes"
+msgstr "锐目"
+
+msgid "Animals gain 8 percentage points of critical chance."
+msgstr "动物暴击率增加 8 个百分点。"
+
+msgid "Pack bond"
+msgstr "同族羁绊"
+
+msgid "With two or more totems of one species, that species gains +15% damage."
+msgstr "装备至少两座同种图腾时，该物种的伤害加成增加 15%。"
+
+msgid "Wild chorus"
+msgstr "群兽合鸣"
+
+msgid "With three different species equipped, all totems summon 15% faster."
+msgstr "装备至少三种图腾时，所有图腾的召唤速度增加 15%。"
+
+msgid "Grove IV"
+msgstr "林地 IV"
+
+msgid "Raven Totems enter the shop."
+msgstr "商店开放渡鸦图腾。"
+
+msgid "Lifeblood"
+msgstr "生息"
+
+msgid "Animals recover 3 HP on a killing strike."
+msgstr "动物造成击杀时回复 3 点生命。"
+
+msgid "Primal call"
+msgstr "原野召唤"
+
+msgid "All totems gain 15% summon speed."
+msgstr "所有图腾的召唤速度增加 15%。"
+
+msgid "Razor claws"
+msgstr "裂爪"
+
+msgid "Animal critical damage increases by 30 percentage points."
+msgstr "动物暴击伤害增加 30 个百分点。"
+
+msgid "Finishing instinct"
+msgstr "终猎本能"
+
+msgid "Animals deal 8 extra damage to enemies at 20 HP or less."
+msgstr "对当前生命不超过 20 的敌人，动物额外造成 8 点伤害。"
+
+msgid "Soul Collector"
+msgstr "灵魂收集器"
+
+msgid "Collect 20 souls for 1 RP. Unspent souls carry between waves."
+msgstr "每收集 20 个灵魂兑换 1 科研点，余数跨波保留。"
+
+msgid "{0}/{1} souls"
+msgstr "灵魂 {0}/{1}"
+
+msgid "  /  Requires Grove {0}"
+msgstr "  /  需要林地 {0}"
+
+msgid "Totem resonance"
+msgstr "共鸣图腾"
+
+msgid "Totems next to one or more Soul Collectors gain 15% summon speed."
+msgstr "与灵魂收集器相邻的图腾召唤速度 +15%，每座图腾只计一次。"
+
+msgid "Wolf vanguard"
+msgstr "头狼先遣"
+
+msgid "The first Wolf Totem to summon each wave calls two wolves."
+msgstr "每波最先完成召唤的狼图腾一次召出两只狼。"
+
+msgid "Soul gathering"
+msgstr "聚魂"
+
+msgid "Soul Collectors grant 1 RP per 18 souls."
+msgstr "灵魂收集器每收集 18 个灵魂兑换 1 科研点。"
+
+msgid "Collect 18 souls for 1 RP. Unspent souls carry between waves."
+msgstr "每收集 18 个灵魂兑换 1 科研点，余数跨波保留。"

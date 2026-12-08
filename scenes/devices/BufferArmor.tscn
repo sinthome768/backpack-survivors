@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/devices/buffer_armor.png" id="atlas"]
+
+[ext_resource type="Texture2D" path="res://assets/battle/devices/buffer_field.png" id="field"]
+
+[sub_resource type="Animation" id="anim"]
+resource_name = "activate"
+length = 0.57
+tracks/0/type = "value"
+tracks/0/path = NodePath("Machine:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.06, 0.14, 0.23, 0.34, 0.45), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3, 4, 5]}
+
+tracks/1/type = "value"
+tracks/1/path = NodePath("Field:frame")
+tracks/1/interp = 0
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.14, 0.23, 0.34), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3]}
+
+[sub_resource type="Animation" id="absorb"]
+length = 0.16
+tracks/0/type = "value"
+tracks/0/path = NodePath("Field:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.1), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [4, 3]}
+
+[sub_resource type="Animation" id="shatter"]
+length = 0.32
+tracks/0/type = "value"
+tracks/0/path = NodePath("Field:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.05, 0.12, 0.19, 0.29), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 1, "values": [4, 5, 6, 7, 8]}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {&"activate": SubResource("anim"), &"absorb": SubResource("absorb"), &"shatter": SubResource("shatter")}
+
+[node name="BufferArmor" type="Node2D"]
+texture_filter = 1
+
+[node name="Machine" type="Sprite2D" parent="."]
+texture = ExtResource("atlas")
+hframes = 6
+scale = Vector2(2, 2)
+
+[node name="Field" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+hframes = 9
+texture = ExtResource("field")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}

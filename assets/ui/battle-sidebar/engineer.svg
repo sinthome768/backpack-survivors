@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="180" viewBox="0 0 115 180" shape-rendering="crispEdges">
+  <title>Mine maintenance bench</title>
+  <rect width="115" height="180" fill="#15191b"/>
+  <!-- Folded conduit and the cantilever that carries the lamp. -->
+  <g fill="#2a3133">
+    <path d="M0 19h32v1h2v1h2v1h2v1h2v1h49v1h2v1h2v1h2v1h2v2h-2v-1h-2v-1h-2v-1h-2v-1H39v-1h-2v-1h-2v-1h-2v-1h-2v-1H0z"/>
+    <path d="M0 22h6v1h19v2H8v1H7v1H6v1H5v1H4v4H0z"/>
+  </g>
+  <g fill="#465052">
+    <path d="M20 22h5v2h-1v1h-1v2h-2v-2h1v-1h-2z"/>
+    <path d="M20 26h5v1h1v1h1v1H18v-1h1v-1h1z"/>
+    <path d="M18 30h1v4h-1zm8 0h1v4h-1zM18 35h9v1h-2v1h-5v-1h-2z"/>
+  </g>
+  <path fill="#b98b4b" d="M21 30h3v1h1v3h-5v-3h1z"/>
+  <path fill="#364043" d="M17 32h11v1H17z"/>
+  <!-- A clipped mounting plate, two cable runs and their retaining strap. -->
+  <path fill="#282f32" d="M115 142v38H61v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2z"/>
+  <g fill="#414b4c">
+    <path d="M77 180v-4h1v-4h2v-3h2v-3h3v-2h4v-2h5v-1h6v-1h4v-2h3v-2h3v-3h2v-3h3v5h-2v3h-2v2h-3v2h-3v1h-4v1h-6v1h-5v2h-4v2h-2v3h-2v4h-1v4z"/>
+    <path d="M84 180v-4h2v-4h3v-2h4v-2h5v-1h5v-1h4v-2h3v-2h3v-3h2v6h-2v2h-3v2h-3v1h-4v1h-5v1h-5v2h-3v3h-2v3z"/>
+  </g>
+  <path fill="#30383a" d="M92 159h4v3h1v5h1v5h-4v-4h-1v-5h-1z"/>
+  <path fill="#485253" d="M112 146h2v2h-2zm-40 29h2v2h-2z"/>
+</svg>

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/turret_base.png" id="base"]
+[ext_resource type="Texture2D" path="res://assets/battle/turret_barrel.png" id="barrel"]
+
+[node name="Turret" type="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("base")
+
+[node name="Aim" type="Node2D" parent="."]
+position = Vector2(0, -2)
+
+[node name="Barrel" type="Sprite2D" parent="Aim"]
+texture = ExtResource("barrel")
+
+[node name="Muzzle" type="Marker2D" parent="Aim/Barrel"]
+position = Vector2(19, 0)

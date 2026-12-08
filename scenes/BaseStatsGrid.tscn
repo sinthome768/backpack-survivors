@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[node name="Stats" type="GridContainer"]
+mouse_filter = 2
+columns = 2
+theme_override_constants/v_separation = 3
+
+[node name="BonusDamageIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 0
+texture_filter = 1
+stretch_mode = 5
+
+[node name="BonusDamage" type="Label" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+horizontal_alignment = 0
+
+[node name="AttackSpeedIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 0
+texture_filter = 1
+stretch_mode = 5
+
+[node name="AttackSpeed" type="Label" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+horizontal_alignment = 0
+
+[node name="DamageBonusIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 0
+texture_filter = 1
+stretch_mode = 5
+
+[node name="DamageBonus" type="Label" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+horizontal_alignment = 0
+
+[node name="CritChanceIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 0
+texture_filter = 1
+stretch_mode = 5
+
+[node name="CritChance" type="Label" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+horizontal_alignment = 0
+
+[node name="CritDamageIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 0
+texture_filter = 1
+stretch_mode = 5
+
+[node name="CritDamage" type="Label" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+horizontal_alignment = 0
+
+[node name="RangeIcon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+mouse_filter = 0
+texture_filter = 1
+stretch_mode = 5
+
+[node name="Range" type="Label" parent="."]
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+horizontal_alignment = 0

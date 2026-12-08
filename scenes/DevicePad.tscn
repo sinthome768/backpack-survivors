@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="Pad" type="Polygon2D"]
+polygon = PackedVector2Array(-17,-14, -14,-17, 14,-17, 17,-14, 17,14, 14,17, -14,17, -17,14)
+color = Color(0.25, 0.26, 0.28, 1)
+
+[node name="Deck" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-16,-13, -13,-16, 13,-16, 16,-13, 16,13, 13,16, -13,16, -16,13)
+color = Color(0.13, 0.14, 0.16, 1)

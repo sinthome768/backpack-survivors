@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/DifficultySelect.cs" id="difficulty"]
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/simple.png" id="border"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/engineer.png" id="engineer_portrait"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.071, 0.070, 0.076, 1)
+
+[sub_resource type="StyleBoxTexture" id="Frame"]
+texture = ExtResource("border")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="ButtonGroup" id="Levels"]
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25, 0.17, 0.09, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.72, 0.29, 1)
+
+[node name="DifficultySelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("theme")
+script = ExtResource("difficulty")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.044, 0.052, 1)
+
+[node name="Back" type="Button" parent="."]
+offset_left = 87.0
+offset_top = 18.0
+offset_right = 199.0
+offset_bottom = 50.0
+theme_type_variation = &"RetroCompact"
+text = "Back"
+script = ExtResource("feedback_button")
+
+[node name="Profile" type="Panel" parent="."]
+offset_left = 87.0
+offset_top = 68.0
+offset_right = 493.0
+offset_bottom = 473.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Frame" type="Panel" parent="Profile"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Portrait" type="TextureRect" parent="Profile"]
+offset_left = 113.0
+offset_top = 78.0
+offset_right = 293.0
+offset_bottom = 258.0
+mouse_filter = 2
+texture = ExtResource("engineer_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Character" type="Label" parent="Profile"]
+offset_left = 16.0
+offset_top = 274.0
+offset_right = 390.0
+offset_bottom = 324.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Engineering Base"
+
+[node name="Rules" type="Panel" parent="."]
+offset_left = 521.0
+offset_top = 68.0
+offset_right = 1219.0
+offset_bottom = 473.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Frame" type="Panel" parent="Rules"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Description" type="Label" parent="Rules"]
+offset_left = 48.0
+offset_top = 24.0
+offset_right = 662.0
+offset_bottom = 306.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+theme_override_constants/line_spacing = 14
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="Rules"]
+offset_left = 36.0
+offset_top = 330.0
+offset_right = 662.0
+offset_bottom = 381.0
+theme_type_variation = &"RetroPrimary"
+text = "Start Game"
+script = ExtResource("feedback_button")
+
+[node name="Choices" type="Panel" parent="."]
+offset_left = 87.0
+offset_top = 509.0
+offset_right = 1219.0
+offset_bottom = 669.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Frame" type="Panel" parent="Choices"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Row" type="HBoxContainer" parent="Choices"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_right = -28.0
+offset_top = 32.0
+offset_bottom = -32.0
+theme_override_constants/separation = 16
+
+[node name="Level0" type="Button" parent="Choices/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 40
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Levels")
+button_pressed = true
+text = "0"
+script = ExtResource("feedback_button")
+
+[node name="Level1" type="Button" parent="Choices/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 40
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Levels")
+text = "1"
+script = ExtResource("feedback_button")
+
+[node name="Level2" type="Button" parent="Choices/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 40
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Levels")
+text = "2"
+script = ExtResource("feedback_button")
+
+[node name="Level3" type="Button" parent="Choices/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 40
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Levels")
+text = "3"
+script = ExtResource("feedback_button")
+
+[node name="Level4" type="Button" parent="Choices/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 40
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Levels")
+text = "4"
+script = ExtResource("feedback_button")
+
+[node name="Level5" type="Button" parent="Choices/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 40
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("Levels")
+text = "5"
+script = ExtResource("feedback_button")

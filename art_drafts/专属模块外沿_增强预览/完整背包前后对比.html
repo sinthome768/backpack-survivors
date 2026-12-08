@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>专属模块外沿对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#ede8de;font:15px system-ui,sans-serif}nav{display:flex;align-items:center;gap:18px;padding:10px 16px;position:sticky;left:0;top:0;background:#18191c;z-index:1;flex-wrap:wrap}span{display:inline-flex;gap:3px}button{padding:5px 12px;color:#c8c2b8;background:#28292c;border:1px solid #535153;cursor:pointer;font:inherit}button[aria-pressed=true]{color:#ffdb9c;border-color:#cc9a48;background:#463620}main{overflow:auto;text-align:center}img{display:block;margin:0 auto;width:1280px;height:720px;image-rendering:pixelated}
+</style>
+<nav aria-label="选择对比画面"><span><button data-role="工程师">工程师</button><button data-role="德鲁伊">德鲁伊</button></span><span><button data-version="before">调整前</button><button data-version="after">调整后</button></span></nav><main><img id="frame" width="1280" height="720" alt=""></main>
+<script>
+const captures = {
+  '工程师': {before:'../../qa/results/工程师_完整背包原尺寸.png',after:'工程师_增强预览.png'},
+  '德鲁伊': {before:'../../qa/results/德鲁伊_完整背包原尺寸.png',after:'德鲁伊_增强预览.png'}
+};
+let role='工程师',version='after';
+const frame=document.getElementById('frame');
+const buttons=document.querySelectorAll('nav button');
+function show(){
+  frame.src=captures[role][version];
+  frame.alt=role+'完整背包'+(version==='after'?'调整后':'调整前');
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.role===role||b.dataset.version===version));
+}
+for(const b of buttons)b.onclick=()=>{if(b.dataset.role)role=b.dataset.role;else version=b.dataset.version;show()};
+for(const choices of Object.values(captures))for(const path of Object.values(choices)){const i=new Image();i.src=path}
+show();
+</script></html>

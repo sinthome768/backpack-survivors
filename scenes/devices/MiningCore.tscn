@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/devices/mining_core.png" id="core"]
+
+[sub_resource type="AtlasTexture" id="Pose0"]
+atlas = ExtResource("core")
+region = Rect2(0, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="Pose1"]
+atlas = ExtResource("core")
+region = Rect2(18, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="Pose2"]
+atlas = ExtResource("core")
+region = Rect2(36, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="Pose3"]
+atlas = ExtResource("core")
+region = Rect2(54, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="Pose4"]
+atlas = ExtResource("core")
+region = Rect2(72, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="Pose5"]
+atlas = ExtResource("core")
+region = Rect2(90, 0, 18, 18)
+
+[sub_resource type="SpriteFrames" id="Drilling"]
+animations = [{
+"frames": [
+ { "duration": 1.0, "texture": SubResource("Pose0") },
+ { "duration": 1.0, "texture": SubResource("Pose1") },
+ { "duration": 1.0, "texture": SubResource("Pose2") },
+ { "duration": 1.0, "texture": SubResource("Pose3") },
+ { "duration": 1.0, "texture": SubResource("Pose4") },
+ { "duration": 1.0, "texture": SubResource("Pose5") }
+],
+"loop": true,
+"name": &"mine",
+"speed": 7.0
+}]
+
+[node name="MiningCore" type="Node2D"]
+texture_filter = 1
+
+[node name="Drill" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Drilling")
+animation = &"mine"
+autoplay = "mine"

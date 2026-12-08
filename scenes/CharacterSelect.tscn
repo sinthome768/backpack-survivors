@@ -1,0 +1,244 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/BaseStatsGrid.tscn" id="stats"]
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/simple.png" id="border"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/engineer.png" id="engineer_portrait"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/druid.png" id="druid_portrait"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.071, 0.070, 0.076, 1)
+
+[sub_resource type="StyleBoxTexture" id="Frame"]
+texture = ExtResource("border")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="ButtonGroup" id="BaseChoices"]
+
+[sub_resource type="Animation" id="PortraitBreathing"]
+resource_name = "breathe"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Profile/Portrait:scale:y")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [1.0, 1.016, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="PortraitAnimations"]
+_data = {&"breathe": SubResource("PortraitBreathing")}
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25, 0.17, 0.09, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.72, 0.29, 1)
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("theme")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.044, 0.052, 1)
+
+[node name="Back" type="Button" parent="."]
+offset_left = 87.0
+offset_top = 18.0
+offset_right = 199.0
+offset_bottom = 50.0
+theme_type_variation = &"RetroCompact"
+text = "Back"
+script = ExtResource("feedback_button")
+
+[node name="Profile" type="Panel" parent="."]
+offset_left = 87.0
+offset_top = 68.0
+offset_right = 825.0
+offset_bottom = 473.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Frame" type="Panel" parent="Profile"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Portrait" type="TextureRect" parent="Profile"]
+offset_left = 120.0
+offset_top = 130.0
+offset_right = 264.0
+offset_bottom = 274.0
+pivot_offset = Vector2(72, 136)
+mouse_filter = 2
+texture = ExtResource("engineer_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PortraitAnimation" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("PortraitAnimations")}
+autoplay = "breathe"
+
+[node name="Character" type="Label" parent="Profile"]
+offset_left = 328.0
+offset_top = 124.0
+offset_right = 710.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+text = "Engineering Base"
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Profile"]
+offset_left = 328.0
+offset_top = 181.0
+offset_right = 710.0
+offset_bottom = 237.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.66, 1)
+theme_override_constants/line_spacing = 5
+text = "A standard engineering site that can upgrade weapons.\nStarts with one immovable mining device."
+autowrap_mode = 3
+
+[node name="StartingWeapon" type="HBoxContainer" parent="Profile"]
+offset_left = 328.0
+offset_top = 245.0
+offset_right = 491.0
+offset_bottom = 277.0
+mouse_filter = 0
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Profile/StartingWeapon"]
+custom_minimum_size = Vector2(32, 32)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Profile/StartingWeapon"]
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.66, 1)
+vertical_alignment = 1
+
+[node name="Roster" type="Panel" parent="."]
+offset_left = 87.0
+offset_top = 509.0
+offset_right = 1219.0
+offset_bottom = 669.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Frame" type="Panel" parent="Roster"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Choices" type="HBoxContainer" parent="Roster"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="MiningBase" type="Button" parent="Roster/Choices"]
+custom_minimum_size = Vector2(176, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"RetroCompact"
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 36
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("BaseChoices")
+text = "Engineering Base"
+icon = ExtResource("engineer_portrait")
+expand_icon = true
+script = ExtResource("feedback_button")
+
+[node name="Druid" type="Button" parent="Roster/Choices"]
+custom_minimum_size = Vector2(176, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"RetroCompact"
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 36
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("BaseChoices")
+text = "Druid"
+icon = ExtResource("druid_portrait")
+expand_icon = true
+script = ExtResource("feedback_button")
+
+[node name="StatsPanel" type="Panel" parent="."]
+offset_left = 870.0
+offset_top = 68.0
+offset_right = 1219.0
+offset_bottom = 473.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Frame" type="Panel" parent="StatsPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Title" type="Label" parent="StatsPanel"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 325.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "Starting Stats"
+vertical_alignment = 1
+
+[node name="Stats" parent="StatsPanel" instance=ExtResource("stats")]
+offset_left = 26.0
+offset_top = 104.0
+offset_right = 174.0
+scale = Vector2(2, 2)
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 13
+
+[node name="Confirm" type="Button" parent="StatsPanel"]
+offset_left = 24.0
+offset_top = 333.0
+offset_right = 325.0
+offset_bottom = 381.0
+focus_mode = 0
+theme_type_variation = &"RetroPrimary"
+disabled = true
+text = "Select Difficulty"
+script = ExtResource("feedback_button")

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ModuleCorners.tscn" id="corners"]
+
+[sub_resource type="StyleBoxFlat" id="Footprint"]
+resource_local_to_scene = true
+anti_aliasing = false
+corner_detail = 1
+
+[node name="ShelfCell" type="Control"]
+custom_minimum_size = Vector2(24, 24)
+mouse_filter = 2
+
+[node name="Tile" type="Panel" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Footprint")
+
+[node name="ModuleCorners" parent="Tile" instance=ExtResource("corners")]
+Radius = 2

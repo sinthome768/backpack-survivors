@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Enemy.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/battle/special_enemies/brood_queen/larva.png" id="larva"]
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("larva")
+region = Rect2(0, 0, 20, 14)
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("larva")
+region = Rect2(20, 0, 20, 14)
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("larva")
+region = Rect2(40, 0, 20, 14)
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("larva")
+region = Rect2(60, 0, 20, 14)
+
+[sub_resource type="AtlasTexture" id="hatch_0"]
+atlas = ExtResource("larva")
+region = Rect2(0, 14, 20, 14)
+
+[sub_resource type="AtlasTexture" id="hatch_1"]
+atlas = ExtResource("larva")
+region = Rect2(20, 14, 20, 14)
+
+[sub_resource type="AtlasTexture" id="hatch_2"]
+atlas = ExtResource("larva")
+region = Rect2(40, 14, 20, 14)
+
+[sub_resource type="AtlasTexture" id="hatch_3"]
+atlas = ExtResource("larva")
+region = Rect2(60, 14, 20, 14)
+
+[sub_resource type="AtlasTexture" id="attack_0"]
+atlas = ExtResource("larva")
+region = Rect2(0, 28, 20, 14)
+
+[sub_resource type="AtlasTexture" id="attack_1"]
+atlas = ExtResource("larva")
+region = Rect2(20, 28, 20, 14)
+
+[sub_resource type="AtlasTexture" id="attack_2"]
+atlas = ExtResource("larva")
+region = Rect2(40, 28, 20, 14)
+
+[sub_resource type="AtlasTexture" id="attack_3"]
+atlas = ExtResource("larva")
+region = Rect2(60, 28, 20, 14)
+
+[sub_resource type="AtlasTexture" id="death_0"]
+atlas = ExtResource("larva")
+region = Rect2(0, 42, 20, 14)
+
+[sub_resource type="AtlasTexture" id="death_1"]
+atlas = ExtResource("larva")
+region = Rect2(20, 42, 20, 14)
+
+[sub_resource type="AtlasTexture" id="death_2"]
+atlas = ExtResource("larva")
+region = Rect2(40, 42, 20, 14)
+
+[sub_resource type="AtlasTexture" id="death_3"]
+atlas = ExtResource("larva")
+region = Rect2(60, 42, 20, 14)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("walk_0")}, {"duration": 1.0, "texture": SubResource("walk_1")}, {"duration": 1.0, "texture": SubResource("walk_2")}, {"duration": 1.0, "texture": SubResource("walk_3")}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("hatch_0")}, {"duration": 1.0, "texture": SubResource("hatch_1")}, {"duration": 1.0, "texture": SubResource("hatch_2")}, {"duration": 1.0, "texture": SubResource("hatch_3")}],
+"loop": false,
+"name": &"hatch",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("attack_0")}, {"duration": 1.0, "texture": SubResource("attack_1")}, {"duration": 1.0, "texture": SubResource("attack_2")}, {"duration": 1.0, "texture": SubResource("attack_3")}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("death_0")}, {"duration": 1.0, "texture": SubResource("death_1")}, {"duration": 1.0, "texture": SubResource("death_2")}, {"duration": 1.0, "texture": SubResource("death_3")}],
+"loop": false,
+"name": &"death",
+"speed": 12.0
+}]
+
+[node name="BroodLarva" instance=ExtResource("base")]
+
+[node name="BroodLarva" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("frames")
+animation = &"walk"

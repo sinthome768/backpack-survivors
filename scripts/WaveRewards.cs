@@ -1,0 +1,203 @@
+using Godot;
+using System;
+using System.Linq;
+
+public partial class Main
+{
+    private enum Upgrade { Damage, Speed, Multiplier, CritChance, CritDamage, Cell, SummonHealth }
+    private static readonly string[] UpgradeNames =
+    {
+        "Damage  +2", "Attack speed  +10%", "Damage multiplier  +10%",
+        "Critical chance  +5%", "Critical damage  +20%", "Expand backpack  +1 cell"
+    };
+    private static readonly string[] DruidUpgradeNames =
+    {
+        "Summon damage  +1", "Summon rate  +10%", "Summon multiplier  +10%",
+        "Summon crit chance  +5%", "Summon crit damage  +20%", "Expand backpack  +1 cell", "Summon health  +8"
+    };
+    private int _level = 1, _experience, _pendingRewards, _waveKills, _waveExperience;
+    private int NextLevelCost => 6 + (_level - 1) * 4;
+    private readonly Upgrade[] _offers = new Upgrade[3];
+    private Control _summary = null!, _choices = null!;
+    private BackpackBoard _expansion = null!;
+    private Button _continue = null!;
+    private Button[] _picks = null!;
+    private Label _rewardTitle = null!;
+
+    private void RebuildBoards()
+    {
+        _hoveredSlot = null;
+        _dropPreview = null;
+        var equipped = GetNode<BackpackBoard>("Shop/Inventory/Loadout/Backpack").Populate(_backpack, this);
+        _battleSlots = GetNode<BackpackBoard>("Battle/Columns/Loadout/Backpack").Populate(_backpack, this);
+        var storage = GetNode("Shop/Inventory/Loadout/Storage").GetChildren().Cast<ModuleSlot>().ToArray();
+        for (int i = 0; i < storage.Length; i++)
+        {
+            storage[i].Game = this;
+            storage[i].Cell = _storage.CellAtIndex(i);
+            storage[i].Index = equipped.Length + i;
+        }
+        _slots = equipped.Concat(storage).ToArray();
+    }
+
+    private void BindWaveRewards()
+    {
+        _rewardTitle = LabelAt("WaveRewards/Title");
+        _summary = GetNode<Control>("WaveRewards/Summary");
+        _choices = GetNode<Control>("WaveRewards/Choices");
+        _expansion = GetNode<BackpackBoard>("WaveRewards/Expansion");
+        _continue = _summary.GetNode<Button>("Continue");
+        _continue.Pressed += ContinueSummary;
+        _picks = _choices.GetChildren().Cast<Button>().ToArray();
+        for (int i = 0; i < _picks.Length; i++)
+        {
+            int index = i;
+            _picks[i].Pressed += () => ChooseUpgrade(index);
+        }
+    }
+
+    private void GainExperience(int amount)
+    {
+        _waveExperience += amount;
+        _experience += amount;
+        while (_experience >= NextLevelCost)
+        {
+            _experience -= NextLevelCost;
+            _level++;
+            _pendingRewards++;
+            _health += 5;
+        }
+        RefreshExperience();
+        RefreshHeader();
+    }
+
+    private void RefreshExperience()
+    {
+        LabelAt("Battle/Columns/Loadout/Experience").Text = $"{_experience}/{NextLevelCost}";
+        var bar = GetNode<ProgressBar>("Battle/Columns/Loadout/ExperienceBar");
+        bar.MaxValue = NextLevelCost;
+        bar.Value = _experience;
+    }
+
+    private void ShowWaveSummary(int gold, int science)
+    {
+        _summary.Show();
+        _choices.Hide();
+        _expansion.Hide();
+        int endless = Balance.EndlessNumber(_wave);
+        _rewardTitle.Text = endless > 0 ? UiText.Format("Endless {0} cleared", endless)
+            : UiText.Format("Wave {0} cleared", _wave + 1);
+        _summary.GetNode<Label>("Kills").Text = _waveKills.ToString();
+        _summary.GetNode<Label>("Experience").Text = UiText.Format("+{0} XP", _waveExperience);
+        _summary.GetNode<Label>("Gold").Text = $"+{gold}";
+        _summary.GetNode<Label>("Science").Text = UiText.Format("+{0} RP", science);
+        var soulBalance = _summary.GetNode<Label>("Souls");
+        soulBalance.Visible = _druid;
+        soulBalance.Text = UiText.Format("{0}/{1} souls", _souls, SoulsPerPoint);
+        _summary.GetNode<Label>("Health").Text = $"{_health}/{MaxHealth}";
+        _continue.Text = _wave == Balance.Waves.Length - 1 ? "Continue" :
+            _pendingRewards > 0 ? UiText.Format("Level up ({0})", _pendingRewards) : "Enter shop";
+        ShowScreen("WaveRewards", "Summary/Continue");
+    }
+
+    private void ContinueSummary()
+    {
+        if (_phase != Phase.Settlement || InputLocked || !_summary.Visible) return;
+        _summary.Hide();
+        if (_wave == Balance.Waves.Length - 1)
+            ShowRunResult(true);
+        else
+            NextRewardOrShop();
+    }
+
+    private void EnterEndless()
+    {
+        if (InputLocked || _phase != Phase.Ended || _screen.Name != "Results" ||
+            _wave != Balance.Waves.Length - 1 || _health <= 0) return;
+        _phase = Phase.Settlement;
+        if (_history != null)
+        {
+            _history.Result = "unfinished";
+            _history.Save();
+        }
+        NextRewardOrShop();
+    }
+
+    private void NextRewardOrShop()
+    {
+        RefreshEquipmentStats();
+        _expansion.Hide();
+        if (_pendingRewards == 0)
+        {
+            _choices.Hide();
+            _wave++;
+            _phase = Phase.Preparing;
+            _stock.Refresh(_research, _wave);
+            RefreshLoadout();
+            ShowScreen("Shop", "StartWave");
+            return;
+        }
+
+        _rewardTitle.Text = UiText.Format("Level {0} upgrade", _level - _pendingRewards + 1);
+        var pool = Enum.GetValues<Upgrade>().Where(u => _druid || u != Upgrade.SummonHealth).ToList();
+        for (int i = 0; i < _offers.Length; i++)
+        {
+            int draw = _random.RandiRange(0, pool.Count - 1);
+            _offers[i] = pool[draw];
+            pool.RemoveAt(draw);
+            _picks[i].Text = _druid ? DruidUpgradeNames[(int)_offers[i]] : UpgradeNames[(int)_offers[i]];
+            var symbol = _offers[i] switch
+            {
+                Upgrade.Damage => StatSymbol.Damage,
+                Upgrade.Speed => _druid ? StatSymbol.SummonRate : StatSymbol.AttackSpeed,
+                Upgrade.Multiplier => StatSymbol.Multiplier,
+                Upgrade.CritChance => StatSymbol.CritChance,
+                Upgrade.CritDamage => StatSymbol.CritDamage,
+                Upgrade.SummonHealth => StatSymbol.SummonHealth,
+                _ => null
+            };
+            _picks[i].GetNode<TextureRect>("StatIcon").Texture = symbol?.Icon;
+            _picks[i].TooltipText = symbol?.Name(_druid) ?? "";
+        }
+        _choices.Show();
+        if (_screen.Name == "WaveRewards") _picks[0].GrabFocus();
+        else ShowScreen("WaveRewards", "Choices/" + _picks[0].Name);
+    }
+
+    private void ChooseUpgrade(int index)
+    {
+        if (InputLocked || _phase != Phase.Settlement || !_choices.Visible) return;
+        _choices.Hide();
+        var upgrade = _offers[index];
+        if (upgrade == Upgrade.Cell)
+        {
+            _rewardTitle.Text = "Place a backpack cell";
+            var slots = _expansion.Populate(_backpack, this, PlaceExpansion);
+            RefreshSlots(slots, EquippedBoostLinks());
+            _expansion.Show();
+            _expansion.GetChildren().OfType<Button>().First().GrabFocus();
+            return;
+        }
+        var stats = _baseStats;
+        _baseStats = upgrade switch
+        {
+            Upgrade.SummonHealth => stats with { SummonHealth = stats.SummonHealth + 8 },
+            Upgrade.Damage => stats with { BonusDamage = stats.BonusDamage + (_druid ? 1 : 2) },
+            Upgrade.Speed => stats with { AttackSpeedPercent = stats.AttackSpeedPercent + 10 },
+            Upgrade.Multiplier => stats with { DamagePercent = stats.DamagePercent + 10 },
+            Upgrade.CritChance => stats with { CritChancePercent = stats.CritChancePercent + 5 },
+            Upgrade.CritDamage => stats with { CritDamagePercent = stats.CritDamagePercent + 20 },
+            _ => throw new InvalidOperationException()
+        };
+        _pendingRewards--;
+        NextRewardOrShop();
+    }
+
+    private void PlaceExpansion(Vector2I cell)
+    {
+        if (InputLocked || _phase != Phase.Settlement || !_expansion.Visible || !_backpack.TryExpand(cell)) return;
+        RebuildBoards();
+        _pendingRewards--;
+        NextRewardOrShop();
+    }
+}
