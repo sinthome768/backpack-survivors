@@ -151,6 +151,7 @@ public partial class Main : Control
         var field = GetNode<Control>("Battle/Columns/Combat/Arena/Field");
         _rangeRing = field.GetNode<PixelGuide>("RangeRing");
         _summonProgress = field.GetNode<ProgressBar>("SummonProgress");
+        _animalExperience = field.GetNode<Control>("AnimalExperience");
         _aimLine = field.GetNode<PixelGuide>("AimLine");
         _actors = field.GetNode<Node2D>("Actors");
         _floatingText = field.GetNode<Node2D>("FloatingText");
@@ -668,7 +669,7 @@ public partial class Main : Control
             status = UiText.Format("{0}  /  {1} [ore]", offer.Name, offer.PurchasePrice);
         else if (_research.Has(tech))
             status = UiText.Translate("Researched");
-        else if (study.Alternative is Tech other && _research.Has(other))
+        else if (_research.ExcludedBy(tech) is Tech other)
             status = UiText.Format("Excluded by {0}", UiText.Translate(_research.Catalog[other].Name));
         else
         {
@@ -912,7 +913,7 @@ public partial class Main : Control
         {
             var study = _research.Catalog[tech];
             bool owned = _research.Has(tech);
-            bool excluded = study.Alternative is Tech other && _research.Has(other);
+            bool excluded = _research.ExcludedBy(tech).HasValue;
             bool reachable = _research.Tier >= study.Tier - (study.Headquarters ? 1 : 0) &&
                 (study.Prerequisite is not Tech prerequisite || _research.Has(prerequisite));
             button.Disabled = !_researchPanel.Visible || !IsStudyAvailable(tech);
@@ -979,6 +980,7 @@ public partial class Main : Control
         _inspectedStudy = null;
         _researchPanel.GetNode<Control>("Studies").Visible = !_druid;
         _researchPanel.GetNode<Control>("DruidStudies").Visible = _druid;
+        _researchPanel.GetNode<Node2D>("Branches").Visible = !_druid;
         _freeRefreshes = 0;
         _armoryOffer = null;
         _stock.Druid = _druid;
@@ -1029,11 +1031,11 @@ public partial class Main : Control
                 _collectors.Add(device.GetNode<Marker2D>("Intake"));
             if (item.IsUpgrading) continue;
             if (item.Module.Animal is { } kind)
-                _totems.Add(new Totem(kind, device, LinkedStats(item, links), DamageBonus(item, links)));
+                _totems.Add(new Totem(item, kind, device, LinkedStats(item, links), DamageBonus(item, links)));
             else if (item.Module.IsWeapon)
                 _weapons.Add(new Weapon(EffectiveWeapon(item.Module), DamageBonus(item, links), LinkedStats(item, links), device));
             else if (item.Module.IsBooster && links.Any(link => link.Booster == item))
-                device.GetNode<AnimationPlayer>("AnimationPlayer").Play("work");
+                device.GetNodeOrNull<AnimationPlayer>("AnimationPlayer")?.Play("work");
         }
         foreach (var link in links)
             _formation.ConnectDevices(_devices[link.Booster], _devices[link.Weapon]);
@@ -1075,6 +1077,7 @@ public partial class Main : Control
             HideSpawnWarnings();
         TickSummons(dt);
         if (_previewTotem != null) UpdateSummonPreview();
+        UpdateAnimalExperience();
         UpdateEnemyResonance();
         // A queen can append newborns during this tick. They move on the next one.
         for (int i = 0, count = _enemies.Count; i < count; i++)
@@ -1099,6 +1102,7 @@ public partial class Main : Control
             }
         }
 
+        ResolveAnimalDeaths();
         if (_health == 0)
         {
             RefreshHeader();
@@ -1431,6 +1435,7 @@ public partial class Main : Control
     private async void FinishWave(bool survived, bool showPayout = false)
     {
         _phase = survived ? Phase.Cleared : Phase.Ended;
+        if (survived) StoreSurvivingAnimals();
         while (_soulFlights.Count > 0)
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         int payout = 0, science = 0;
@@ -1473,6 +1478,7 @@ public partial class Main : Control
         }
 
         SelectBattlePreview(null);
+        _animalExperience.Hide();
         HideSpawnWarnings();
         foreach (var actor in _actors.GetChildren())
             actor.QueueFree();

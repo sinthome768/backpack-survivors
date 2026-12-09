@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/dice/D20.obj" id="mesh"]
+[ext_resource type="PhysicsMaterial" path="res://scenes/dice/DiePhysics.tres" id="physics"]
+
+[sub_resource type="ConvexPolygonShape3D" id="Hull"]
+points = PackedVector3Array(0, -0.64, -1.035542, 0, -0.64, 1.035542, 0, 0.64, -1.035542, 0, 0.64, 1.035542, -1.035542, 0, -0.64, 1.035542, 0, -0.64, -1.035542, 0, 0.64, 1.035542, 0, 0.64, -0.64, -1.035542, 0, -0.64, 1.035542, 0, 0.64, -1.035542, 0, 0.64, 1.035542, 0)
+
+[node name="D20" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+physics_material_override = ExtResource("physics")
+continuous_cd = true
+linear_damp_mode = 1
+linear_damp = 0.95
+angular_damp_mode = 1
+angular_damp = 1.7
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+
+[node name="Hull" type="CollisionShape3D" parent="."]
+shape = SubResource("Hull")
+
+[node name="Faces" type="Node3D" parent="."]
+
+[node name="Face1" type="Marker3D" parent="Faces"]
+position = Vector3(-0.356822, 0, -0.934172)
+
+[node name="Face2" type="Marker3D" parent="Faces"]
+position = Vector3(0.356822, 0, -0.934172)
+
+[node name="Face3" type="Marker3D" parent="Faces"]
+position = Vector3(-0.57735, -0.57735, -0.57735)
+
+[node name="Face4" type="Marker3D" parent="Faces"]
+position = Vector3(0.57735, -0.57735, -0.57735)
+
+[node name="Face5" type="Marker3D" parent="Faces"]
+position = Vector3(0, -0.934172, -0.356822)
+
+[node name="Face6" type="Marker3D" parent="Faces"]
+position = Vector3(-0.57735, -0.57735, 0.57735)
+
+[node name="Face7" type="Marker3D" parent="Faces"]
+position = Vector3(0.57735, -0.57735, 0.57735)
+
+[node name="Face8" type="Marker3D" parent="Faces"]
+position = Vector3(0, -0.934172, 0.356822)
+
+[node name="Face9" type="Marker3D" parent="Faces"]
+position = Vector3(-0.934172, -0.356822, 0)
+
+[node name="Face10" type="Marker3D" parent="Faces"]
+position = Vector3(-0.934172, 0.356822, 0)
+
+[node name="Face11" type="Marker3D" parent="Faces"]
+position = Vector3(0.934172, -0.356822, 0)
+
+[node name="Face12" type="Marker3D" parent="Faces"]
+position = Vector3(0.934172, 0.356822, 0)
+
+[node name="Face13" type="Marker3D" parent="Faces"]
+position = Vector3(0, 0.934172, -0.356822)
+
+[node name="Face14" type="Marker3D" parent="Faces"]
+position = Vector3(-0.57735, 0.57735, -0.57735)
+
+[node name="Face15" type="Marker3D" parent="Faces"]
+position = Vector3(0.57735, 0.57735, -0.57735)
+
+[node name="Face16" type="Marker3D" parent="Faces"]
+position = Vector3(0, 0.934172, 0.356822)
+
+[node name="Face17" type="Marker3D" parent="Faces"]
+position = Vector3(-0.57735, 0.57735, 0.57735)
+
+[node name="Face18" type="Marker3D" parent="Faces"]
+position = Vector3(0.57735, 0.57735, 0.57735)
+
+[node name="Face19" type="Marker3D" parent="Faces"]
+position = Vector3(-0.356822, 0, 0.934172)
+
+[node name="Face20" type="Marker3D" parent="Faces"]
+position = Vector3(0.356822, 0, 0.934172)

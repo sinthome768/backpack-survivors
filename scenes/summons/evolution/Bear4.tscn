@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/druid/evolution/bear4.png" id="atlas"]
+
+[sub_resource type="Animation" id="spawn"]
+resource_name = "spawn"
+length = 0.60000000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.10000000, 0.20000000, 0.30000000, 0.40000000, 0.50000000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3, 4, 5]}
+
+[sub_resource type="Animation" id="idle"]
+resource_name = "idle"
+length = 1.33333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.33333333, 0.66666667, 1.00000000), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 1, "values": [8, 9, 10, 11]}
+
+[sub_resource type="Animation" id="walk"]
+resource_name = "walk"
+length = 1.00000000
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.16666667, 0.33333333, 0.50000000, 0.66666667, 0.83333333), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [16, 17, 18, 19, 20, 21]}
+
+[sub_resource type="Animation" id="swipe"]
+resource_name = "swipe"
+length = 0.66666667
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.11111111, 0.22222222, 0.33333333, 0.44444444, 0.55555556), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [24, 25, 26, 27, 28, 29]}
+markers = [{"color": Color(0.59, 0.74, 0.54, 1), "name": &"contact", "time": 0.33333333}]
+metadata/contact_frame = 3
+
+[sub_resource type="Animation" id="slam"]
+resource_name = "slam"
+length = 0.88888889
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.11111111, 0.22222222, 0.33333333, 0.44444444, 0.55555556, 0.66666667, 0.77777778), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [32, 33, 34, 35, 36, 37, 38, 39]}
+markers = [{"color": Color(0.59, 0.74, 0.54, 1), "name": &"area_hit", "time": 0.44444444}]
+metadata/area_hit_frame = 4
+
+[sub_resource type="Animation" id="death"]
+resource_name = "death"
+length = 0.75000000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.12500000, 0.25000000, 0.37500000, 0.50000000, 0.62500000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [40, 41, 42, 43, 44, 45]}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"spawn": SubResource("spawn"),
+&"idle": SubResource("idle"),
+&"walk": SubResource("walk"),
+&"swipe": SubResource("swipe"),
+&"slam": SubResource("slam"),
+&"death": SubResource("death")
+}
+
+[node name="Bear4" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(2, 2)
+texture = ExtResource("atlas")
+hframes = 8
+vframes = 6
+frame = 8
+
+[node name="PawContact" type="Marker2D" parent="."]
+position = Vector2(46, -18)
+
+[node name="SlamCenter" type="Marker2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+autoplay = "idle"

@@ -1,0 +1,393 @@
+[
+  {
+    "difficulty": 0,
+    "paired": 20,
+    "evolution_only": 0,
+    "swarm_only": 0,
+    "EvolutionPath": {
+      "n": 20,
+      "wins": 20,
+      "warnings": 6,
+      "selected": 20,
+      "median_wave": 15.0,
+      "death_waves": [],
+      "median_hp": 180.0,
+      "median_rp": 42.5,
+      "modules": {
+        "BeastCrest": {
+          "offered": 20,
+          "purchased": 15,
+          "equipped": 15
+        },
+        "GuardianCharm": {
+          "offered": 20,
+          "purchased": 13,
+          "equipped": 13
+        },
+        "BeastCrown": {
+          "offered": 20,
+          "purchased": 6,
+          "equipped": 6
+        }
+      }
+    },
+    "SwarmPath": {
+      "n": 20,
+      "wins": 20,
+      "warnings": 3,
+      "selected": 20,
+      "median_wave": 15.0,
+      "death_waves": [],
+      "median_hp": 175.0,
+      "median_rp": 42.0,
+      "modules": {
+        "PackWhistle": {
+          "offered": 20,
+          "purchased": 15,
+          "equipped": 15
+        },
+        "SplitNest": {
+          "offered": 20,
+          "purchased": 12,
+          "equipped": 12
+        },
+        "BurstSeed": {
+          "offered": 20,
+          "purchased": 10,
+          "equipped": 10
+        }
+      }
+    }
+  },
+  {
+    "difficulty": 1,
+    "paired": 20,
+    "evolution_only": 0,
+    "swarm_only": 0,
+    "EvolutionPath": {
+      "n": 20,
+      "wins": 20,
+      "warnings": 8,
+      "selected": 20,
+      "median_wave": 15.0,
+      "death_waves": [],
+      "median_hp": 177.5,
+      "median_rp": 42.5,
+      "modules": {
+        "BeastCrest": {
+          "offered": 20,
+          "purchased": 16,
+          "equipped": 16
+        },
+        "GuardianCharm": {
+          "offered": 20,
+          "purchased": 14,
+          "equipped": 14
+        },
+        "BeastCrown": {
+          "offered": 20,
+          "purchased": 11,
+          "equipped": 11
+        }
+      }
+    },
+    "SwarmPath": {
+      "n": 20,
+      "wins": 20,
+      "warnings": 2,
+      "selected": 20,
+      "median_wave": 15.0,
+      "death_waves": [],
+      "median_hp": 175.0,
+      "median_rp": 42.0,
+      "modules": {
+        "PackWhistle": {
+          "offered": 20,
+          "purchased": 14,
+          "equipped": 14
+        },
+        "SplitNest": {
+          "offered": 20,
+          "purchased": 11,
+          "equipped": 11
+        },
+        "BurstSeed": {
+          "offered": 20,
+          "purchased": 10,
+          "equipped": 10
+        }
+      }
+    }
+  },
+  {
+    "difficulty": 2,
+    "paired": 20,
+    "evolution_only": 0,
+    "swarm_only": 0,
+    "EvolutionPath": {
+      "n": 20,
+      "wins": 20,
+      "warnings": 4,
+      "selected": 20,
+      "median_wave": 15.0,
+      "death_waves": [],
+      "median_hp": 180.0,
+      "median_rp": 43.0,
+      "modules": {
+        "BeastCrest": {
+          "offered": 20,
+          "purchased": 13,
+          "equipped": 13
+        },
+        "GuardianCharm": {
+          "offered": 20,
+          "purchased": 11,
+          "equipped": 11
+        },
+        "BeastCrown": {
+          "offered": 20,
+          "purchased": 9,
+          "equipped": 9
+        }
+      }
+    },
+    "SwarmPath": {
+      "n": 20,
+      "wins": 20,
+      "warnings": 9,
+      "selected": 20,
+      "median_wave": 15.0,
+      "death_waves": [],
+      "median_hp": 180.0,
+      "median_rp": 43.0,
+      "modules": {
+        "PackWhistle": {
+          "offered": 20,
+          "purchased": 16,
+          "equipped": 16
+        },
+        "SplitNest": {
+          "offered": 20,
+          "purchased": 11,
+          "equipped": 11
+        },
+        "BurstSeed": {
+          "offered": 20,
+          "purchased": 12,
+          "equipped": 12
+        }
+      }
+    }
+  },
+  {
+    "difficulty": 3,
+    "paired": 20,
+    "evolution_only": 1,
+    "swarm_only": 1,
+    "EvolutionPath": {
+      "n": 20,
+      "wins": 17,
+      "warnings": 6,
+      "selected": 19,
+      "median_wave": 15.0,
+      "death_waves": [
+        2,
+        2,
+        1
+      ],
+      "median_hp": 175.0,
+      "median_rp": 42.5,
+      "modules": {
+        "BeastCrest": {
+          "offered": 17,
+          "purchased": 14,
+          "equipped": 14
+        },
+        "GuardianCharm": {
+          "offered": 17,
+          "purchased": 12,
+          "equipped": 12
+        },
+        "BeastCrown": {
+          "offered": 17,
+          "purchased": 8,
+          "equipped": 8
+        }
+      }
+    },
+    "SwarmPath": {
+      "n": 20,
+      "wins": 17,
+      "warnings": 9,
+      "selected": 19,
+      "median_wave": 15.0,
+      "death_waves": [
+        2,
+        4,
+        1
+      ],
+      "median_hp": 178.0,
+      "median_rp": 43.0,
+      "modules": {
+        "PackWhistle": {
+          "offered": 17,
+          "purchased": 13,
+          "equipped": 13
+        },
+        "SplitNest": {
+          "offered": 17,
+          "purchased": 14,
+          "equipped": 14
+        },
+        "BurstSeed": {
+          "offered": 17,
+          "purchased": 11,
+          "equipped": 11
+        }
+      }
+    }
+  },
+  {
+    "difficulty": 4,
+    "paired": 20,
+    "evolution_only": 3,
+    "swarm_only": 1,
+    "EvolutionPath": {
+      "n": 20,
+      "wins": 17,
+      "warnings": 10,
+      "selected": 19,
+      "median_wave": 15.0,
+      "death_waves": [
+        2,
+        2,
+        1
+      ],
+      "median_hp": 175.0,
+      "median_rp": 43.0,
+      "modules": {
+        "BeastCrest": {
+          "offered": 17,
+          "purchased": 14,
+          "equipped": 14
+        },
+        "GuardianCharm": {
+          "offered": 17,
+          "purchased": 16,
+          "equipped": 16
+        },
+        "BeastCrown": {
+          "offered": 17,
+          "purchased": 8,
+          "equipped": 8
+        }
+      }
+    },
+    "SwarmPath": {
+      "n": 20,
+      "wins": 15,
+      "warnings": 10,
+      "selected": 19,
+      "median_wave": 15.0,
+      "death_waves": [
+        4,
+        4,
+        4,
+        6,
+        1
+      ],
+      "median_hp": 175.0,
+      "median_rp": 41.5,
+      "modules": {
+        "PackWhistle": {
+          "offered": 16,
+          "purchased": 12,
+          "equipped": 12
+        },
+        "SplitNest": {
+          "offered": 15,
+          "purchased": 13,
+          "equipped": 13
+        },
+        "BurstSeed": {
+          "offered": 15,
+          "purchased": 8,
+          "equipped": 8
+        }
+      }
+    }
+  },
+  {
+    "difficulty": 5,
+    "paired": 20,
+    "evolution_only": 2,
+    "swarm_only": 3,
+    "EvolutionPath": {
+      "n": 20,
+      "wins": 14,
+      "warnings": 8,
+      "selected": 19,
+      "median_wave": 15.0,
+      "death_waves": [
+        15,
+        2,
+        15,
+        2,
+        15,
+        1
+      ],
+      "median_hp": 177.5,
+      "median_rp": 42.0,
+      "modules": {
+        "BeastCrest": {
+          "offered": 17,
+          "purchased": 14,
+          "equipped": 14
+        },
+        "GuardianCharm": {
+          "offered": 17,
+          "purchased": 16,
+          "equipped": 16
+        },
+        "BeastCrown": {
+          "offered": 17,
+          "purchased": 8,
+          "equipped": 8
+        }
+      }
+    },
+    "SwarmPath": {
+      "n": 20,
+      "wins": 15,
+      "warnings": 8,
+      "selected": 19,
+      "median_wave": 15.0,
+      "death_waves": [
+        4,
+        4,
+        4,
+        6,
+        1
+      ],
+      "median_hp": 175.0,
+      "median_rp": 41.0,
+      "modules": {
+        "PackWhistle": {
+          "offered": 16,
+          "purchased": 12,
+          "equipped": 12
+        },
+        "SplitNest": {
+          "offered": 15,
+          "purchased": 13,
+          "equipped": 13
+        },
+        "BurstSeed": {
+          "offered": 15,
+          "purchased": 8,
+          "equipped": 8
+        }
+      }
+    }
+  }
+]

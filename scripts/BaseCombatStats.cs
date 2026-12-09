@@ -14,6 +14,18 @@ internal sealed record BaseCombatStats(
     public int FinisherDamage { get; init; }
     public int HealOnKill { get; init; }
     public int SummonHealth { get; init; }
+    public DruidPath DruidPath { get; init; }
+    public DruidSupport DruidSupport { get; init; }
+    public decimal SummonHealthMultiplier { get; init; } = 1;
+    public decimal SummonDamageMultiplier { get; init; } = 1;
+    public int FirstEliteHitXp { get; init; }
+    public bool FirstStrike { get; init; }
+    public bool Backfill { get; init; }
+    public bool SwiftDeploy { get; init; }
+    public decimal OffspringDamageFraction { get; init; } = 0.25m;
+    public bool BlastLag { get; init; }
+    public decimal OffspringHealthFraction { get; init; } = 0.25m;
+    public float DeathBurstRadius { get; init; } = 48;
     public int IndependentDamage { get; init; }
 
     public decimal NormalDamage(Module weapon, int adjacentDamage) =>

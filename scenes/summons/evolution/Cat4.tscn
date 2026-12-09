@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/druid/evolution/cat4.png" id="atlas"]
+
+[sub_resource type="Animation" id="spawn"]
+resource_name = "spawn"
+length = 0.50000000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.08333333, 0.16666667, 0.25000000, 0.33333333, 0.41666667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 1, 2, 3, 4, 5]}
+
+[sub_resource type="Animation" id="crouch"]
+resource_name = "crouch"
+length = 1.00000000
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.25000000, 0.50000000, 0.75000000), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 1, "values": [8, 9, 10, 11]}
+
+[sub_resource type="Animation" id="appear"]
+resource_name = "appear"
+length = 0.37500000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.06250000, 0.12500000, 0.18750000, 0.25000000, 0.31250000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [16, 17, 18, 19, 20, 21]}
+markers = [{"color": Color(0.59, 0.74, 0.54, 1), "name": &"visible_body", "time": 0.12500000}]
+metadata/visible_body_frame = 2
+
+[sub_resource type="Animation" id="scratch"]
+resource_name = "scratch"
+length = 0.37500000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.06250000, 0.12500000, 0.18750000, 0.25000000, 0.31250000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [24, 25, 26, 27, 28, 29]}
+markers = [{"color": Color(0.59, 0.74, 0.54, 1), "name": &"contact", "time": 0.18750000}]
+metadata/contact_frame = 3
+
+[sub_resource type="Animation" id="vanish"]
+resource_name = "vanish"
+length = 0.37500000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.06250000, 0.12500000, 0.18750000, 0.25000000, 0.31250000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [32, 33, 34, 35, 36, 37]}
+markers = [{"color": Color(0.59, 0.74, 0.54, 1), "name": &"fully_hidden", "time": 0.31250000}]
+metadata/fully_hidden_frame = 5
+
+[sub_resource type="Animation" id="death"]
+resource_name = "death"
+length = 0.60000000
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 0
+tracks/0/keys = {"times": PackedFloat32Array(0.00000000, 0.10000000, 0.20000000, 0.30000000, 0.40000000, 0.50000000), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1), "update": 1, "values": [40, 41, 42, 43, 44, 45]}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"spawn": SubResource("spawn"),
+&"crouch": SubResource("crouch"),
+&"appear": SubResource("appear"),
+&"scratch": SubResource("scratch"),
+&"vanish": SubResource("vanish"),
+&"death": SubResource("death")
+}
+
+[node name="Cat4" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -18)
+scale = Vector2(2, 2)
+texture = ExtResource("atlas")
+hframes = 8
+vframes = 6
+frame = 8
+
+[node name="ClawContact" type="Marker2D" parent="."]
+position = Vector2(36, -14)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+autoplay = "crouch"

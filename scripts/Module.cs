@@ -59,6 +59,7 @@ internal sealed record Module(
     public bool IsArmament => Animal.HasValue || IsWeapon;
     public bool IsWeapon => Interval > 0;
     public bool TotemSupport { get; init; }
+    public Tech? RequiredStudy { get; init; }
     public ModuleRole Role
     {
         get

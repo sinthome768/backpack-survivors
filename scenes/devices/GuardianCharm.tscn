@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/sap-chalice.svg" id="body"]
+
+[node name="GuardianCharm" type="Node2D"]
+texture_filter = 1
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("body")
+scale = Vector2(2, 2)

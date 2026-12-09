@@ -9,7 +9,9 @@ internal enum Tech
     BaseIII, Compact, Locks, Coils, Independent,
     BaseIV, Armory, Overdrive, Armor, Swarm,
     TrailSense, FangTraining, ThickHide, KeenEyes, PackBond, Menagerie, Renewal, QuickCall, RazorClaws, FinishingInstinct,
-    TotemResonance, WolfVanguard, SoulGathering, UpgradedStock
+    TotemResonance, WolfVanguard, SoulGathering, UpgradedStock,
+    EvolutionPath, SwarmPath, BeastCrest, GuardianCharm, BeastCrown, PackWhistle, SplitNest, BurstSeed, SturdyOffspring, WideBurst,
+    Drill, FirstStrike, Backfill, SwiftDeploy, SharpToothCub, BlastLag
 }
 
 internal sealed record Study(string Name, string Description, int Tier, int Cost,
@@ -43,25 +45,35 @@ internal sealed class ResearchProgress
 
     public static readonly Dictionary<Tech, Study> DruidTree = new()
     {
+        [Tech.BaseI] = new("Grove", "All four Totems can appear in shops.", 1, 0),
         [Tech.TotemResonance] = new("Totem resonance", "Totems next to one or more Soul Collectors gain 15% summon speed.", 1, 2),
         [Tech.Vouchers] = Tree[Tech.Vouchers],
-        [Tech.WolfVanguard] = new("Wolf vanguard", "The first Wolf Totem to summon each wave calls two wolves.", 1, 2, Tech.SoulGathering),
-        [Tech.SoulGathering] = new("Soul gathering", "Soul Collectors grant 1 RP per 18 souls.", 1, 2, Tech.WolfVanguard),
-        [Tech.Locks] = Tree[Tech.Locks],
-        [Tech.BaseI] = new("Grove I", "Wolf Totems and Soul Collectors enter the shop.", 1, 0, Headquarters: true),
-        [Tech.BaseII] = new("Grove II", "Cat Totems enter the shop.", 2, 3, Headquarters: true),
-        [Tech.TrailSense] = new("Trail sense", "Animals detect enemies 40 pixels farther away.", 2, 3),
-        [Tech.FangTraining] = new("Honed fangs", "Animals gain 3 attack.", 2, 3, Tech.ThickHide),
-        [Tech.ThickHide] = new("Thick hide", "Animals gain 14 maximum HP.", 2, 3, Tech.FangTraining),
-        [Tech.BaseIII] = new("Grove III", "Bear Totems enter the shop.", 3, 6, Headquarters: true),
-        [Tech.KeenEyes] = new("Keen eyes", "Animals gain 8 percentage points of critical chance.", 3, 4),
-        [Tech.PackBond] = new("Pack bond", "With two or more totems of one species, that species gains +15% damage.", 3, 4, Tech.Menagerie),
-        [Tech.Menagerie] = new("Wild chorus", "With three different species equipped, all totems summon 15% faster.", 3, 4, Tech.PackBond),
-        [Tech.BaseIV] = new("Grove IV", "Raven Totems enter the shop.", 4, 9, Headquarters: true),
-        [Tech.Renewal] = new("Lifeblood", "Animals recover 3 HP on a killing strike.", 4, 6),
-        [Tech.QuickCall] = new("Primal call", "All totems gain 15% summon speed.", 4, 6),
-        [Tech.RazorClaws] = new("Razor claws", "Animal critical damage increases by 30 percentage points.", 4, 6, Tech.FinishingInstinct),
-        [Tech.FinishingInstinct] = new("Finishing instinct", "Animals deal 8 extra damage to enemies at 20 HP or less.", 4, 6, Tech.RazorClaws),
+        [Tech.WolfVanguard] = new("Wolf vanguard", "The first Wolf Totem to summon each wave calls two wolves.", 1, 2),
+        [Tech.SoulGathering] = new("Soul gathering", "Soul Collectors grant 1 RP per 18 souls.", 1, 2),
+        [Tech.EvolutionPath] = new("Evolution I", "Training Stands enter the shop. Animals earn XP and evolve up to level 5. Each totem has its own capacity and summons more slowly.", 1, 0, Tech.SwarmPath),
+        [Tech.TrailSense] = new("Trail sense", "Animals detect enemies 40 pixels farther away.", 1, 2, Tech.ThickHide, Prerequisite: Tech.EvolutionPath),
+        [Tech.ThickHide] = new("Thick hide", "Animals gain 6 maximum HP.", 1, 2, Tech.TrailSense, Prerequisite: Tech.EvolutionPath),
+        [Tech.BeastCrest] = new("Evolution II", "Animals gain 10% maximum HP and attack.", 1, 2, Prerequisite: Tech.EvolutionPath),
+        [Tech.Drill] = new("Drill", "Each animal earns 2 extra XP the first time it damages each elite enemy or boss.", 1, 2, Tech.FirstStrike, Prerequisite: Tech.BeastCrest),
+        [Tech.FirstStrike] = new("First strike", "Each animal deals 20% more damage on its first damaging hit each wave.", 1, 2, Tech.Drill, Prerequisite: Tech.BeastCrest),
+        [Tech.GuardianCharm] = new("Evolution III", "Guardian Charms enter the shop. Adjacent totems heal their animals for 30% max HP when they evolve.", 1, 4, Prerequisite: Tech.BeastCrest),
+        [Tech.Renewal] = new("Lifeblood", "Animals recover 3 HP on a killing strike.", 1, 3, Tech.Backfill, Prerequisite: Tech.GuardianCharm),
+        [Tech.Backfill] = new("Backfill", "When an animal dies, its totem takes 15% less time to finish charging the next summon.", 1, 3, Tech.Renewal, Prerequisite: Tech.GuardianCharm),
+        [Tech.BeastCrown] = new("Evolution IV", "Beast Crowns enter the shop. Adjacent totems grant level 4 and 5 animals 20% more damage.", 1, 6, Prerequisite: Tech.GuardianCharm),
+        [Tech.KeenEyes] = new("Keen eyes", "Animals gain 8 percentage points of critical chance.", 1, 4, Tech.RazorClaws, Prerequisite: Tech.BeastCrown),
+        [Tech.RazorClaws] = new("Rending claw", "Animals gain 30 percentage points of critical damage.", 1, 4, Tech.KeenEyes, Prerequisite: Tech.BeastCrown),
+        [Tech.SwarmPath] = new("Swarm I", "Breeding Nests enter the shop. Animals have 60% health. Repeat summons take 60% of the time, regardless of the number alive.", 1, 0, Tech.EvolutionPath),
+        [Tech.QuickCall] = new("Primal call", "All totems gain 15% summon speed.", 1, 2, Tech.SwiftDeploy, Prerequisite: Tech.SwarmPath),
+        [Tech.SwiftDeploy] = new("Swift deploy", "Animals move 20% faster for the first 3 seconds after spawning.", 1, 2, Tech.QuickCall, Prerequisite: Tech.SwarmPath),
+        [Tech.PackWhistle] = new("Swarm II", "Animals gain 10% attack.", 1, 2, Prerequisite: Tech.SwarmPath),
+        [Tech.PackBond] = new("Kinship", "Equipping at least two matching totems gives those totems 10% summon speed.", 1, 2, Tech.Menagerie, Prerequisite: Tech.PackWhistle),
+        [Tech.Menagerie] = new("Beast chorus", "Equipping at least three kinds of totem gives all totems 15% summon speed.", 1, 2, Tech.PackBond, Prerequisite: Tech.PackWhistle),
+        [Tech.SplitNest] = new("Swarm III", "Split Nests enter the shop. Adjacent totems produce 3 offspring when an adult is killed.", 1, 4, Prerequisite: Tech.PackWhistle),
+        [Tech.SturdyOffspring] = new("Sturdy offspring", "Offspring inherit 40% of adult maximum HP.", 1, 3, Tech.SharpToothCub, Prerequisite: Tech.SplitNest),
+        [Tech.SharpToothCub] = new("Sharp-tooth cub", "Offspring inherit 40% of adult attack.", 1, 3, Tech.SturdyOffspring, Prerequisite: Tech.SplitNest),
+        [Tech.BurstSeed] = new("Swarm IV", "Burst Seeds enter the shop. Adjacent totems trigger a 48-pixel burst for 150% attack when an adult dies.", 1, 6, Prerequisite: Tech.SplitNest),
+        [Tech.WideBurst] = new("Wide burst", "Death bursts gain 16 pixels of radius.", 1, 4, Tech.BlastLag, Prerequisite: Tech.BurstSeed),
+        [Tech.BlastLag] = new("Blast lag", "Enemies that survive damage from a death burst are slowed by 35% for 1.2 seconds.", 1, 4, Tech.WideBurst, Prerequisite: Tech.BurstSeed),
     };
 
     public IReadOnlyDictionary<Tech, Study> Catalog { get; private set; } = Tree;
@@ -86,16 +98,28 @@ internal sealed class ResearchProgress
 
     private readonly HashSet<Tech> _owned = new() { Tech.BaseI };
     public int Tier { get; private set; } = 1;
+    public DruidPath DruidPath => Has(Tech.EvolutionPath) ? DruidPath.Evolution : Has(Tech.SwarmPath) ? DruidPath.Swarm : DruidPath.None;
     public int Points { get; private set; }
     public bool Has(Tech tech) => _owned.Contains(tech);
     public void Add(int points) => Points += points;
+
+    public Tech? ExcludedBy(Tech tech)
+    {
+        while (Catalog.TryGetValue(tech, out var study))
+        {
+            if (study.Alternative is Tech alternative && Has(alternative)) return alternative;
+            if (study.Prerequisite is not Tech prerequisite) break;
+            tech = prerequisite;
+        }
+        return null;
+    }
 
     public bool CanBuy(Tech tech)
     {
         return Catalog.TryGetValue(tech, out var node) && !Has(tech) && Points >= node.Cost &&
             (node.Headquarters ? Tier == node.Tier - 1 : Tier >= node.Tier) &&
             (node.Prerequisite is not Tech prerequisite || Has(prerequisite)) &&
-            !(node.Alternative is Tech other && Has(other));
+            ExcludedBy(tech) == null;
     }
 
     public bool TryResearch(Tech tech)

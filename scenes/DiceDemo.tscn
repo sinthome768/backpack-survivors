@@ -1,0 +1,339 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/DiceDemo.cs" id="logic"]
+[ext_resource type="Shader" path="res://scenes/dice/DicePalette.gdshader" id="palette"]
+[ext_resource type="ArrayMesh" path="res://assets/dice/Tray.obj" id="tray"]
+[ext_resource type="PackedScene" path="res://scenes/dice/D4.tscn" id="d4"]
+[ext_resource type="PackedScene" path="res://scenes/dice/D6.tscn" id="d6"]
+[ext_resource type="PackedScene" path="res://scenes/dice/D8.tscn" id="d8"]
+[ext_resource type="PackedScene" path="res://scenes/dice/D20.tscn" id="d20"]
+[ext_resource type="FontVariation" path="res://assets/fonts/InterfaceFont.tres" id="font"]
+
+[sub_resource type="ViewportTexture" id="StageTexture"]
+viewport_path = NodePath("Stage")
+
+[sub_resource type="ShaderMaterial" id="PixelStage"]
+shader = ExtResource("palette")
+
+[sub_resource type="Environment" id="Lighting"]
+background_mode = 1
+background_color = Color(0.098, 0.096, 0.092, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.91, 0.89, 0.86, 1)
+ambient_light_energy = 0.49
+
+[sub_resource type="PhysicsMaterial" id="TrayPhysics"]
+absorbent = true
+friction = 0.84
+bounce = 0.11
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(10.26, 0.4, 4.46)
+
+[sub_resource type="BoxShape3D" id="Long"]
+size = Vector3(8.65, 0.64, 0.34)
+
+[sub_resource type="BoxShape3D" id="Side"]
+size = Vector3(0.39, 0.64, 2.98)
+
+[sub_resource type="BoxShape3D" id="Corner"]
+size = Vector3(1.24, 0.64, 0.31)
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.12, 0.116, 0.11, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43, 0.415, 0.39, 1)
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.21, 0.202, 0.189, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.937, 0.914, 1)
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+bg_color = Color(0.085, 0.083, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.176, 0.167, 1)
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.937, 0.914, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="Theme" id="DiceTheme"]
+default_font = ExtResource("font")
+Button/colors/font_color = Color(0.949, 0.937, 0.914, 1)
+Button/colors/font_disabled_color = Color(0.38, 0.365, 0.346, 1)
+Button/colors/font_hover_color = Color(1, 0.99, 0.97, 1)
+Button/colors/font_pressed_color = Color(1, 0.99, 0.97, 1)
+Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("ButtonFocus")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonHover")
+
+[sub_resource type="ButtonGroup" id="RollModes"]
+resource_local_to_scene = true
+
+[node name="DiceDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("logic")
+_diceScenes = Array[PackedScene]([ExtResource("d4"), ExtResource("d6"), ExtResource("d8"), ExtResource("d20")])
+
+[node name="Stage" type="SubViewport" parent="."]
+own_world_3d = true
+size = Vector2i(256, 144)
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Stage"]
+
+[node name="Environment" type="WorldEnvironment" parent="Stage/World"]
+environment = SubResource("Lighting")
+
+[node name="Camera" type="Camera3D" parent="Stage/World"]
+position = Vector3(0, 9.84, 6.25)
+rotation_degrees = Vector3(-58, 0, 0)
+projection = 1
+current = true
+size = 10.0
+near = 0.08
+far = 34.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Stage/World"]
+rotation_degrees = Vector3(-53, -36, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.04
+shadow_enabled = true
+shadow_blur = 0.0
+directional_shadow_max_distance = 26.0
+
+[node name="Tray" type="StaticBody3D" parent="Stage/World"]
+position = Vector3(0, 0, 9.4)
+physics_material_override = SubResource("TrayPhysics")
+
+[node name="Model" type="MeshInstance3D" parent="Stage/World/Tray"]
+mesh = ExtResource("tray")
+
+[node name="Floor" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(0, -0.2, 0)
+shape = SubResource("Floor")
+
+[node name="Back" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(0, 0.29, -2.4)
+shape = SubResource("Long")
+
+[node name="Front" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(0, 0.29, 2.4)
+shape = SubResource("Long")
+
+[node name="Left" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(-5.23, 0.29, 0)
+shape = SubResource("Side")
+
+[node name="Right" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(5.23, 0.29, 0)
+shape = SubResource("Side")
+
+[node name="BackLeft" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(-4.83, 0.29, -2)
+rotation_degrees = Vector3(0, 45, 0)
+shape = SubResource("Corner")
+
+[node name="BackRight" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(4.83, 0.29, -2)
+rotation_degrees = Vector3(0, -45, 0)
+shape = SubResource("Corner")
+
+[node name="FrontLeft" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(-4.83, 0.29, 2)
+rotation_degrees = Vector3(0, -45, 0)
+shape = SubResource("Corner")
+
+[node name="FrontRight" type="CollisionShape3D" parent="Stage/World/Tray"]
+position = Vector3(4.83, 0.29, 2)
+rotation_degrees = Vector3(0, 45, 0)
+shape = SubResource("Corner")
+
+[node name="Dice" type="Node3D" parent="Stage/World"]
+
+[node name="Screen" type="TextureRect" parent="."]
+texture_filter = 1
+material = SubResource("PixelStage")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("StageTexture")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Readout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.21875
+anchor_top = 1.0
+anchor_right = 0.78125
+anchor_bottom = 1.0
+offset_top = -161.0
+offset_bottom = -26.0
+mouse_filter = 2
+theme = SubResource("DiceTheme")
+theme_override_constants/separation = 19
+
+[node name="Results" type="HBoxContainer" parent="Readout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="D4" type="VBoxContainer" parent="Readout/Results"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Kind" type="Label" parent="Readout/Results/D4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.64, 0.61, 1)
+theme_override_font_sizes/font_size = 16
+text = "D4"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Readout/Results/D4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+theme_override_font_sizes/font_size = 32
+text = "—"
+horizontal_alignment = 1
+
+[node name="D6" type="VBoxContainer" parent="Readout/Results"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Kind" type="Label" parent="Readout/Results/D6"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.64, 0.61, 1)
+theme_override_font_sizes/font_size = 16
+text = "D6"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Readout/Results/D6"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+theme_override_font_sizes/font_size = 32
+text = "—"
+horizontal_alignment = 1
+
+[node name="D8" type="VBoxContainer" parent="Readout/Results"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Kind" type="Label" parent="Readout/Results/D8"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.64, 0.61, 1)
+theme_override_font_sizes/font_size = 16
+text = "D8"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Readout/Results/D8"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+theme_override_font_sizes/font_size = 32
+text = "—"
+horizontal_alignment = 1
+
+[node name="D20" type="VBoxContainer" parent="Readout/Results"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Kind" type="Label" parent="Readout/Results/D20"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.64, 0.61, 1)
+theme_override_font_sizes/font_size = 16
+text = "D20"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="Readout/Results/D20"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+theme_override_font_sizes/font_size = 32
+text = "—"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Readout"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Modes" type="HBoxContainer" parent="Readout/Actions"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Mode1" type="Button" parent="Readout/Actions/Modes"]
+custom_minimum_size = Vector2(114, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+button_group = SubResource("RollModes")
+text = "Sequential"
+
+[node name="Mode2" type="Button" parent="Readout/Actions/Modes"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+button_group = SubResource("RollModes")
+text = "2 dice"
+
+[node name="Mode3" type="Button" parent="Readout/Actions/Modes"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+button_group = SubResource("RollModes")
+text = "3 dice"
+
+[node name="Mode4" type="Button" parent="Readout/Actions/Modes"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+button_group = SubResource("RollModes")
+button_pressed = true
+text = "4 dice"
+
+[node name="Replay" type="Button" parent="Readout/Actions"]
+custom_minimum_size = Vector2(148, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+disabled = true
+text = "Roll again"

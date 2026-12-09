@@ -9,6 +9,7 @@ internal sealed class PlacedModule(Module module, Vector2I origin, bool isFixed 
     public bool IsUpgrading { get; set; }
     public int PassiveWaveClears { get; set; }
     public double MiningSeconds { get; set; }
+    internal Queue<int> AnimalExperience { get; } = new();
     public bool CanMove => !IsFixed && !IsUpgrading;
     public Vector2I Origin { get; set; } = origin;
     public int QuarterTurns { get; private set; }
@@ -133,7 +134,8 @@ internal sealed class ModuleGrid(int width, int height)
     }
 
     public BoostLink[] BoostLinks(bool totemResonance = false) =>
-        (from booster in _items where booster.Module.IsBooster || (totemResonance && booster.Module == DruidTotems.SoulCollector)
+        (from booster in _items
+         where booster.Module.IsBooster || (totemResonance && booster.Module == DruidTotems.SoulCollector)
          from weapon in _items where weapon.Module.IsArmament
          let contacts = ContactsBetween(booster, weapon, totemResonance).ToArray()
          where contacts.Length > 0

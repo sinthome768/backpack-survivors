@@ -1,8 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 internal enum AnimalKind { Wolf, Bear, Raven, Cat }
+internal enum DruidPath { None, Evolution, Swarm }
+
+[Flags]
+internal enum DruidSupport { None = 0, Crest = 1, Charm = 2, Crown = 4, Whistle = 8, Split = 16, Burst = 32 }
 
 internal sealed record AnimalStats(int Health, int Damage, float AttackInterval, float SummonInterval, float Reach, float Speed);
 
@@ -10,24 +15,45 @@ internal static class DruidTotems
 {
     internal static AnimalStats Stats(AnimalKind kind) => kind switch
     {
-        AnimalKind.Wolf => new(32, 10, 0.95f, 9, 215, 155),
-        AnimalKind.Bear => new(90, 17, 1.30f, 11, 82, 65),
-        AnimalKind.Raven => new(18, 8, 1.5f, 14, 900, 245),
-        _ => new(16, 13, 1.45f, 8, 270, 0)
+        AnimalKind.Wolf => new(30, 14, 0.78f, 10, 215, 155),
+        AnimalKind.Bear => new(84, 24, 1.07f, 13, 82, 65),
+        AnimalKind.Raven => new(17, 11, 1.24f, 16, 900, 245),
+        _ => new(15, 18, 1.20f, 9, 270, 0)
     };
+
+    internal static float SummonRate(BaseCombatStats stats) =>
+        (1 + stats.AttackSpeedPercent / 100f) *
+        (stats.DruidSupport.HasFlag(DruidSupport.Whistle) ? 1.35f : 1f) *
+        (stats.DruidPath switch { DruidPath.Evolution => 1 / 1.35f, DruidPath.Swarm => 1 / 0.60f, _ => 1f });
+
+    internal static int Capacity(AnimalKind kind) => kind switch
+    {
+        AnimalKind.Wolf => 2,
+        AnimalKind.Bear => 1,
+        _ => 3
+    };
+
+    internal static int Health(AnimalStats species, BaseCombatStats stats) =>
+        BaseCombatStats.HealthLoss((species.Health + stats.SummonHealth + stats.BonusHealth) *
+            stats.SummonHealthMultiplier * (stats.DruidPath == DruidPath.Swarm ? 0.60m : 1m));
 
     internal static decimal Damage(AnimalStats species, BaseCombatStats stats, int linkedDamage) =>
         (species.Damage + stats.BonusDamage + stats.IndependentDamage + linkedDamage)
-        * (1 + stats.DamagePercent / 100m) * stats.FinalMultiplier;
+        * (1 + stats.DamagePercent / 100m) * stats.FinalMultiplier * stats.SummonDamageMultiplier;
 
     internal static string Tooltip(Module module, BaseCombatStats stats, int linkedDamage = 0)
     {
         var species = Stats(module.Animal!.Value);
+        string note = stats.DruidPath switch
+        {
+            DruidPath.Evolution => UiText.Format("Capacity {0} per totem", Capacity(module.Animal.Value)),
+            DruidPath.None => UiText.Translate("Summoning slows when more than 10 animals are active."),
+            _ => ""
+        };
         return $"{module.Name}\n{module.Description}\n" +
-            UiText.Format("HP {0}   Damage {1}", species.Health + stats.SummonHealth + stats.BonusHealth,
-                BaseCombatStats.HealthLoss(Damage(species, stats, linkedDamage))) + "\n" +
-            UiText.Format("Summon {0:0.#}s   Attack {1:0.##}s",
-                species.SummonInterval / (1 + stats.AttackSpeedPercent / 100f), species.AttackInterval);
+            UiText.Format("HP {0}   Damage {1}", Health(species, stats), BaseCombatStats.HealthLoss(Damage(species, stats, linkedDamage))) + "\n" +
+            UiText.Format("Summon {0:0.#}s   Attack {1:0.##}s", species.SummonInterval / SummonRate(stats), species.AttackInterval) +
+            (note.Length > 0 ? "\n" + note : "");
     }
 
     internal static readonly Module[] Modules =
@@ -49,13 +75,20 @@ internal static class DruidTotems
         Support("Fang Stone", "FangStone", "fang-stone", 10, "#", Rarity.Uncommon, "Linked summons: +3 attack."),
         Support("Calling Drum", "CallingDrum", "calling-drum", 14, "##", Rarity.Uncommon, "Linked totems: +25% summon rate."),
         Support("Hunt Mark", "HuntMark", "hunt-mark", 13, "#", Rarity.Rare, "Linked hits: +6 damage at 20 HP or less."),
-        Support("Blood Sigil", "SapChalice", "sap-chalice", 16, "##", Rarity.Rare, "Linked summons: heal 5 HP on a killing strike.")
+        Support("Blood Sigil", "SapChalice", "sap-chalice", 16, "##", Rarity.Rare, "Linked summons: heal 5 HP on a killing strike."),
+        Support("Training Stand", "BeastCrest", "beast-crest", 12, "#", Rarity.Uncommon, "Linked animals gain 1 extra XP per kill.", Tech.EvolutionPath),
+        Support("Guardian Charm", "GuardianCharm", "sap-chalice", 14, "#", Rarity.Rare, "Linked animals restore 30% HP upon evolving.", Tech.GuardianCharm),
+        Support("Beast Crown", "BeastCrown", "hunt-mark", 17, "#", Rarity.Rare, "Linked level 4 and 5 animals deal 20% more damage.", Tech.BeastCrown),
+        Support("Breeding Nest", "PackWhistle", "pack-whistle", 12, "#", Rarity.Uncommon, "Linked totems summon 35% faster.", Tech.SwarmPath),
+        Support("Split Nest", "SplitNest", "fang-stone", 14, "#", Rarity.Rare, "Linked animals split into 3 offspring when killed.", Tech.SplitNest),
+        Support("Burst Seed", "BurstSeed", "calling-drum", 17, "#", Rarity.Rare, "Linked death burst\n150% ATK", Tech.BurstSeed)
     };
 
-    private static Module Support(string name, string scene, string icon, int cost, string shape, Rarity tier, string effect) =>
+    private static Module Support(string name, string scene, string icon, int cost, string shape, Rarity tier, string effect,
+        Tech? requiredStudy = null) =>
         new Module(name, name[..1], effect, new Color("#b7c698"), cost, scene, ModuleCategory.Enhancement,
             Footprint: shape, Tier: tier, Icon: GD.Load<Texture2D>($"res://assets/ui/pixel-svg/{icon}.svg"))
-            { TotemSupport = true };
+            { TotemSupport = true, RequiredStudy = requiredStudy };
 
     private static Module Totem(AnimalKind kind, int price, string footprint, Rarity tier, string description) =>
         new Module($"{kind} Totem", kind.ToString()[..1], description, new Color("#b7c698"), price,
@@ -66,15 +99,19 @@ internal static class DruidTotems
 
 public partial class Main
 {
-    private sealed class Totem(AnimalKind kind, Node2D device, BaseCombatStats stats, int linkedDamage)
+    private const int FullSummonRateCount = 10;
+
+    private sealed class Totem(PlacedModule item, AnimalKind kind, Node2D device, BaseCombatStats stats, int linkedDamage)
     {
+        internal readonly PlacedModule Item = item;
         internal readonly AnimalKind Kind = kind;
+        internal int Live;
         internal readonly Node2D Device = device;
         internal readonly BaseCombatStats Stats = stats;
         internal readonly int LinkedDamage = linkedDamage;
-        internal float Remaining = 1;
+        internal double Remaining = 1;
         internal float SinceBirth;
-        internal double TimeToBirth(float rate)
+        internal double TimeToBirth(double rate)
         {
             var clip = Motion.GetAnimation("summon");
             double contact = clip.TrackGetKeyTime(0, clip.GetMeta("spawn_frame").AsInt32());
@@ -83,14 +120,38 @@ public partial class Main
         }
         internal int Count;
         internal bool Pending;
+        private bool _backfillUsed;
+
+        internal void ReleaseSlot()
+        {
+            Live--;
+            if (!Stats.Backfill || _backfillUsed) return;
+            Remaining = Math.Max(0, Remaining) * 0.85;
+            _backfillUsed = true;
+        }
+
+        internal void ChargeNextSummon()
+        {
+            Remaining += DruidTotems.Stats(Kind).SummonInterval;
+            _backfillUsed = false;
+        }
         internal readonly AnimationPlayer Motion = device.GetNode<AnimationPlayer>("AnimationPlayer");
     }
 
     private ProgressBar _summonProgress = null!;
+    private Control _animalExperience = null!;
     private Totem? _previewTotem;
 
-    private float SummonRate(Totem totem) => (1 + totem.Stats.AttackSpeedPercent / 100f)
-        * FireRateMultiplier(_time, _activeWave.Seconds);
+    private int SummonLoad() => _animals.Count(animal => animal.Health > 0) + _totems.Count(totem => totem.Pending);
+
+    private double SummonRate(Totem totem, int summonLoad)
+    {
+        double rate = totem.Count == 0 && !totem.Pending
+            ? 1 + totem.Stats.AttackSpeedPercent / 100f
+            : DruidTotems.SummonRate(totem.Stats);
+        double excess = totem.Stats.DruidPath == DruidPath.None ? Math.Max(0, summonLoad - FullSummonRateCount) : 0;
+        return rate * FireRateMultiplier(_time, _activeWave.Seconds) / (1 + 0.5 * excess * excess);
+    }
 
     private void UpdateSummonPreview()
     {
@@ -98,8 +159,30 @@ public partial class Main
         if (_previewTotem is not { } t) return;
         var center = _summonProgress.GetParent<Control>().GetGlobalTransform().AffineInverse() * t.Device.GlobalPosition;
         _summonProgress.Position = (center - new Vector2(_summonProgress.Size.X / 2, 30)).Round();
-        double remaining = t.TimeToBirth(SummonRate(t));
+        bool full = t.Stats.DruidPath == DruidPath.Evolution && t.Live >= DruidTotems.Capacity(t.Kind);
+        double remaining = full ? double.PositiveInfinity : t.TimeToBirth(SummonRate(t, SummonLoad()));
         _summonProgress.Value = t.SinceBirth / Math.Max(0.001, t.SinceBirth + remaining);
+    }
+
+    private void UpdateAnimalExperience()
+    {
+        if (_research.DruidPath != DruidPath.Evolution) return;
+        Vector2 pointer = _actors.GetLocalMousePosition();
+        AnimalGuard? hovered = null;
+        float best = 24 * 24;
+        foreach (var animal in _animals)
+        {
+            if (animal.Health <= 0) continue;
+            float distance = pointer.DistanceSquaredTo(animal.Position - new Vector2(0, 12));
+            if (distance > best) continue;
+            hovered = animal;
+            best = distance;
+        }
+        _animalExperience.Visible = hovered != null;
+        if (hovered == null) return;
+        _animalExperience.Position = (hovered.Position - new Vector2(26, 53)).Round();
+        _animalExperience.GetNode<Label>("Level").Text = UiText.Format("Lv. {0}", hovered.Level);
+        _animalExperience.GetNode<ProgressBar>("Progress").Value = Mathf.Clamp(hovered.ExperienceFraction, 0, 1);
     }
 
     private bool _vanguardAvailable;
@@ -123,16 +206,25 @@ public partial class Main
 
     private void TickSummons(float dt)
     {
+        if (_totems.Count == 0) return;
+        int summonLoad = _research.DruidPath == DruidPath.None ? SummonLoad() : 0;
         foreach (var totem in _totems)
         {
+            int openSlots = totem.Stats.DruidPath == DruidPath.Evolution ? DruidTotems.Capacity(totem.Kind) - totem.Live : int.MaxValue;
+            if (openSlots <= 0)
+            {
+                if (!totem.Motion.IsPlaying()) totem.Motion.Play("idle");
+                continue;
+            }
             totem.SinceBirth += dt;
-            totem.Remaining -= dt * SummonRate(totem);
+            totem.Remaining -= dt * SummonRate(totem, summonLoad);
             if (totem.Remaining <= 0 && !totem.Pending)
             {
-                totem.Remaining += DruidTotems.Stats(totem.Kind).SummonInterval;
+                totem.ChargeNextSummon();
                 totem.Motion.Play("summon");
                 totem.Motion.Advance(0);
                 totem.Pending = true;
+                summonLoad++;
             }
             if (!totem.Pending)
             {
@@ -148,20 +240,61 @@ public partial class Main
             int births = 1;
             if (_vanguardAvailable && totem.Kind == AnimalKind.Wolf)
             {
-                births = 2;
+                births = Math.Min(2, openSlots);
                 _vanguardAvailable = false;
+                summonLoad += births - 1;
             }
             for (int i = 0; i < births; i++)
             {
                 var rest = origin + Vector2.Right.Rotated(totem.Count++ * 2.4f) * (18 + totem.Count % 3 * 7);
-                _animals.Add(new AnimalGuard(totem.Kind, totem.Stats, totem.LinkedDamage, origin, rest, _actors, _random));
+                totem.Item.AnimalExperience.TryDequeue(out int experience);
+                _animals.Add(new AnimalGuard(totem.Kind, totem.Stats, totem.LinkedDamage, origin, rest, _actors, _random,
+                    totem.Item, experience));
+                totem.Live++;
             }
         }
+        foreach (var animal in _animals)
+            if (animal.Health > 0) animal.Advance(dt, _enemies);
+    }
+
+    private void ResolveAnimalDeaths()
+    {
         for (int i = _animals.Count - 1; i >= 0; i--)
         {
             var animal = _animals[i];
-            if (animal.Health > 0) animal.Advance(dt, _enemies);
-            else _animals.RemoveAt(i);
+            if (animal.Health > 0) continue;
+            _animals.RemoveAt(i);
+            var totem = _totems.Find(t => t.Item == animal.Source);
+            if (!animal.IsOffspring) totem?.ReleaseSlot();
+            if (animal.IsOffspring || animal.Stats.DruidPath != DruidPath.Swarm) continue;
+            if (animal.Stats.DruidSupport.HasFlag(DruidSupport.Burst))
+            {
+                float radius = animal.Stats.DeathBurstRadius;
+                Effect("mortar_blast", animal.Position, 0, 2 * radius / 48);
+                foreach (var enemy in _enemies)
+                {
+                    if (!enemy.IsTargetable || enemy.Position.DistanceTo(animal.Position) > radius + enemy.HitRadius) continue;
+                    int before = enemy.CurrentHealth;
+                    enemy.Hit(animal.AttackDamage * 1.5m, animal.Position.DirectionTo(enemy.Position));
+                    if (animal.Stats.BlastLag && enemy.IsAlive && enemy.CurrentHealth < before)
+                        enemy.ApplyStasis(1.2f);
+                }
+            }
+            if (!animal.Stats.DruidSupport.HasFlag(DruidSupport.Split)) continue;
+            for (int child = 0; child < 3; child++)
+            {
+                var point = animal.Position + Vector2.Right.Rotated(Mathf.Tau * child / 3f) * 12;
+                _animals.Add(new AnimalGuard(animal.Kind, animal.Stats, animal.LinkedDamage, point, point,
+                    _actors, _random, animal.Source, offspring: true));
+            }
         }
+    }
+
+    private void StoreSurvivingAnimals()
+    {
+        if (_research.DruidPath != DruidPath.Evolution) return;
+        foreach (var totem in _totems)
+        foreach (var animal in _animals.Where(a => a.Source == totem.Item && a.Health > 0).OrderByDescending(a => a.Experience))
+            totem.Item.AnimalExperience.Enqueue(animal.Experience);
     }
 }

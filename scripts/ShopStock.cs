@@ -53,20 +53,21 @@ internal sealed class ShopStock
 
     public void Refresh(ResearchProgress research, int wavesCleared)
     {
-        var pool = Module.Catalog.Concat(Module.Expansion.Where(m => (int)m.Tier < research.Tier))
+        int equipmentTier = Druid ? 4 : research.Tier;
+        var pool = Module.Catalog.Concat(Module.Expansion.Where(m => (int)m.Tier < equipmentTier))
             .Concat(ResearchProgress.Equipment.Take(research.Tier switch { 1 => 0, 2 => 1, _ => 3 }))
             .Where(Available).ToList();
         if (Druid)
         {
-            pool.AddRange(DruidTotems.Modules.Where(m => (int)m.Tier < research.Tier));
+            pool.AddRange(DruidTotems.Modules);
             pool.Add(DruidTotems.SoulCollector);
-            pool.AddRange(DruidTotems.Supports);
+            pool.AddRange(DruidTotems.Supports.Where(m => m.RequiredStudy is not { } study || research.Has(study)));
         }
         int minimumUpgrade = !Druid && research.Tier == 4 ? 1 : 0;
         bool upgradedStock = !Druid && research.Has(Tech.UpgradedStock);
         var row = Math.Clamp(wavesCleared, 1, Weights.GetLength(0)) - 1;
         var groups = pool.GroupBy(m => m.Tier).OrderBy(g => g.Key).ToArray();
-        int Weight(Rarity tier) => Weights[row, (int)tier];
+        int Weight(Rarity tier) => Druid ? Math.Max(1, Weights[row, (int)tier]) : Weights[row, (int)tier];
         int total = groups.Sum(g => Weight(g.Key));
         var starters = Array.Empty<Module>();
         if (_firstShop)

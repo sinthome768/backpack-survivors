@@ -1,17 +1,34 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/soul-collector.svg" id="dr_collector"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/wolf-totem.svg" id="dr_wolf-totem"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/fang-stone.svg" id="dr_fang-stone"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/bark-wrap.svg" id="dr_bark-wrap"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/cat-totem.svg" id="dr_cat-totem"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/bear-totem.svg" id="dr_bear-totem"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/calling-drum.svg" id="dr_calling-drum"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/sap-chalice.svg" id="dr_sap-chalice"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/raven-totem.svg" id="dr_raven-totem"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/hunt-mark.svg" id="dr_hunt-mark"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-shop-voucher.svg" id="dr_voucher"]
-[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-stock-lock.svg" id="dr_stock_lock"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/backfill.svg" id="research_backfill"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/beast-chorus.svg" id="research_beast-chorus"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/blast-lag.svg" id="research_blast-lag"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/drill.svg" id="research_drill"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/elite.svg" id="research_elite"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/elite-2.svg" id="research_elite-2"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/elite-3.svg" id="research_elite-3"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/elite-4.svg" id="research_elite-4"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/first-strike.svg" id="research_first-strike"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/grove-1.svg" id="research_grove-1"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/keen-eye.svg" id="research_keen-eye"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/kinship.svg" id="research_kinship"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/quick-call.svg" id="research_quick-call"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/rending-claw.svg" id="research_rending-claw"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/renewal.svg" id="research_renewal"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/sharp-tooth-cub.svg" id="research_sharp-tooth-cub"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/shop-vouchers.svg" id="research_shop-vouchers"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/soul-gathering.svg" id="research_soul-gathering"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/sturdy-offspring.svg" id="research_sturdy-offspring"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/swarm.svg" id="research_swarm"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/swarm-2.svg" id="research_swarm-2"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/swarm-3.svg" id="research_swarm-3"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/swarm-4.svg" id="research_swarm-4"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/swift-deploy.svg" id="research_swift-deploy"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/thick-hide.svg" id="research_thick-hide"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/totem-resonance.svg" id="research_totem-resonance"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/trail-sense.svg" id="research_trail-sense"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/wide-burst.svg" id="research_wide-burst"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/druid-research/wolf-vanguard.svg" id="research_wolf-vanguard"]
 [ext_resource type="PackedScene" path="res://scenes/BalanceReadout.tscn" id="balance_readout"]
 
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
@@ -638,139 +655,279 @@ color = Color(0.15, 0.13, 0.11, 1)
 visible = false
 mouse_filter = 2
 
+[node name="Shared" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(381, 166, 899, 166)
+width = 2.0
+default_color = Color(0.51, 0.46, 0.38, 1)
+
+[node name="EvolutionPathSpine" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(640, 166, 640, 223, 423, 223, 423, 589)
+width = 2.0
+default_color = Color(0.48, 0.65, 0.42, 1)
+
+[node name="EvolutionPathOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(302, 280, 544, 280)
+width = 2.0
+default_color = Color(0.48, 0.65, 0.42, 1)
+
+[node name="BeastCrestOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(302, 383, 544, 383)
+width = 2.0
+default_color = Color(0.48, 0.65, 0.42, 1)
+
+[node name="GuardianCharmOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(302, 486, 544, 486)
+width = 2.0
+default_color = Color(0.48, 0.65, 0.42, 1)
+
+[node name="BeastCrownOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(302, 589, 544, 589)
+width = 2.0
+default_color = Color(0.48, 0.65, 0.42, 1)
+
+[node name="SwarmPathSpine" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(640, 166, 640, 223, 857, 223, 857, 589)
+width = 2.0
+default_color = Color(0.73, 0.49, 0.34, 1)
+
+[node name="SwarmPathOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(736, 280, 978, 280)
+width = 2.0
+default_color = Color(0.73, 0.49, 0.34, 1)
+
+[node name="PackWhistleOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(736, 383, 978, 383)
+width = 2.0
+default_color = Color(0.73, 0.49, 0.34, 1)
+
+[node name="SplitNestOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(736, 486, 978, 486)
+width = 2.0
+default_color = Color(0.73, 0.49, 0.34, 1)
+
+[node name="BurstSeedOptions" type="Line2D" parent="ResearchPanel/DruidStudies"]
+points = PackedVector2Array(736, 589, 978, 589)
+width = 2.0
+default_color = Color(0.73, 0.49, 0.34, 1)
+
 [node name="TotemResonance" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 320.0
-offset_top = 181.0
-offset_right = 384.0
-offset_bottom = 245.0
-icon = ExtResource("dr_calling-drum")
+offset_left = 349.0
+offset_top = 134.0
+offset_right = 413.0
+offset_bottom = 198.0
+icon = ExtResource("research_totem-resonance")
 
 [node name="Vouchers" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 432.0
-offset_top = 145.0
-offset_right = 496.0
-offset_bottom = 209.0
-icon = ExtResource("dr_voucher")
+offset_left = 471.0
+offset_top = 134.0
+offset_right = 535.0
+offset_bottom = 198.0
+icon = ExtResource("research_shop-vouchers")
 
 [node name="BaseI" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
 offset_left = 608.0
-offset_top = 163.0
+offset_top = 134.0
 offset_right = 672.0
-offset_bottom = 227.0
-text = "I"
+offset_bottom = 198.0
+icon = ExtResource("research_grove-1")
 
 [node name="WolfVanguard" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 784.0
-offset_top = 145.0
-offset_right = 848.0
-offset_bottom = 209.0
-icon = ExtResource("dr_wolf-totem")
+offset_left = 745.0
+offset_top = 134.0
+offset_right = 809.0
+offset_bottom = 198.0
+icon = ExtResource("research_wolf-vanguard")
 
 [node name="SoulGathering" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 896.0
-offset_top = 181.0
-offset_right = 960.0
-offset_bottom = 245.0
-icon = ExtResource("dr_collector")
+offset_left = 867.0
+offset_top = 134.0
+offset_right = 931.0
+offset_bottom = 198.0
+icon = ExtResource("research_soul-gathering")
 
 [node name="TrailSense" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 432.0
-offset_top = 295.0
-offset_right = 496.0
-offset_bottom = 359.0
-icon = ExtResource("dr_wolf-totem")
+offset_left = 270.0
+offset_top = 248.0
+offset_right = 334.0
+offset_bottom = 312.0
+icon = ExtResource("research_trail-sense")
 
-[node name="BaseII" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 608.0
-offset_top = 295.0
-offset_right = 672.0
-offset_bottom = 359.0
-text = "II"
-
-[node name="FangTraining" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 784.0
-offset_top = 277.0
-offset_right = 848.0
-offset_bottom = 341.0
-icon = ExtResource("dr_fang-stone")
+[node name="EvolutionPath" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 387.0
+offset_top = 244.0
+offset_right = 459.0
+offset_bottom = 316.0
+icon = ExtResource("research_elite")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
 
 [node name="ThickHide" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 896.0
-offset_top = 313.0
-offset_right = 960.0
-offset_bottom = 377.0
-icon = ExtResource("dr_bark-wrap")
+offset_left = 512.0
+offset_top = 248.0
+offset_right = 576.0
+offset_bottom = 312.0
+icon = ExtResource("research_thick-hide")
 
-[node name="KeenEyes" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 320.0
-offset_top = 445.0
-offset_right = 384.0
-offset_bottom = 509.0
-icon = ExtResource("dr_cat-totem")
+[node name="Drill" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 270.0
+offset_top = 351.0
+offset_right = 334.0
+offset_bottom = 415.0
+icon = ExtResource("research_drill")
 
-[node name="Locks" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 432.0
-offset_top = 409.0
-offset_right = 496.0
-offset_bottom = 473.0
-icon = ExtResource("dr_stock_lock")
+[node name="BeastCrest" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 387.0
+offset_top = 347.0
+offset_right = 459.0
+offset_bottom = 419.0
+icon = ExtResource("research_elite-2")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
 
-
-[node name="BaseIII" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 608.0
-offset_top = 427.0
-offset_right = 672.0
-offset_bottom = 491.0
-text = "III"
-
-[node name="PackBond" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 784.0
-offset_top = 409.0
-offset_right = 848.0
-offset_bottom = 473.0
-icon = ExtResource("dr_bear-totem")
-
-[node name="Menagerie" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 896.0
-offset_top = 445.0
-offset_right = 960.0
-offset_bottom = 509.0
-icon = ExtResource("dr_calling-drum")
+[node name="FirstStrike" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 512.0
+offset_top = 351.0
+offset_right = 576.0
+offset_bottom = 415.0
+icon = ExtResource("research_first-strike")
 
 [node name="Renewal" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 320.0
-offset_top = 577.0
-offset_right = 384.0
-offset_bottom = 641.0
-icon = ExtResource("dr_sap-chalice")
+offset_left = 270.0
+offset_top = 454.0
+offset_right = 334.0
+offset_bottom = 518.0
+icon = ExtResource("research_renewal")
 
-[node name="QuickCall" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 432.0
-offset_top = 541.0
-offset_right = 496.0
-offset_bottom = 605.0
-icon = ExtResource("dr_calling-drum")
+[node name="GuardianCharm" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 387.0
+offset_top = 450.0
+offset_right = 459.0
+offset_bottom = 522.0
+icon = ExtResource("research_elite-3")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
 
-[node name="BaseIV" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 608.0
-offset_top = 559.0
-offset_right = 672.0
-offset_bottom = 623.0
-text = "IV"
+[node name="Backfill" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 512.0
+offset_top = 454.0
+offset_right = 576.0
+offset_bottom = 518.0
+icon = ExtResource("research_backfill")
+
+[node name="KeenEyes" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 270.0
+offset_top = 557.0
+offset_right = 334.0
+offset_bottom = 621.0
+icon = ExtResource("research_keen-eye")
+
+[node name="BeastCrown" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 387.0
+offset_top = 553.0
+offset_right = 459.0
+offset_bottom = 625.0
+icon = ExtResource("research_elite-4")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
 
 [node name="RazorClaws" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 784.0
-offset_top = 541.0
-offset_right = 848.0
-offset_bottom = 605.0
-icon = ExtResource("dr_raven-totem")
+offset_left = 512.0
+offset_top = 557.0
+offset_right = 576.0
+offset_bottom = 621.0
+icon = ExtResource("research_rending-claw")
 
-[node name="FinishingInstinct" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
-offset_left = 896.0
-offset_top = 577.0
-offset_right = 960.0
-offset_bottom = 641.0
-icon = ExtResource("dr_hunt-mark")
+[node name="QuickCall" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 704.0
+offset_top = 248.0
+offset_right = 768.0
+offset_bottom = 312.0
+icon = ExtResource("research_quick-call")
+
+[node name="SwarmPath" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 821.0
+offset_top = 244.0
+offset_right = 893.0
+offset_bottom = 316.0
+icon = ExtResource("research_swarm")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
+
+[node name="SwiftDeploy" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 946.0
+offset_top = 248.0
+offset_right = 1010.0
+offset_bottom = 312.0
+icon = ExtResource("research_swift-deploy")
+
+[node name="PackBond" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 704.0
+offset_top = 351.0
+offset_right = 768.0
+offset_bottom = 415.0
+icon = ExtResource("research_kinship")
+
+[node name="PackWhistle" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 821.0
+offset_top = 347.0
+offset_right = 893.0
+offset_bottom = 419.0
+icon = ExtResource("research_swarm-2")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
+
+[node name="Menagerie" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 946.0
+offset_top = 351.0
+offset_right = 1010.0
+offset_bottom = 415.0
+icon = ExtResource("research_beast-chorus")
+
+[node name="SturdyOffspring" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 704.0
+offset_top = 454.0
+offset_right = 768.0
+offset_bottom = 518.0
+icon = ExtResource("research_sturdy-offspring")
+
+[node name="SplitNest" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 821.0
+offset_top = 450.0
+offset_right = 893.0
+offset_bottom = 522.0
+icon = ExtResource("research_swarm-3")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
+
+[node name="SharpToothCub" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 946.0
+offset_top = 454.0
+offset_right = 1010.0
+offset_bottom = 518.0
+icon = ExtResource("research_sharp-tooth-cub")
+
+[node name="WideBurst" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 704.0
+offset_top = 557.0
+offset_right = 768.0
+offset_bottom = 621.0
+icon = ExtResource("research_wide-burst")
+
+[node name="BurstSeed" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 821.0
+offset_top = 553.0
+offset_right = 893.0
+offset_bottom = 625.0
+icon = ExtResource("research_swarm-4")
+custom_minimum_size = Vector2(72, 72)
+theme_override_constants/icon_max_width = 40
+
+[node name="BlastLag" parent="ResearchPanel/DruidStudies" instance=ExtResource("tech")]
+offset_left = 946.0
+offset_top = 557.0
+offset_right = 1010.0
+offset_bottom = 621.0
+icon = ExtResource("research_blast-lag")
 
 [node name="Tip" type="PanelContainer" parent="ResearchPanel"]
 visible = false

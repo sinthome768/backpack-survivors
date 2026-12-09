@@ -1,0 +1,23 @@
+newmtl Ivory
+Kd 0.89 0.87 0.81
+Ks 0 0 0
+
+newmtl Chamfer
+Kd 0.74 0.72 0.67
+Ks 0 0 0
+
+newmtl Ink
+Kd 0.105 0.095 0.08
+Ks 0 0 0
+
+newmtl Wall
+Kd 0.345 0.32 0.28
+Ks 0 0 0
+
+newmtl Rim
+Kd 0.59 0.565 0.52
+Ks 0 0 0
+
+newmtl Felt
+Kd 0.195 0.18 0.155
+Ks 0 0 0

@@ -167,6 +167,13 @@ public partial class Enemy : Node2D
         : _body.Animation == "attack" && _prey == null;
     internal bool CastingSupport => IsSupport && (_body.Animation == "buff" || _body.Animation == "summon");
 
+    internal void InterruptSupport()
+    {
+        if (!CastingSupport || _releaseAbility == null) return;
+        _releaseAbility = null;
+        _body.Play("walk");
+    }
+
     internal void ChoosePrey(AnimalGuard? animal, Func<Vector2, Vector2> building)
     {
         if (!IsTargetable || IsSupport || (_prey == null && animal == null)) return;

@@ -32,7 +32,7 @@ public partial class Main
 
     private void RefreshEquipmentStats()
     {
-        _loadoutStats = _baseStats;
+        _loadoutStats = _baseStats with { DruidPath = _research.DruidPath };
         foreach (var item in _backpack.Items)
             if (item.Module.Passive is { } passive)
                 _loadoutStats = passive.Apply(_loadoutStats, item.PassiveWaveClears);
@@ -77,31 +77,53 @@ public partial class Main
     private BaseCombatStats LinkedStats(PlacedModule item, BoostLink[] links)
     {
         var stats = _loadoutStats;
-        if (item.Module.Animal is { } species)
+        if (item.Module.Animal is AnimalKind kind)
         {
             bool resonance = links.Any(link => link.Weapon == item && link.Booster.Module == DruidTotems.SoulCollector);
-            bool pack = _research.Has(Tech.PackBond) && _backpack.Items.Count(it => it.Module.Animal == species) >= 2;
-            bool chorus = _research.Has(Tech.Menagerie) &&
-                _backpack.Items.Where(it => it.Module.Animal.HasValue).Select(it => it.Module.Animal).Distinct().Count() >= 3;
+            bool kinship = _research.Has(Tech.PackBond) && _backpack.Items.Count(placed => placed.Module.Animal == kind) >= 2;
+            bool chorus = _research.Has(Tech.Menagerie) && _backpack.Items.Select(placed => placed.Module.Animal)
+                .OfType<AnimalKind>().Distinct().Count() >= 3;
+            bool eliteII = _research.Has(Tech.BeastCrest);
             stats = stats with
             {
+                DruidPath = _research.DruidPath,
+                AttackSpeedPercent = stats.AttackSpeedPercent + (resonance ? 15 : 0) + (_research.Has(Tech.QuickCall) ? 15 : 0)
+                    + (kinship ? 10 : 0) + (chorus ? 15 : 0),
                 BonusRange = stats.BonusRange + (_research.Has(Tech.TrailSense) ? 40 : 0),
-                BonusDamage = stats.BonusDamage + (_research.Has(Tech.FangTraining) ? 3 : 0),
-                SummonHealth = stats.SummonHealth + (_research.Has(Tech.ThickHide) ? 14 : 0),
-                DamagePercent = stats.DamagePercent + (pack ? 15 : 0),
-                AttackSpeedPercent = stats.AttackSpeedPercent + (resonance ? 15 : 0) + (chorus ? 15 : 0) + (_research.Has(Tech.QuickCall) ? 15 : 0),
+                SummonHealth = stats.SummonHealth + (_research.Has(Tech.ThickHide) ? 6 : 0),
+                HealOnKill = stats.HealOnKill + (_research.Has(Tech.Renewal) ? 3 : 0),
+                SummonHealthMultiplier = eliteII ? 1.10m : 1m,
+                SummonDamageMultiplier = eliteII || _research.Has(Tech.PackWhistle) ? 1.10m : 1m,
+                FirstEliteHitXp = _research.Has(Tech.Drill) ? 2 : 0,
+                FirstStrike = _research.Has(Tech.FirstStrike),
+                Backfill = _research.Has(Tech.Backfill),
                 CritChancePercent = stats.CritChancePercent + (_research.Has(Tech.KeenEyes) ? 8 : 0),
                 CritDamagePercent = stats.CritDamagePercent + (_research.Has(Tech.RazorClaws) ? 30 : 0),
-                HealOnKill = stats.HealOnKill + (_research.Has(Tech.Renewal) ? 3 : 0),
-                FinisherDamage = stats.FinisherDamage + (_research.Has(Tech.FinishingInstinct) ? 8 : 0)
+                SwiftDeploy = _research.Has(Tech.SwiftDeploy),
+                OffspringHealthFraction = _research.Has(Tech.SturdyOffspring) ? 0.40m : 0.25m,
+                OffspringDamageFraction = _research.Has(Tech.SharpToothCub) ? 0.40m : 0.25m,
+                DeathBurstRadius = _research.Has(Tech.WideBurst) ? 64 : 48,
+                BlastLag = _research.Has(Tech.BlastLag)
             };
         }
+        var druidSupport = DruidSupport.None;
         int fans = 0, arrays = 0;
         bool reactor = false;
         foreach (var link in links)
         {
             if (link.Weapon != item) continue;
-            switch (link.Booster.Module.DeviceScene)
+            var booster = link.Booster.Module;
+            druidSupport |= booster.RequiredStudy switch
+            {
+                Tech.EvolutionPath => DruidSupport.Crest,
+                Tech.GuardianCharm => DruidSupport.Charm,
+                Tech.BeastCrown => DruidSupport.Crown,
+                Tech.SwarmPath => DruidSupport.Whistle,
+                Tech.SplitNest => DruidSupport.Split,
+                Tech.BurstSeed => DruidSupport.Burst,
+                _ => DruidSupport.None
+            };
+            switch (booster.DeviceScene)
             {
                 case "BarkWrap": stats = stats with { SummonHealth = stats.SummonHealth + 12 }; break;
                 case "FangStone": stats = stats with { BonusDamage = stats.BonusDamage + 3 }; break;
@@ -115,6 +137,7 @@ public partial class Main
         }
         return stats with
         {
+            DruidSupport = druidSupport,
             AttackSpeedPercent = stats.AttackSpeedPercent + fans * 20 + (reactor ? 35 : 0),
             FinalMultiplier = reactor ? 1.15m : 1m,
             IndependentDamage = _research.Has(Tech.Independent) && !links.Any(link => link.Weapon == item) ? 4 : 0,

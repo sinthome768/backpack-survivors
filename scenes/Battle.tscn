@@ -3,6 +3,7 @@
 [ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
 
 [ext_resource type="Texture2D" path="res://assets/battle/mine_field.png" id="field"]
+[ext_resource type="Texture2D" path="res://assets/battle/mine_decor.png" id="mine_decor"]
 [ext_resource type="Texture2D" path="res://assets/battle/spawn_x.png" id="warning"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/simple.png" id="border"]
@@ -272,6 +273,18 @@ offset_bottom = 303.0
 mouse_filter = 2
 texture = ExtResource("field")
 
+[node name="MineDecor" type="TextureRect" parent="Columns/Combat/Arena"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -359.0
+offset_top = -261.0
+offset_right = 369.0
+offset_bottom = 275.0
+mouse_filter = 2
+texture = ExtResource("mine_decor")
+
 [node name="MapGrid" type="ColorRect" parent="Columns/Combat/Arena"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -371,6 +384,32 @@ step = 0.001
 show_percentage = false
 theme_override_styles/background = SubResource("SummonTrack")
 theme_override_styles/fill = SubResource("SummonFill")
+
+[node name="AnimalExperience" type="Control" parent="Columns/Combat/Arena/Field"]
+visible = false
+z_index = 8
+offset_right = 52.0
+offset_bottom = 23.0
+mouse_filter = 2
+
+[node name="Level" type="Label" parent="Columns/Combat/Arena/Field/AnimalExperience"]
+offset_right = 52.0
+offset_bottom = 17.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+theme_override_constants/outline_size = 3
+horizontal_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Columns/Combat/Arena/Field/AnimalExperience"]
+offset_top = 18.0
+offset_right = 52.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("SummonTrack")
+theme_override_styles/fill = SubResource("SummonFill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
 
 [node name="SpawnWarnings" type="Node2D" parent="Columns/Combat/Arena/Field"]
 

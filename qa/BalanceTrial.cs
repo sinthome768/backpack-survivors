@@ -230,14 +230,17 @@ public partial class Main
                 _ => new[] { Tech.BaseII, Tech.BaseIII, Tech.BaseIV, Tech.Overdrive, Tech.Armor, Tech.Workshop, Tech.Shells, Tech.Coils }
             };
             if (druid)
-                plan = new[] { Tech.BaseII, Tech.FangTraining, Tech.TotemResonance, Tech.BaseIII, Tech.BaseIV,
-                    Tech.QuickCall, Tech.PackBond, Tech.WolfVanguard, Tech.TrailSense, Tech.FinishingInstinct, Tech.KeenEyes, Tech.Renewal };
+                plan = route == 1
+                    ? new[] { Tech.SwarmPath, Tech.SoulGathering, Tech.PackWhistle, Tech.SplitNest, Tech.BurstSeed, Tech.QuickCall, Tech.SturdyOffspring, Tech.WideBurst, Tech.TotemResonance, Tech.Vouchers,
+                        Tech.SwiftDeploy, Tech.PackBond, Tech.Menagerie, Tech.SharpToothCub, Tech.BlastLag }
+                    : new[] { Tech.EvolutionPath, Tech.SoulGathering, Tech.BeastCrest, Tech.GuardianCharm, Tech.BeastCrown, Tech.TrailSense, Tech.ThickHide, Tech.Renewal, Tech.TotemResonance, Tech.Vouchers,
+                        Tech.Drill, Tech.FirstStrike, Tech.Backfill, Tech.KeenEyes, Tech.RazorClaws };
             game._researchPanel.Show();
             _waitingForTech = "";
             _rpNeeded = 0;
             foreach (var tech in plan)
             {
-                if (game._research.Has(tech)) continue;
+                if (game._research.Has(tech) || game._research.ExcludedBy(tech).HasValue) continue;
                 if (!game._research.CanBuy(tech))
                 {
                     _rpNeeded = game._research.Catalog[tech].Cost - game._research.Points;
@@ -455,6 +458,8 @@ public partial class Main
                     "CatTotem" => 44 - Math.Min(owned, 6),
                     "BearTotem" => 38 - Math.Min(owned, 6),
                     "RepairStation" when owned == 0 && totems >= 3 => 35,
+                    "BeastCrest" or "GuardianCharm" or "BeastCrown" or "PackWhistle" or "SplitNest" or "BurstSeed"
+                        when owned == 0 && totems >= 2 => 42,
                     "CallingDrum" or "FangStone" when totems >= 2 => 25,
                     "BarkWrap" or "HuntMark" or "SapChalice" when totems >= 3 => 18,
                     "StasisLauncher" when totems >= 3 && owned == 0 => 22,

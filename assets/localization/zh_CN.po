@@ -64,7 +64,6 @@ msgstr "出击"
 msgid "Main Menu"
 msgstr "主菜单"
 
-
 # 商店、背包与战斗
 msgid "Shop"
 msgstr "商店"
@@ -246,7 +245,6 @@ msgstr "+{0} 经验"
 msgid "+{0} RP"
 msgstr "+{0} 科研点"
 
-
 # 武器与设备
 msgid "Common"
 msgstr "普通"
@@ -395,7 +393,6 @@ msgstr "击退 {0} 像素"
 msgid "Crit  {0}% / {1}%"
 msgstr "暴击率 {0}% / 暴伤 {1}%"
 
-
 # 科研
 msgid "Base I"
 msgstr "大本营 I"
@@ -540,7 +537,6 @@ msgstr " / 还差 {0} 点"
 
 msgid "Alternative to {0}"
 msgstr "与「{0}」互斥"
-
 
 # 结算与升级
 msgid "Enemies defeated"
@@ -762,6 +758,9 @@ msgstr "生命 {0}   攻击 {1}"
 msgid "Summon {0:0.#}s   Attack {1:0.##}s"
 msgstr "召唤间隔 {0:0.#} 秒   攻击间隔 {1:0.##} 秒"
 
+msgid "Summoning slows when more than 10 animals are active."
+msgstr "场上动物超过 10 只时，数量越多，召唤越慢。"
+
 msgid "Summon stats"
 msgstr "召唤属性"
 
@@ -785,6 +784,15 @@ msgstr "猎印"
 
 msgid "Blood Sigil"
 msgstr "吸血印记"
+
+msgid "Linked totems\nSummon rate +35%\nHP/ATK -25%"
+msgstr "相邻图腾\n召唤速度 +35%\n生命和攻击 -25%"
+
+msgid "Linked totems\nSummon rate -25%\nHP/ATK +40%"
+msgstr "相邻图腾\n召唤速度 -25%\n生命和攻击 +40%"
+
+msgid "Same modules do not stack. Opposing modules cancel per totem."
+msgstr "同类模块只生效一次。两种模块同时与一座图腾相邻时抵消。"
 
 msgid "Linked summons: +12 HP."
 msgstr "相邻图腾：动物生命 +12。"
@@ -817,7 +825,7 @@ msgid "Trail sense"
 msgstr "追踪本能"
 
 msgid "Animals detect enemies 40 pixels farther away."
-msgstr "动物的索敌范围增加 40 像素。"
+msgstr "动物索敌范围增加 40 像素。"
 
 msgid "Honed fangs"
 msgstr "磨砺利牙"
@@ -841,7 +849,7 @@ msgid "Keen eyes"
 msgstr "锐目"
 
 msgid "Animals gain 8 percentage points of critical chance."
-msgstr "动物暴击率增加 8 个百分点。"
+msgstr "动物暴击率 +8 个百分点。"
 
 msgid "Pack bond"
 msgstr "同族羁绊"
@@ -865,13 +873,13 @@ msgid "Lifeblood"
 msgstr "生息"
 
 msgid "Animals recover 3 HP on a killing strike."
-msgstr "动物造成击杀时回复 3 点生命。"
+msgstr "动物单次攻击击杀敌人后回复 3 生命。"
 
 msgid "Primal call"
 msgstr "原野召唤"
 
 msgid "All totems gain 15% summon speed."
-msgstr "所有图腾的召唤速度增加 15%。"
+msgstr "所有图腾的召唤速度 +15%。"
 
 msgid "Razor claws"
 msgstr "裂爪"
@@ -917,3 +925,189 @@ msgstr "灵魂收集器每收集 18 个灵魂兑换 1 科研点。"
 
 msgid "Collect 18 souls for 1 RP. Unspent souls carry between waves."
 msgstr "每收集 18 个灵魂兑换 1 科研点，余数跨波保留。"
+
+msgid "Roll again"
+msgstr "再投一次"
+
+msgid "Sequential"
+msgstr "逐颗"
+
+msgid "2 dice"
+msgstr "2 颗"
+
+msgid "3 dice"
+msgstr "3 颗"
+
+msgid "4 dice"
+msgstr "4 颗"
+
+msgid "Grove"
+msgstr "林地"
+
+msgid "All four Totems can appear in shops."
+msgstr "四种图腾均可在商店出现。"
+
+msgid "Evolution"
+msgstr "精英化"
+
+msgid "Swarm"
+msgstr "量产"
+
+msgid "Guardian Charm"
+msgstr "护兽符"
+
+msgid "Beast Crown"
+msgstr "兽冠"
+
+msgid "Split Nest"
+msgstr "裂生巢"
+
+msgid "Burst Seed"
+msgstr "爆种"
+
+msgid "Linked animals gain 1 extra XP per kill."
+msgstr "相邻图腾的动物击杀时额外获得 1 经验。"
+
+msgid "Linked animals restore 30% HP upon evolving."
+msgstr "相邻图腾的动物进化时恢复 30% 最大生命。"
+
+msgid "Linked level 4 and 5 animals deal 20% more damage."
+msgstr "相邻图腾的 4、5 级动物伤害 +20%。"
+
+msgid "Linked totems summon 35% faster."
+msgstr "相邻图腾召唤速度 +35%。"
+
+msgid "Linked animals split into 3 offspring when killed."
+msgstr "相邻图腾的动物阵亡时分裂成 3 只幼兽。"
+
+msgid "Linked death burst\n150% ATK"
+msgstr "相邻动物阵亡自爆\n攻击力 ×1.5"
+
+msgid "Lv. {0}"
+msgstr "{0} 级"
+
+msgid "Capacity {0} per totem"
+msgstr "每座图腾最多 {0} 只"
+
+msgid "Evolution I"
+msgstr "精英 I"
+
+msgid "Evolution II"
+msgstr "精英 II"
+
+msgid "Evolution III"
+msgstr "精英 III"
+
+msgid "Evolution IV"
+msgstr "精英 IV"
+
+msgid "Swarm I"
+msgstr "量产 I"
+
+msgid "Swarm II"
+msgstr "量产 II"
+
+msgid "Swarm III"
+msgstr "量产 III"
+
+msgid "Swarm IV"
+msgstr "量产 IV"
+
+msgid "Animals gain 6 maximum HP."
+msgstr "动物生命上限 +6。"
+
+msgid "Sturdy offspring"
+msgstr "强健幼兽"
+
+msgid "Offspring inherit 40% of adult maximum HP."
+msgstr "幼兽继承的最大生命从 25% 提升至 40%。"
+
+msgid "Wide burst"
+msgstr "广域自爆"
+
+msgid "Death bursts gain 16 pixels of radius."
+msgstr "自爆半径增加 16 像素。"
+
+msgid "Training Stand"
+msgstr "育兽台"
+
+msgid "Breeding Nest"
+msgstr "繁育巢"
+
+msgid "Training Stands enter the shop. Animals earn XP and evolve up to level 5. Each totem has its own capacity and summons more slowly."
+msgstr "解锁育兽台。动物获得经验，最高进化到 5 级。每座图腾有独立名额，后续召唤间隔延长 35%。"
+
+msgid "Drill"
+msgstr "练兵"
+
+msgid "Each animal earns 2 extra XP the first time it damages each elite enemy or boss."
+msgstr "每只动物首次对每个精英怪或首领造成伤害时，额外获得 2 XP。"
+
+msgid "Animals gain 10% maximum HP and attack."
+msgstr "动物生命上限和攻击力 +10%。"
+
+msgid "First strike"
+msgstr "先手"
+
+msgid "Each animal deals 20% more damage on its first damaging hit each wave."
+msgstr "每只动物每波首次造成的伤害 +20%。"
+
+msgid "Guardian Charms enter the shop. Adjacent totems heal their animals for 30% max HP when they evolve."
+msgstr "解锁护兽符。相邻图腾的动物进化时回复 30% 最大生命。"
+
+msgid "Backfill"
+msgstr "补位"
+
+msgid "When an animal dies, its totem takes 15% less time to finish charging the next summon."
+msgstr "动物阵亡后，原图腾的下一次召唤剩余时间缩短 15%。"
+
+msgid "Beast Crowns enter the shop. Adjacent totems grant level 4 and 5 animals 20% more damage."
+msgstr "解锁兽冠。相邻图腾的 4、5 级动物伤害 +20%。"
+
+msgid "Rending claw"
+msgstr "裂爪"
+
+msgid "Animals gain 30 percentage points of critical damage."
+msgstr "动物暴击伤害 +30 个百分点。"
+
+msgid "Breeding Nests enter the shop. Animals have 60% health. Repeat summons take 60% of the time, regardless of the number alive."
+msgstr "解锁繁育巢。动物拥有 60% 生命，后续召唤间隔为原来的 60%。召唤无数量上限，也不会因数量减速。"
+
+msgid "Swift deploy"
+msgstr "迅捷出阵"
+
+msgid "Animals move 20% faster for the first 3 seconds after spawning."
+msgstr "动物出生后前 3 秒移动速度 +20%。"
+
+msgid "Kinship"
+msgstr "同族联动"
+
+msgid "Equipping at least two matching totems gives those totems 10% summon speed."
+msgstr "装备区有至少两座同种图腾时，这些图腾的召唤速度 +10%。"
+
+msgid "Animals gain 10% attack."
+msgstr "动物攻击力 +10%。"
+
+msgid "Beast chorus"
+msgstr "群兽合鸣"
+
+msgid "Equipping at least three kinds of totem gives all totems 15% summon speed."
+msgstr "装备区有至少三种图腾时，所有图腾的召唤速度 +15%。"
+
+msgid "Split Nests enter the shop. Adjacent totems produce 3 offspring when an adult is killed."
+msgstr "解锁裂生巢。相邻图腾的成体阵亡时分裂成三只幼兽。"
+
+msgid "Sharp-tooth cub"
+msgstr "锐齿幼兽"
+
+msgid "Offspring inherit 40% of adult attack."
+msgstr "幼兽继承的攻击力从 25% 提升至 40%。"
+
+msgid "Burst Seeds enter the shop. Adjacent totems trigger a 48-pixel burst for 150% attack when an adult dies."
+msgstr "解锁爆种。相邻图腾的成体阵亡时在 48 像素内造成 150% 攻击力的范围伤害。"
+
+msgid "Blast lag"
+msgstr "爆后迟滞"
+
+msgid "Enemies that survive damage from a death burst are slowed by 35% for 1.2 seconds."
+msgstr "被自爆击伤且存活的敌人减速 35%，持续 1.2 秒。"
