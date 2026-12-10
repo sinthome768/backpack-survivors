@@ -1,9 +1,11 @@
 using Godot;
+using System.Linq;
 
 internal static partial class GamblerKit
 {
-    internal static int LuckAt(int level) => 2 + (level - 1) / 2;
+    internal static int LuckAt(int level) => 2 + (level - 1) / 3;
 
+    internal static readonly Module StartingCoil = Module.Catalog.Single(m => m.DeviceScene == "AmplifierCoil");
     internal static readonly Module Cards = new("Card Shooter", "C", "Throws a card every {0:0.##}s.", new Color("#dc7386"),
         14, "CardShooter", ModuleCategory.Weapon, BaseDamage: 4, BaseInterval: 0.25f, Range: 240,
         Icon: GD.Load<Texture2D>("res://assets/ui/pixel-svg/card-shooter.svg"), Footprint: "##", FiresPulseBolt: true);

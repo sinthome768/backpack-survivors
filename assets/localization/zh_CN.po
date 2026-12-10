@@ -457,14 +457,14 @@ msgstr "商店补货时有概率出现 +1 至 +4 的强化武器。"
 msgid "Pulse tuning"
 msgstr "脉冲调校"
 
-msgid "Pulse guns gain 1 damage per shot."
-msgstr "脉冲枪每发伤害 +1。"
+msgid "Pulse guns gain 2 damage per shot."
+msgstr "脉冲枪每发伤害 +2。"
 
 msgid "Wide shells"
 msgstr "广域炮弹"
 
-msgid "Mortar and Heavy Mortar blast radius +10%."
-msgstr "迫击炮和重型迫击炮爆炸半径 +10%。"
+msgid "Mortar and Heavy Mortar blast radius +30%."
+msgstr "迫击炮和重型迫击炮爆炸半径 +30%。"
 
 msgid "Base III"
 msgstr "大本营 III"
@@ -493,8 +493,8 @@ msgstr "增幅线圈每与武器共用一条边，该武器伤害 +2。"
 msgid "Self powered"
 msgstr "独立供能"
 
-msgid "Weapons without an adjacent booster gain +4 damage."
-msgstr "未与增幅模块相邻的武器伤害 +4。"
+msgid "Weapons without an adjacent booster gain +6 damage."
+msgstr "未与增幅模块相邻的武器伤害 +6。"
 
 msgid "Base IV"
 msgstr "大本营 IV"
@@ -511,8 +511,8 @@ msgstr "随机提供一件已升级的武器，可在下波前于此购买。"
 msgid "Overdrive"
 msgstr "超载射击"
 
-msgid "Fire 15% faster during the first and last 10 seconds of every wave."
-msgstr "每波前 10 秒和最后 10 秒，攻击速度提高 15%。"
+msgid "Fire 25% faster during the first and last 10 seconds of every wave."
+msgstr "每波前 10 秒和最后 10 秒，攻击速度提高 25%。"
 
 msgid "Armor piercing"
 msgstr "穿甲弹"
@@ -599,11 +599,11 @@ msgstr "选择装备格位置"
 msgid "Damage  +2"
 msgstr "额外伤害 +2"
 
-msgid "Attack speed  +10%"
-msgstr "攻击速度 +10%"
+msgid "Attack speed  +{0}%"
+msgstr "攻击速度 +{0}%"
 
-msgid "Damage multiplier  +10%"
-msgstr "伤害加成 +10%"
+msgid "Damage multiplier  +{0}%"
+msgstr "伤害加成 +{0}%"
 
 msgid "Critical chance  +5%"
 msgstr "暴击率 +5%"
@@ -749,11 +749,11 @@ msgstr "召唤物暴击伤害"
 msgid "Summon damage  +1"
 msgstr "召唤物攻击  +1"
 
-msgid "Summon rate  +10%"
-msgstr "召唤速度  +10%"
+msgid "Summon rate  +{0}%"
+msgstr "召唤速度  +{0}%"
 
-msgid "Summon multiplier  +10%"
-msgstr "召唤物伤害加成  +10%"
+msgid "Summon multiplier  +{0}%"
+msgstr "召唤物伤害加成  +{0}%"
 
 msgid "Summon crit chance  +5%"
 msgstr "召唤物暴击率  +5%"
@@ -860,8 +860,8 @@ msgstr "商店开放熊图腾。"
 msgid "Keen eyes"
 msgstr "锐目"
 
-msgid "Animals gain 8 percentage points of critical chance."
-msgstr "动物暴击率 +8 个百分点。"
+msgid "Animals gain 5 percentage points of critical chance."
+msgstr "动物暴击率 +5 个百分点。"
 
 msgid "Pack bond"
 msgstr "同族羁绊"
@@ -884,8 +884,8 @@ msgstr "商店开放渡鸦图腾。"
 msgid "Lifeblood"
 msgstr "生息"
 
-msgid "Animals recover 3 HP on a killing strike."
-msgstr "动物单次攻击击杀敌人后回复 3 生命。"
+msgid "Animals recover 2 HP on a killing strike."
+msgstr "动物单次攻击击杀敌人后回复 2 生命。"
 
 msgid "Primal call"
 msgstr "原野召唤"
@@ -908,8 +908,8 @@ msgstr "对当前生命不超过 20 的敌人，动物额外造成 8 点伤害�
 msgid "Soul Collector"
 msgstr "灵魂收集器"
 
-msgid "Collect 20 souls for 1 RP. Unspent souls carry between waves."
-msgstr "每收集 20 个灵魂兑换 1 科研点，余数跨波保留。"
+msgid "Collect 25 souls for 1 RP. Unspent souls carry between waves."
+msgstr "每收集 25 个灵魂兑换 1 科研点，余数跨波保留。"
 
 msgid "{0}/{1} souls"
 msgstr "灵魂 {0}/{1}"
@@ -932,11 +932,11 @@ msgstr "每波最先完成召唤的狼图腾一次召出两只狼。"
 msgid "Soul gathering"
 msgstr "聚魂"
 
-msgid "Soul Collectors grant 1 RP per 18 souls."
-msgstr "灵魂收集器每收集 18 个灵魂兑换 1 科研点。"
+msgid "Soul Collectors grant 1 RP per 22 souls."
+msgstr "灵魂收集器每收集 22 个灵魂兑换 1 科研点。"
 
-msgid "Collect 18 souls for 1 RP. Unspent souls carry between waves."
-msgstr "每收集 18 个灵魂兑换 1 科研点，余数跨波保留。"
+msgid "Collect 22 souls for 1 RP. Unspent souls carry between waves."
+msgstr "每收集 22 个灵魂兑换 1 科研点，余数跨波保留。"
 
 msgid "Roll again"
 msgstr "再投一次"
@@ -980,20 +980,20 @@ msgstr "爆种"
 msgid "Linked animals gain 1 extra XP per kill."
 msgstr "相邻图腾的动物击杀时额外获得 1 经验。"
 
-msgid "Linked animals restore 30% HP upon evolving."
-msgstr "相邻图腾的动物进化时恢复 30% 最大生命。"
+msgid "Linked animals restore 15% HP upon evolving."
+msgstr "相邻图腾的动物进化时恢复 15% 最大生命。"
 
-msgid "Linked level 4 and 5 animals deal 20% more damage."
-msgstr "相邻图腾的 4、5 级动物伤害 +20%。"
+msgid "Linked level 4 and 5 animals deal 10% more damage."
+msgstr "相邻图腾的 4、5 级动物伤害 +10%。"
 
 msgid "Linked totems summon 35% faster."
 msgstr "相邻图腾召唤速度 +35%。"
 
-msgid "Linked animals split into 3 offspring when killed."
-msgstr "相邻图腾的动物阵亡时分裂成 3 只幼兽。"
+msgid "Linked animals split into 2 offspring when killed."
+msgstr "相邻图腾的动物阵亡时分裂成 2 只幼兽。"
 
-msgid "Linked death burst\n150% ATK"
-msgstr "相邻动物阵亡自爆\n攻击力 ×1.5"
+msgid "Linked death burst\n100% ATK"
+msgstr "相邻动物阵亡自爆\n攻击力 ×1"
 
 msgid "Lv. {0}"
 msgstr "{0} 级"
@@ -1031,14 +1031,14 @@ msgstr "动物生命上限 +6。"
 msgid "Sturdy offspring"
 msgstr "强健幼兽"
 
-msgid "Offspring inherit 40% of adult maximum HP."
-msgstr "幼兽继承的最大生命从 25% 提升至 40%。"
+msgid "Offspring inherit 35% of adult maximum HP."
+msgstr "幼兽继承的最大生命从 25% 提升至 35%。"
 
 msgid "Wide burst"
 msgstr "广域自爆"
 
-msgid "Death bursts gain 16 pixels of radius."
-msgstr "自爆半径增加 16 像素。"
+msgid "Death bursts gain 8 pixels of radius."
+msgstr "自爆半径增加 8 像素。"
 
 msgid "Training Stand"
 msgstr "育兽台"
@@ -1055,8 +1055,8 @@ msgstr "练兵"
 msgid "Each animal earns 2 extra XP the first time it damages each elite enemy or boss."
 msgstr "每只动物首次对每个精英怪或首领造成伤害时，额外获得 2 XP。"
 
-msgid "Animals gain 10% maximum HP and attack."
-msgstr "动物生命上限和攻击力 +10%。"
+msgid "Animals gain 5% maximum HP and attack."
+msgstr "动物生命上限和攻击力 +5%。"
 
 msgid "First strike"
 msgstr "先手"
@@ -1064,8 +1064,8 @@ msgstr "先手"
 msgid "Each animal deals 20% more damage on its first damaging hit each wave."
 msgstr "每只动物每波首次造成的伤害 +20%。"
 
-msgid "Guardian Charms enter the shop. Adjacent totems heal their animals for 30% max HP when they evolve."
-msgstr "解锁护兽符。相邻图腾的动物进化时回复 30% 最大生命。"
+msgid "Guardian Charms enter the shop. Adjacent totems heal their animals for 15% max HP when they evolve."
+msgstr "解锁护兽符。相邻图腾的动物进化时回复 15% 最大生命。"
 
 msgid "Backfill"
 msgstr "补位"
@@ -1073,8 +1073,8 @@ msgstr "补位"
 msgid "When an animal dies, its totem takes 15% less time to finish charging the next summon."
 msgstr "动物阵亡后，原图腾的下一次召唤剩余时间缩短 15%。"
 
-msgid "Beast Crowns enter the shop. Adjacent totems grant level 4 and 5 animals 20% more damage."
-msgstr "解锁兽冠。相邻图腾的 4、5 级动物伤害 +20%。"
+msgid "Beast Crowns enter the shop. Adjacent totems grant level 4 and 5 animals 10% more damage."
+msgstr "解锁兽冠。相邻图腾的 4、5 级动物伤害 +10%。"
 
 msgid "Rending claw"
 msgstr "裂爪"
@@ -1082,8 +1082,8 @@ msgstr "裂爪"
 msgid "Animals gain 30 percentage points of critical damage."
 msgstr "动物暴击伤害 +30 个百分点。"
 
-msgid "Breeding Nests enter the shop. Animals have 60% health. Repeat summons take 60% of the time, regardless of the number alive."
-msgstr "解锁繁育巢。动物拥有 60% 生命，后续召唤间隔为原来的 60%。召唤无数量上限，也不会因数量减速。"
+msgid "Breeding Nests enter the shop. Animals have 60% health. Repeat summons take 70% of the time, regardless of the number alive."
+msgstr "解锁繁育巢。动物拥有 60% 生命，后续召唤间隔为原来的 70%。召唤无数量上限，也不会因数量减速。"
 
 msgid "Swift deploy"
 msgstr "迅捷出阵"
@@ -1106,17 +1106,17 @@ msgstr "群兽合鸣"
 msgid "Equipping at least three kinds of totem gives all totems 15% summon speed."
 msgstr "装备区有至少三种图腾时，所有图腾的召唤速度 +15%。"
 
-msgid "Split Nests enter the shop. Adjacent totems produce 3 offspring when an adult is killed."
-msgstr "解锁裂生巢。相邻图腾的成体阵亡时分裂成三只幼兽。"
+msgid "Split Nests enter the shop. Adjacent totems produce 2 offspring when an adult is killed."
+msgstr "解锁裂生巢。相邻图腾的成体阵亡时分裂成两只幼兽。"
 
 msgid "Sharp-tooth cub"
 msgstr "锐齿幼兽"
 
-msgid "Offspring inherit 40% of adult attack."
-msgstr "幼兽继承的攻击力从 25% 提升至 40%。"
+msgid "Offspring inherit 35% of adult attack."
+msgstr "幼兽继承的攻击力从 25% 提升至 35%。"
 
-msgid "Burst Seeds enter the shop. Adjacent totems trigger a 48-pixel burst for 150% attack when an adult dies."
-msgstr "解锁爆种。相邻图腾的成体阵亡时在 48 像素内造成 150% 攻击力的范围伤害。"
+msgid "Burst Seeds enter the shop. Adjacent totems trigger a 48-pixel burst for 100% attack when an adult dies."
+msgstr "解锁爆种。相邻图腾的成体阵亡时在 48 像素内造成 100% 攻击力的范围伤害。"
 
 msgid "Blast lag"
 msgstr "爆后迟滞"
@@ -1130,8 +1130,8 @@ msgstr "赌徒"
 msgid "Roll 5D6 for ore and 2D4 for RP. No mining."
 msgstr "无法采矿。波末掷 5D6 获矿石，掷 2D4 获科研点。"
 
-msgid "Luck\nGain 1 Luck every two levels."
-msgstr "幸运\n每升两级，幸运 +1。"
+msgid "Luck\nGain 1 Luck every three levels."
+msgstr "幸运\n每升三级，幸运 +1。"
 
 msgid "Card Shooter"
 msgstr "飞牌器"
@@ -1175,11 +1175,11 @@ msgstr "命运眷顾"
 msgid "Unlock Four-leaf Clover, Impact Shot and Piercing. Each equipped clover adds 1 Luck."
 msgstr "解锁四叶草、撞击弹和穿射。四叶草每件提供 1 幸运，可叠加。"
 
-msgid "Unlock Evergreen Chip, Gather Shot and Ghost Flame. Each chip grants 1 permanent Luck per clear."
-msgstr "解锁长青筹码、聚拢弹和幽焰。装备筹码后，每守住一波永久获得 1 幸运。"
+msgid "Unlock Evergreen Chip, Gather Shot and Ghost Flame. Each chip grants 1 permanent Luck every 2 waves cleared while equipped."
+msgstr "解锁长青筹码、聚拢弹和幽焰。每件筹码累计守住 2 波，本局幸运永久 +1。"
 
-msgid "Unlock Hunter's Tag, Execution Pin and Bounty Tag. Each tag has a 2% chance per kill to grant 1 permanent Luck."
-msgstr "解锁猎运签、收尾针和赏金签。装备猎运签后，每次击杀有 2% 概率永久获得 1 幸运。"
+msgid "Unlock Hunter's Tag, Execution Pin and Bounty Tag. Each tag has a 1% chance per kill to grant 1 permanent Luck."
+msgstr "解锁猎运签、收尾针和赏金签。装备猎运签后，每次击杀有 1% 概率永久获得 1 幸运。"
 
 msgid "At 0 HP roll D20. Roll at or below Luck to revive at half HP and halve Luck, losing equipped clovers first. 1 fully heals for free. 20 ends the run. Unlock Shield Chip and Offbeat."
 msgstr "生命归零时掷 D20。点数不高于幸运则半血复活，幸运减半，优先摧毁装备的四叶草。1 点满血免罚，20 点必死。解锁护身筹码和断拍。"
@@ -1193,11 +1193,11 @@ msgstr "  /  需先完成任一分支"
 msgid "+1 Luck while equipped."
 msgstr "装备时幸运 +1。"
 
-msgid "+1 permanent Luck per wave cleared."
-msgstr "每守住一波，本局幸运永久 +1。"
+msgid "+1 permanent Luck every 2 waves cleared while equipped."
+msgstr "装备期间每守住 2 波，本局幸运永久 +1。"
 
-msgid "Each kill has a 2% chance to grant +1 permanent Luck."
-msgstr "每次击杀有 2% 概率使本局幸运永久 +1。"
+msgid "Each kill has a 1% chance to grant +1 permanent Luck."
+msgstr "每次击杀有 1% 概率使本局幸运永久 +1。"
 
 msgid "Impact shot"
 msgstr "撞击弹"
@@ -1297,3 +1297,274 @@ msgstr "赏金 +{0} [ore]     经验 +{1}     击杀 {2}"
 
 msgid "Luck {0} → {1}"
 msgstr "幸运 {0} → {1}"
+
+# 图鉴
+msgid "Codex"
+msgstr "图鉴"
+
+msgid "Modules"
+msgstr "模块"
+
+msgid "Characters"
+msgstr "角色"
+
+msgid "Summons"
+msgstr "召唤物"
+
+msgid "Enemies"
+msgstr "敌人"
+
+msgid "Technology"
+msgstr "科技"
+
+msgid "Owned"
+msgstr "已获得"
+
+msgid "Seen"
+msgstr "已见过"
+
+msgid "Unknown"
+msgstr "未发现"
+
+msgid "Encountered"
+msgstr "已遭遇"
+
+msgid "Studied"
+msgstr "已研究"
+
+msgid "Used"
+msgstr "已使用"
+
+msgid "Summoned"
+msgstr "已召唤"
+
+msgid "Weapon"
+msgstr "武器"
+
+msgid "Economy"
+msgstr "经济"
+
+msgid "Enhancement"
+msgstr "强化"
+
+msgid "Growth"
+msgstr "成长"
+
+msgid "Base damage"
+msgstr "基础伤害"
+
+msgid "Attack interval"
+msgstr "攻击间隔"
+
+msgid "Blast radius"
+msgstr "作用半径"
+
+msgid "Summon interval"
+msgstr "召唤间隔"
+
+msgid "Starting module"
+msgstr "初始模块"
+
+msgid "Base HP"
+msgstr "基础生命"
+
+msgid "First wave"
+msgstr "首次登场"
+
+msgid "Base HP on arrival"
+msgstr "该波基础生命"
+
+msgid "Normal"
+msgstr "普通"
+
+msgid "Elite"
+msgstr "精英"
+
+msgid "Boss"
+msgstr "首领"
+
+msgid "Research cost"
+msgstr "科研点"
+
+msgid "Base tier"
+msgstr "大本营"
+
+msgid "{0} s"
+msgstr "{0} 秒"
+
+msgid "{0} ×2"
+msgstr "{0} ×2"
+
+msgid "{0} / {1}"
+msgstr "{0} / {1}"
+
+msgid "Not studied"
+msgstr "未研究"
+
+msgid "Unused"
+msgstr "未使用"
+
+msgid "Mine ore, research upgrades and refit weapons between waves."
+msgstr "采矿获取资源，研究科技，在波次之间强化武器。"
+
+msgid "Summon animals with totems. Gather souls and choose Evolution or Swarm."
+msgstr "由图腾召唤动物作战。收集灵魂，选择精英化或量产路线。"
+
+msgid "Roll dice for ore and RP after each wave. Luck improves effect chances."
+msgstr "每波结束后掷骰获取矿石和科研点。幸运可以提高特效触发率。"
+
+msgid "Wolf"
+msgstr "狼"
+
+msgid "Summons a wolf to intercept nearby enemies."
+msgstr "召唤狼拦截靠近基地的敌人。"
+
+msgid "Longer pounce."
+msgstr "扑击距离增加。"
+
+msgid "Pounces also sweep."
+msgstr "扑咬附带横扫。"
+
+msgid "Pursues another target after a kill."
+msgstr "扑杀后可追击附近目标。"
+
+msgid "A werewolf that lunges through targets every third hit."
+msgstr "化身狼人，每第三击直线穿袭。"
+
+msgid "Cat"
+msgstr "猫"
+
+msgid "Summons a cat that blinks to the weakest enemy and fades after striking."
+msgstr "召唤猫瞬移至生命最低的敌人身边，攻击后隐去。"
+
+msgid "Kills speed up the next attack."
+msgstr "击杀加快下次出手。"
+
+msgid "Scratches again if the target survives."
+msgstr "未击杀时再抓一次。"
+
+msgid "Blinks again after a kill."
+msgstr "击杀后可再瞬移一次。"
+
+msgid "Up to two extra blinks per attack."
+msgstr "每轮最多追加两次瞬移补刀。"
+
+msgid "Bear"
+msgstr "熊"
+
+msgid "Summons a bear to guard the totem. Every fourth hit strikes an area."
+msgstr "召唤熊守卫图腾，每第 4 次攻击造成范围伤害。"
+
+msgid "Swipes hit an extra target."
+msgstr "掌击额外命中一个目标。"
+
+msgid "Slams every third attack."
+msgstr "每三击震地。"
+
+msgid "The slam slows for 1.2 seconds."
+msgstr "震地减速 1.2 秒。"
+
+msgid "A second shockwave hits the outer ring."
+msgstr "震地后在外圈追加一次攻击。"
+
+msgid "Raven"
+msgstr "渡鸦"
+
+msgid "Summons a raven that dives at enemy support units first."
+msgstr "召唤渡鸦，优先俯冲攻击敌方支援单位。"
+
+msgid "Interrupts support abilities."
+msgstr "长喙可打断支援施法。"
+
+msgid "Hits an extra target during a dive."
+msgstr "俯冲沿途额外命中一个目标。"
+
+msgid "Sweeps back at the original target."
+msgstr "俯冲后回扫原目标。"
+
+msgid "Pecks up to three times per dive."
+msgstr "一次俯冲最多啄击三次。"
+
+msgid "Crawler"
+msgstr "爬虫"
+
+msgid "Closes in on devices and bites."
+msgstr "成群接近设备，发起近身攻击。"
+
+msgid "Armored"
+msgstr "重甲虫"
+
+msgid "Armor halves knockback distance and recovery time."
+msgstr "装甲使受到的击退距离与停顿时间减半。"
+
+msgid "Runner"
+msgstr "疾足虫"
+
+msgid "Quickly closes the gap to a device."
+msgstr "移动速度快，能迅速贴近设备。"
+
+msgid "Splitter"
+msgstr "裂囊虫"
+
+msgid "Splits into 3 larvae on death."
+msgstr "死亡后从裂口分出 3 只幼虫。"
+
+msgid "Larva"
+msgstr "分裂幼虫"
+
+msgid "Emerges from a dead Splitter and rushes toward devices."
+msgstr "从裂囊虫体内钻出，快速接近设备。"
+
+msgid "Rockback"
+msgstr "岩壳虫"
+
+msgid "Moves slowly and winds up a ram attack."
+msgstr "缓慢接近设备，蓄力后顶撞。"
+
+msgid "Summoner"
+msgstr "负巢虫"
+
+msgid "Calls a Crawler or Armored enemy every 3 seconds, up to 3 times."
+msgstr "每 3 秒召唤一只爬虫或重甲虫，最多召唤 3 只。"
+
+msgid "Buffer"
+msgstr "振翅虫"
+
+msgid "Boosts the speed and contact damage of up to 3 enemies."
+msgstr "强化最多 3 只小怪，提高其移速和接触伤害。"
+
+msgid "Charger"
+msgstr "裂颚虫"
+
+msgid "Charges along the arrow after a 0.8-second windup."
+msgstr "蓄力 0.8 秒后沿箭头方向冲撞。"
+
+msgid "Plateback"
+msgstr "叠甲虫"
+
+msgid "Each of 6 plates absorbs half a hit, up to 6 damage."
+msgstr "有 6 片甲板。每片吸收单次伤害的一半，最多吸收 6 点。"
+
+msgid "Resonator"
+msgstr "鸣囊虫"
+
+msgid "Grants 35% movement speed to up to 4 nearby Crawlers."
+msgstr "使附近最多 4 只爬虫的移速提高 35%。"
+
+msgid "Fault Drill"
+msgstr "断层钻甲"
+
+msgid "Burrows at 55% HP and resurfaces opposite after 1.2 seconds."
+msgstr "生命降至 55% 时钻地，1.2 秒后从对侧入口出现。"
+
+msgid "Brood Queen"
+msgstr "晶巢母虫"
+
+msgid "Fires spikes. Hatches 6 larvae at 70% and 35% HP."
+msgstr "远程喷刺。生命降至 70% 和 35% 时各孵出 6 只幼虫。"
+
+msgid "Brood Larva"
+msgstr "母虫幼虫"
+
+msgid "Keeps attacking after the Brood Queen dies."
+msgstr "由晶巢母虫孵化，母虫死亡后仍会继续进攻。"

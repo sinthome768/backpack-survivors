@@ -4,7 +4,7 @@ using System.Linq;
 
 public partial class Main
 {
-    private int SoulsPerPoint => _research.Has(Tech.SoulGathering) ? 18 : 20;
+    private int SoulsPerPoint => _research.Has(Tech.SoulGathering) ? 22 : 25;
     private readonly List<Marker2D> _collectors = new();
     private readonly Dictionary<Node2D, Marker2D> _soulFlights = new();
     private PackedScene? _soulOrbScene;

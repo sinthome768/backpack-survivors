@@ -9,19 +9,19 @@ public partial class Main
     private double _repairElapsed;
 
     private float FireRateMultiplier(float remaining, float duration) =>
-        _research.Has(Tech.Overdrive) && (duration - remaining < 10 || remaining <= 10) ? 1.15f : 1f;
+        _research.Has(Tech.Overdrive) && (duration - remaining < 10 || remaining <= 10) ? 1.25f : 1f;
 
     private Module EffectiveWeapon(Module module) => module.DeviceScene switch
     {
-        "PulseGun" when _research.Has(Tech.Pulse) => module with { TuningDamage = 1 },
-        "Mortar" or "HeavyMortar" when _research.Has(Tech.Shells) => module with { BlastRadius = module.BlastRadius * 1.1f },
+        "PulseGun" when _research.Has(Tech.Pulse) => module with { TuningDamage = 2 },
+        "Mortar" or "HeavyMortar" when _research.Has(Tech.Shells) => module with { BlastRadius = module.BlastRadius * 1.3f },
         _ => module
     };
 
     private Module EffectiveDevice(Module module) => module.DeviceScene switch
     {
         "MiningCore" or "Refinery" or "DeepRefinery" when _research.Has(Tech.Mining) => module with { Income = module.Income + 1 },
-        "SoulCollector" when _research.Has(Tech.SoulGathering) => module with { BaseDescription = "Collect 18 souls for 1 RP. Unspent souls carry between waves." },
+        "SoulCollector" when _research.Has(Tech.SoulGathering) => module with { BaseDescription = "Collect 22 souls for 1 RP. Unspent souls carry between waves." },
         "AmplifierCoil" when _research.Has(Tech.Coils) => module with { AdjacentDamage = module.AdjacentDamage + 1 },
         _ => module
     };
@@ -93,18 +93,18 @@ public partial class Main
                     + (kinship ? 10 : 0) + (chorus ? 15 : 0),
                 BonusRange = stats.BonusRange + (_research.Has(Tech.TrailSense) ? 40 : 0),
                 SummonHealth = stats.SummonHealth + (_research.Has(Tech.ThickHide) ? 6 : 0),
-                HealOnKill = stats.HealOnKill + (_research.Has(Tech.Renewal) ? 3 : 0),
-                SummonHealthMultiplier = eliteII ? 1.10m : 1m,
-                SummonDamageMultiplier = eliteII || _research.Has(Tech.PackWhistle) ? 1.10m : 1m,
+                HealOnKill = stats.HealOnKill + (_research.Has(Tech.Renewal) ? 2 : 0),
+                SummonHealthMultiplier = eliteII ? 1.05m : 1m,
+                SummonDamageMultiplier = eliteII ? 1.05m : _research.Has(Tech.PackWhistle) ? 1.10m : 1m,
                 FirstEliteHitXp = _research.Has(Tech.Drill) ? 2 : 0,
                 FirstStrike = _research.Has(Tech.FirstStrike),
                 Backfill = _research.Has(Tech.Backfill),
-                CritChancePercent = stats.CritChancePercent + (_research.Has(Tech.KeenEyes) ? 8 : 0),
+                CritChancePercent = stats.CritChancePercent + (_research.Has(Tech.KeenEyes) ? 5 : 0),
                 CritDamagePercent = stats.CritDamagePercent + (_research.Has(Tech.RazorClaws) ? 30 : 0),
                 SwiftDeploy = _research.Has(Tech.SwiftDeploy),
-                OffspringHealthFraction = _research.Has(Tech.SturdyOffspring) ? 0.40m : 0.25m,
-                OffspringDamageFraction = _research.Has(Tech.SharpToothCub) ? 0.40m : 0.25m,
-                DeathBurstRadius = _research.Has(Tech.WideBurst) ? 64 : 48,
+                OffspringHealthFraction = _research.Has(Tech.SturdyOffspring) ? 0.35m : 0.25m,
+                OffspringDamageFraction = _research.Has(Tech.SharpToothCub) ? 0.35m : 0.25m,
+                DeathBurstRadius = _research.Has(Tech.WideBurst) ? 56 : 48,
                 BlastLag = _research.Has(Tech.BlastLag)
             };
         }
@@ -142,7 +142,7 @@ public partial class Main
             DruidSupport = druidSupport,
             AttackSpeedPercent = stats.AttackSpeedPercent + fans * 20 + (reactor ? 35 : 0),
             FinalMultiplier = reactor ? 1.15m : 1m,
-            IndependentDamage = _research.Has(Tech.Independent) && !links.Any(link => link.Weapon == item) ? 4 : 0,
+            IndependentDamage = _research.Has(Tech.Independent) && !links.Any(link => link.Weapon == item) ? 6 : 0,
             CritChancePercent = Math.Min(100, stats.CritChancePercent + arrays * 20),
             CritDamagePercent = stats.CritDamagePercent + arrays * 25
         };

@@ -41,7 +41,7 @@ public partial class Main
         }
         async Task Until(Func<bool> done, string stage)
         {
-            for (int i = 0; i < 6000; i++)
+            for (int i = 0; i < 12000; i++)
             {
                 if (done()) return;
                 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -58,6 +58,22 @@ public partial class Main
         }
         void Press(string path) => GetNode<Button>(path).EmitSignal(BaseButton.SignalName.Pressed);
         void Choose(string name) => GetNode<Button>($"CharacterSelect/Roster/Choices/{name}").ButtonPressed = true;
+        const string panel = "Shop/ResearchPanel/GamblerStudies";
+        async Task EnterTreePanel()
+        {
+            Press("Shop/Research");
+            await Until(() => !InputLocked && _researchPanel.Visible, "open research");
+            Check(GetNode<Control>(panel).IsVisibleInTree() && !_researchPanel.GetNode<Control>("Studies").Visible &&
+                !_researchPanel.GetNode<Control>("DruidStudies").Visible, "gambler research");
+        }
+        async Task LeaveTreePanel()
+        {
+            Press("Shop/ResearchPanel/Close");
+            await Until(() => !InputLocked && !_researchPanel.Visible, "close research");
+        }
+        var args = OS.GetCmdlineUserArgs();
+        bool opening = args.FirstOrDefault() == "opening";
+        bool baseline = opening || args.FirstOrDefault() == "baseline";
         var trays = GetNode<PayoutDice>("PayoutDice");
         var ore = _research.OreDice;
         var research = _research.ResearchDice;
@@ -71,6 +87,7 @@ public partial class Main
             };
         _random.Seed = 1430;
         _stock.RandomSource = new Random(510);
+        if (baseline) SeedGamblerBaseline(int.Parse(args[2]), trays);
         TranslationServer.SetLocale("zh_CN");
         await Page("MainMenu");
         Press("MainMenu/Play");
@@ -83,7 +100,7 @@ public partial class Main
             var icon = readout.GetNode<TextureRect>("Icon");
             Check(icon.IsVisibleInTree() && icon.Texture.ResourcePath == "res://assets/ui/attributes/luck.svg" &&
                 readout.GetNode<Label>("Value").Text == Luck.ToString() &&
-                UiText.Translate(readout.TooltipText).Contains("每升两级"), $"luck readout at {path}");
+                UiText.Translate(readout.TooltipText).Contains("每升三级"), $"luck readout at {path}");
         }
         Check(Luck == 2 && !_druid && StartingEquipment == GamblerKit.Cards, "selection");
         CheckLuck("CharacterSelect/StatsPanel/Luck");
@@ -91,11 +108,40 @@ public partial class Main
         Press("CharacterSelect/StatsPanel/Confirm");
         await Page("DifficultySelect");
         Check(LabelAt("DifficultySelect/Profile/Character").Text == "Gambler", "difficulty");
-        int difficulty = OS.GetCmdlineUserArgs().Contains("standard") ? 3 : 0;
+        int difficulty = baseline ? int.Parse(args[1]) : args.Contains("standard") ? 3 : 0;
         GetNode<Button>($"DifficultySelect/Choices/Row/Level{difficulty}").ButtonPressed = true;
         Press("DifficultySelect/Rules/Start");
         await Page("Battle");
-        Check(_backpack.Items.Count == 1 && _weapons.Single().Module == GamblerKit.Cards && _gold == 16, "starter");
+        void CheckStarter() => Check(_backpack.Items.Count == 2 && _weapons.Single().Module == GamblerKit.Cards &&
+            _weapons.Single().AdjacentDamage == 1 && _backpack.Items.Any(i => i.Module == GamblerKit.StartingCoil && i.CanMove)
+            && _gold == 16 && _wave == 0 && _level == 1 && Luck == 2 && _difficulty == RunDifficulty.Levels[difficulty], "starter");
+        CheckStarter();
+        if (opening)
+        {
+            int first = int.Parse(args[2]), count = int.Parse(args[3]);
+            for (int i = 0; i < count; i++)
+            {
+                if (i > 0)
+                {
+                    SeedGamblerBaseline(first + i, trays);
+                    Press("DifficultySelect/Rules/Start");
+                    await Page("Battle");
+                    CheckStarter();
+                }
+                await Until(() => !InputLocked && (_screen.Name == "WaveRewards" || _screen.Name == "Results"), "opening");
+                var wave = RecordedWave!;
+                Check(wave.Number == 1 && wave.StartHealth == 50 && wave.Result == (_health > 0 ? "cleared" : "failed"),
+                    "opening outcome");
+                GD.Print($"OPENING,{difficulty},{first+i},{_health},{wave.LowestHealth},{wave.MaxHealth},{wave.Kills},{_spawned}");
+            }
+            return;
+        }
+        if (baseline)
+        {
+            Check(_difficulty == RunDifficulty.Levels[difficulty] && args[3] is "cards" or "revolver", "baseline options");
+            await MeasureGamblerCampaign(difficulty, int.Parse(args[2]), args[3], EnterTreePanel, LeaveTreePanel, Page, Until);
+            return;
+        }
         await Until(() => _pulseBolts.Any(b => b.GetNode<Sprite2D>("Card").Visible), "card projectile");
         await Page("PayoutDice");
         Check(rolls == 0 && _gold == 16 && _waveMinedOre == 0 &&
@@ -134,25 +180,12 @@ public partial class Main
             GD.Print($"Wave {wave}: {ore.Composition} = {string.Join("+", faces)}, {research.Composition} = {string.Join("+", rp)}, balance {_gold}, RP {_research.Points}, luck {Luck}");
         }
         CheckRoll(16, 1);
-        Check(_level >= 3 && Luck == 2 + (_level - 1) / 2 && _research.Points is >= 2 and <= 8, "level growth / RP");
+        Check(_level >= 3 && Luck == 2 + (_level - 1) / 3 && _research.Points is >= 2 and <= 8, "level growth / RP");
         ContinueSummary();
         while (_pendingRewards > 0) ChooseUpgrade(Array.FindIndex(_offers, u => u != Upgrade.Cell));
         await Page("Shop");
         CheckLuck("Shop/Luck");
         await Capture("shop");
-        const string panel = "Shop/ResearchPanel/GamblerStudies";
-        async Task EnterTreePanel()
-        {
-            Press("Shop/Research");
-            await Until(() => !InputLocked && _researchPanel.Visible, "open research");
-            Check(GetNode<Control>(panel).IsVisibleInTree() && !_researchPanel.GetNode<Control>("Studies").Visible &&
-                !_researchPanel.GetNode<Control>("DruidStudies").Visible, "gambler research");
-        }
-        async Task LeaveTreePanel()
-        {
-            Press("Shop/ResearchPanel/Close");
-            await Until(() => !InputLocked && !_researchPanel.Visible, "close research");
-        }
         if (OS.GetCmdlineUserArgs().Contains("campaign"))
         {
             await PlayGamblerCampaign(EnterTreePanel, LeaveTreePanel, Page, Until);
@@ -181,15 +214,21 @@ public partial class Main
             "research upgrade / insufficient RP");
         await LeaveTreePanel();
         var slots = Enumerable.Range(0, ShopStock.SlotCount).ToArray();
-        bool ValidStock() => slots.All(i => _stock[i]!.Module is { Income: 0, Science: 0 });
-        Check(ValidStock(), "first shop");
+        bool ValidStock() => slots.All(i => _stock[i]!.Module switch
+        {
+            { DeviceScene: "Mortar" } m => m is { BaseDamage: 22, BaseInterval: 1.35f, DamageScalingPercent: 80 },
+            { DeviceScene: "HeavyMortar" } m => m is { BaseDamage: 50, BaseInterval: 1.65f, DamageScalingPercent: 60 },
+            { Income: 0, Science: 0 } => true,
+            _ => false
+        });
+        Check(ValidStock() && slots.Any(i => _stock[i]!.Module.DeviceScene == "Mortar"), "first shop and gambler mortar");
         int slot = slots.First(i => _stock[i]!.Module == GamblerKit.Revolver);
         Buy(slot);
         Check(QuickTransferModule(_slots.First(s => !s.InBackpack && s.DisplayedItem?.Module == GamblerKit.Revolver)), "equip revolver");
         for (int i = 1; i <= 100; i++)
         {
             _stock.Refresh(_research, i);
-            Check(ValidStock(), "no mining or analyzer stock");
+            Check(ValidStock(), "gambler mortar stats and no mining or analyzer stock");
         }
         int balance = _gold;
         StartWave();

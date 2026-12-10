@@ -8,16 +8,16 @@ internal static class Balance
 {
     public const float PulseInterval = 0.45f;
     public const int PulseDamage = 8, PulsePrice = 15;
-    public const int MortarDamage = 22, MortarPrice = 16;
-    public const int HeavyDamage = 50, HeavyPrice = 20;
+    public const int MortarDamage = 25, MortarPrice = 16;
+    public const int HeavyDamage = 55, HeavyPrice = 20;
 
     public static int BaseGold(int waveIndex) => 10 + 3 * waveIndex / 2;
     public static readonly Wave[] Waves =
     {
-        new(27, 23, 16, 32, 1),
-        new(30, 28, 23, 46, 1),
-        new(33, 35, 31, 62, 1),
-        new(36, 43, 39, 78, 2),
+        new(27, 23, 8, 16, 1),
+        new(30, 28, 15, 30, 1),
+        new(33, 35, 26, 52, 1),
+        new(36, 43, 36, 72, 2),
         new(45, 42, 47, 94, 2),
         new(42, 62, 54, 108, 2),
         new(49, 61, 60, 120, 2),
@@ -42,7 +42,10 @@ internal static class Balance
     public static int Scale(int value, double multiplier) =>
         (int)System.Math.Min(int.MaxValue, System.Math.Round(value * multiplier, System.MidpointRounding.AwayFromZero));
 
-    public static double HealthMultiplier(int waveIndex) => System.Math.Pow(1.06, EndlessNumber(waveIndex));
+    // Waves 6–15 add one percentage point per wave. Endless keeps its own progression.
+    public static double HealthMultiplier(int waveIndex) => waveIndex < Waves.Length
+        ? 1 + System.Math.Max(0, waveIndex + 1 - 5) / 100.0
+        : System.Math.Pow(1.06, EndlessNumber(waveIndex));
     public static double DamageMultiplier(int waveIndex) => 1 + 0.025 * EndlessNumber(waveIndex);
 
     public static Wave ForWave(int waveIndex)

@@ -30,6 +30,7 @@ public partial class Main
         if (enemy.IsArmored) enemy.IncomingMultiplier *= 1 + _loadoutStats.ArmoredDamagePercent / 100m;
         enemy.Damaged += ShowDamage;
         _enemies.Add(enemy);
+        _codex.Mark(CodexProgress.Foe(enemy), Discovery.Seen);
     }
 
     private void PrepareEncounter()

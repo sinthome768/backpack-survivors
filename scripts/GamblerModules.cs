@@ -16,9 +16,9 @@ internal static partial class GamblerKit
 
     internal static readonly Module Clover = Charm("Four-leaf clover", "+1 Luck while equipped.", "Clover",
         "attributes/luck", Tech.Clover, 6, Rarity.Common);
-    internal static readonly Module Evergreen = Charm("Evergreen chip", "+1 permanent Luck per wave cleared.", "Evergreen",
+    internal static readonly Module Evergreen = Charm("Evergreen chip", "+1 permanent Luck every 2 waves cleared while equipped.", "Evergreen",
         "pixel-svg/gambler/evergreen", Tech.Evergreen, 16, Rarity.Uncommon);
-    internal static readonly Module HuntersTag = Charm("Hunter's tag", "Each kill has a 2% chance to grant +1 permanent Luck.",
+    internal static readonly Module HuntersTag = Charm("Hunter's tag", "Each kill has a 1% chance to grant +1 permanent Luck.",
         "HuntersTag", "pixel-svg/gambler/hunters_tag", Tech.HuntersTag, 16, Rarity.Uncommon);
 
     internal static readonly Module[] Modules =

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Feedback.tscn" id="Feedback"]
 [ext_resource type="PackedScene" path="res://scenes/FloatingText.tscn" id="FloatingText"]
 [ext_resource type="PackedScene" path="res://scenes/MainMenu.tscn" id="MainMenu"]
+[ext_resource type="PackedScene" path="res://scenes/Codex.tscn" id="Codex"]
 [ext_resource type="PackedScene" path="res://scenes/History.tscn" id="History"]
 [ext_resource type="PackedScene" path="res://scenes/MortarShell.tscn" id="MortarShell"]
 [ext_resource type="PackedScene" path="res://scenes/PulseBolt.tscn" id="PulseBolt"]
@@ -60,6 +61,10 @@ PulseBoltScene = ExtResource("PulseBolt")
 MortarShellScene = ExtResource("MortarShell")
 
 [node name="MainMenu" parent="." unique_id=970644131 instance=ExtResource("MainMenu")]
+layout_mode = 1
+
+[node name="Codex" parent="." instance=ExtResource("Codex")]
+visible = false
 layout_mode = 1
 
 [node name="History" parent="." instance=ExtResource("History")]

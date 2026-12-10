@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StyleBoxFlat" id="Base"]
+bg_color = Color(0.102, 0.1059, 0.1176, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2549, 0.251, 0.2627, 1)
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+bg_color = Color(0.1922, 0.1529, 0.1137, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.7451, 0.3451, 1)
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.902, 0.8627, 0.7882, 1)
+
+[node name="CodexAnimal" type="Button"]
+custom_minimum_size = Vector2(372, 236)
+toggle_mode = true
+theme_override_styles/normal = SubResource("Base")
+theme_override_styles/hover = SubResource("Selected")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_styles/focus = SubResource("Focus")
+
+[node name="Icon" type="TextureRect" parent="."]
+offset_left = 104.0
+offset_top = 32.0
+offset_right = 268.0
+offset_bottom = 160.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 165.0
+offset_right = 368.0
+offset_bottom = 209.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.949, 0.9373, 0.9137, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

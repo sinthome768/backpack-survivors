@@ -7,8 +7,8 @@ using Godot;
 internal sealed class AnimalGuard
 {
     private static readonly Dictionary<string, PackedScene> Artwork = new();
-    private static readonly int[] LevelExperience = { 0, 6, 16, 32, 56 };
-    private static readonly decimal[] LevelDamage = { 1m, 1.12m, 1.25m, 1.40m, 1.60m };
+    private static readonly int[] LevelExperience = { 0, 6, 16, 40, 72 };
+    private static readonly decimal[] LevelDamage = { 1m, 1.10m, 1.20m, 1.25m, 1.30m };
 
     private static PackedScene Scene(string name, int level = 1)
     {
@@ -46,6 +46,9 @@ internal sealed class AnimalGuard
     internal int Level { get; private set; }
     internal int Health { get; private set; }
     internal Vector2 Position { get; private set; }
+    internal Vector2 SearchCenter => _home;
+    internal float SearchRange => _species.Reach + Stats.BonusRange;
+    internal Enemy? Target { get; private set; }
     internal bool CanTakeHit => Health > 0 && Kind switch
     {
         AnimalKind.Raven => Stats.DruidPath == DruidPath.Swarm && _pose == _attack,
@@ -54,9 +57,12 @@ internal sealed class AnimalGuard
     };
     internal float ExperienceFraction => Level == 5 ? 1 :
         (Experience - LevelExperience[Level - 1]) / (float)(LevelExperience[Level] - LevelExperience[Level - 1]);
+    private float AttackIntervalMultiplier => 1 - (Level - 1) * 0.025f;
+    private float AttackInterval => _species.AttackInterval * AttackIntervalMultiplier;
+    internal float AttackReadyFraction => 1 - Mathf.Clamp(_cooldown / AttackInterval, 0, 1);
     internal decimal AttackDamage => DruidTotems.Damage(_species, Stats, LinkedDamage) *
         LevelDamage[Level - 1] * (IsOffspring ? Stats.OffspringDamageFraction : 1m) *
-        (Level >= 4 && Stats.DruidSupport.HasFlag(DruidSupport.Crown) ? 1.20m : 1m);
+        (Level >= 4 && Stats.DruidSupport.HasFlag(DruidSupport.Crown) ? 1.10m : 1m);
 
     internal AnimalGuard(AnimalKind kind, BaseCombatStats stats, int linkedDamage, Vector2 origin, Vector2 home,
         Node2D actors, RandomNumberGenerator random, PlacedModule? source = null, int experience = 0, bool offspring = false)
@@ -112,7 +118,7 @@ internal sealed class AnimalGuard
         if (Level == 5 || Experience < LevelExperience[Level]) return;
         int level = LevelFor(Experience);
         if (Stats.DruidSupport.HasFlag(DruidSupport.Charm))
-            Health = Math.Min(_maxHealth, Health + BaseCombatStats.HealthLoss(_maxHealth * 0.30m) * (level - Level));
+            Health = Math.Min(_maxHealth, Health + BaseCombatStats.HealthLoss(_maxHealth * 0.15m) * (level - Level));
         Level = level;
         ShowForm();
         Play(_idle);
@@ -153,7 +159,7 @@ internal sealed class AnimalGuard
         _cooldown -= dt;
         _age += dt;
         bool attack = _pose == _attack || _pose is "slam" or "charge";
-        float animationStep = attack || _pose is "appear" or "vanish" ? dt / (1 - (Level - 1) * 0.05f) : dt;
+        float animationStep = attack || _pose is "appear" or "vanish" ? dt / AttackIntervalMultiplier : dt;
         _elapsed += animationStep;
         _motion.Advance(animationStep);
         if (attack || _pose is "spawn" or "appear" or "vanish")
@@ -196,18 +202,17 @@ internal sealed class AnimalGuard
         }
         Evolve();
 
-        var target = FindTarget(enemies);
+        var target = Target = FindTarget(enemies);
         if (target == null)
         {
             Travel(_home, dt);
             return;
         }
-        float interval = _species.AttackInterval * (1 - (Level - 1) * 0.05f);
         if (Kind == AnimalKind.Cat)
         {
             if (_cooldown > 0) return;
             _catFollowups = Math.Max(0, Level - 3);
-            _cooldown = interval;
+            _cooldown = AttackInterval;
             BeginCatAttack(target);
             return;
         }
@@ -223,7 +228,7 @@ internal sealed class AnimalGuard
         }
         if (_cooldown > 0) { Play(_idle); return; }
         _victim = target;
-        _cooldown = interval;
+        _cooldown = AttackInterval;
         _swings++;
         _charge = chargeReady;
         _outerWave = _healedThisAttack = false;
@@ -241,7 +246,7 @@ internal sealed class AnimalGuard
     {
         Face(target.Position);
         MoveTo(target.Position - new Vector2(Mathf.Sign(_view.Scale.X) * (target.HitRadius + 7), -6));
-        _victim = target;
+        Target = _victim = target;
         _healedThisAttack = false;
         Play("appear");
     }
@@ -251,7 +256,7 @@ internal sealed class AnimalGuard
         Enemy? best = null;
         int rank = int.MaxValue;
         float nearest = float.PositiveInfinity;
-        float reach = _species.Reach + Stats.BonusRange;
+        float reach = SearchRange;
         foreach (var enemy in enemies)
         {
             if (!enemy.IsTargetable || enemy.Position.DistanceSquaredTo(_home) > reach * reach) continue;

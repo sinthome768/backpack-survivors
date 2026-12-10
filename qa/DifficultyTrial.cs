@@ -50,12 +50,15 @@ public partial class Main
             var normal = EnemyRoster.Stats(EnemyKind.Crawler, 0, rules);
             var elite = SpecialEnemyWaves.PickElite(8, new RandomNumberGenerator { Seed = 1 }, null, rules)!.Value;
             var boss = SpecialEnemyWaves.PickBoss(14, new RandomNumberGenerator { Seed = 1 }, rules)!.Value;
-            var standardElite = SpecialEnemyWaves.PickElite(8, new RandomNumberGenerator { Seed = 1 }, null)!.Value;
-            var standardBoss = SpecialEnemyWaves.PickBoss(14, new RandomNumberGenerator { Seed = 1 })!.Value;
+            int baseElite = elite.Kind switch
+            {
+                SpecialEnemyKind.Charger => 420, SpecialEnemyKind.Plateback => 450, _ => 370
+            };
+            int baseBoss = boss.Kind == SpecialEnemyKind.FaultDrill ? 5850 : 4950;
             Check(normal.Health == Balance.Scale(Balance.Waves[0].CrawlerHealth, healthModifiers[tier]) &&
                 normal.ContactDamage == Balance.Scale(4, damageModifiers[tier]) &&
-                elite.Health == Balance.Scale(standardElite.Health, healthModifiers[tier]) &&
-                boss.Health == Balance.Scale(standardBoss.Health, healthModifiers[tier]) &&
+                elite.Health == Balance.Scale(baseElite, 1.04 * healthModifiers[tier]) &&
+                boss.Health == Balance.Scale(baseBoss, 1.10 * healthModifiers[tier]) &&
                 elite.DamageMultiplier == damageModifiers[tier] && boss.DamageMultiplier == damageModifiers[tier],
                 "Enemy scaling for difficulty " + tier);
         }
@@ -101,7 +104,7 @@ public partial class Main
         await WaitForPage();
         var drill = _enemies.Single(enemy => enemy.Special?.Kind == SpecialEnemyKind.FaultDrill);
         var queen = _enemies.Single(enemy => enemy.Special?.Kind == SpecialEnemyKind.BroodQueen);
-        Check(_wave == 14 && _enemies.Count == 2 && drill.Special!.MaxHealth == 5850 && queen.Special!.MaxHealth == 4950 &&
+        Check(_wave == 14 && _enemies.Count == 2 && drill.Special!.MaxHealth == 6435 && queen.Special!.MaxHealth == 5445 &&
             (drill.Position + queen.Position).IsEqualApprox(SpawnCenter * 2), "Both final bosses spawn at opposite entrances");
         _time = 0;
         drill.Hit(10000, Vector2.Zero);

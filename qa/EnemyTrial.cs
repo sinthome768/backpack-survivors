@@ -16,11 +16,14 @@ public partial class EnemyTrial : Node
             game.SetPhysicsProcess(false);
             await game.VerifyEnemyBehaviors();
             GD.Print("ENEMY TRIAL PASSED");
+            foreach (var player in game.FindChildren("*", "AudioStreamPlayer").OfType<AudioStreamPlayer>())
+                player.Stop();
             game.QueueFree();
             await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
             GC.Collect();
             GC.WaitForPendingFinalizers();
-            await ToSignal(tree.CreateTimer(0.4), SceneTreeTimer.SignalName.Timeout);
+            // Accelerated frames do not advance the dummy audio mixer's real-time clock.
+            await Task.Delay(250);
             tree.Quit();
         }
         catch (Exception error)
@@ -42,8 +45,16 @@ public partial class Main
 
         StartRun();
         while (_changingPage) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        Check(EnemyRoster.Stats(EnemyKind.Splitter, 8).Health == 70 &&
-            EnemyRoster.Stats(EnemyKind.Splitter, 9).Health == 79, "Late-wave splitter health");
+        Check(EnemyRoster.Stats(EnemyKind.Crawler, 0, RunDifficulty.Levels[5]).Health == 8 &&
+            EnemyRoster.Stats(EnemyKind.Crawler, 1, RunDifficulty.Levels[5]).Health == 15 &&
+            EnemyRoster.Stats(EnemyKind.Armored, 1, RunDifficulty.Levels[5]).Health == 30, "Opening health");
+        Check(EnemyRoster.Stats(EnemyKind.Crawler, 4).Health == 47 &&
+            EnemyRoster.Stats(EnemyKind.Crawler, 5).Health == 55 &&
+            EnemyRoster.Stats(EnemyKind.Splitter, 8).Health == 73 &&
+            EnemyRoster.Stats(EnemyKind.Splitter, 9).Health == 83 &&
+            EnemyRoster.Stats(EnemyKind.Crawler, 14).Health == 128 &&
+            EnemyRoster.Stats(EnemyKind.BroodLarva, 14).Health == 48 &&
+            EnemyRoster.Stats(EnemyKind.Crawler, 15).Health == 123, "Campaign health ramp and endless reset");
         _wave = 6;
         _random.Seed = 43102;
         _weapons.Clear();
@@ -56,8 +67,8 @@ public partial class Main
         Check(tank.IsArmored && runner.HitRadius < crawler.HitRadius, "Armor or runner hit radius");
         Check(Mathf.IsEqualApprox(runner.Position.DistanceTo(runner.PredictPosition(1)), 150) &&
             Mathf.IsEqualApprox(tank.Position.DistanceTo(tank.PredictPosition(1)), 32), "Runner or tank speed");
-        tank.Hit(239, Vector2.Zero);
-        Check(tank.IsAlive, "Wave 7 tank health");
+        tank.Hit(244, Vector2.Zero);
+        Check(tank.CurrentHealth == 1, "Wave 7 tank health");
 
         var predicted = summoner.PredictPosition(2.9f);
         summoner.Advance(2.9f);
@@ -107,7 +118,7 @@ public partial class Main
         var origin = SpawnPoints[2];
         var splitter = SpawnEnemy(EnemyKind.Splitter, origin);
         int beforeSplit = _waveExperience;
-        splitter.Hit(53, Vector2.Zero);
+        splitter.Hit(54, Vector2.Zero);
         Check(splitter.IsAlive, "Wave 7 splitter health");
         splitter.Hit(1, Vector2.Zero);
         _PhysicsProcess(1.0 / 60);

@@ -5,7 +5,7 @@
 [node name="Luck" type="HBoxContainer"]
 visible = false
 mouse_filter = 1
-tooltip_text = "Luck\nGain 1 Luck every two levels."
+tooltip_text = "Luck\nGain 1 Luck every three levels."
 theme_override_constants/separation = 8
 alignment = 1
 

@@ -24,7 +24,7 @@ internal static class DruidTotems
     internal static float SummonRate(BaseCombatStats stats) =>
         (1 + stats.AttackSpeedPercent / 100f) *
         (stats.DruidSupport.HasFlag(DruidSupport.Whistle) ? 1.35f : 1f) *
-        (stats.DruidPath switch { DruidPath.Evolution => 1 / 1.35f, DruidPath.Swarm => 1 / 0.60f, _ => 1f });
+        (stats.DruidPath switch { DruidPath.Evolution => 1 / 1.35f, DruidPath.Swarm => 1 / 0.70f, _ => 1f });
 
     internal static int Capacity(AnimalKind kind) => kind switch
     {
@@ -65,7 +65,7 @@ internal static class DruidTotems
     };
 
     internal static readonly Module SoulCollector = new("Soul Collector", "S",
-        "Collect 20 souls for 1 RP. Unspent souls carry between waves.", new Color("#a9dac6"), 8,
+        "Collect 25 souls for 1 RP. Unspent souls carry between waves.", new Color("#a9dac6"), 8,
         "SoulCollector", ModuleCategory.Economy, Footprint: "#",
         Icon: GD.Load<Texture2D>("res://assets/ui/pixel-svg/soul-collector.svg"));
 
@@ -77,11 +77,11 @@ internal static class DruidTotems
         Support("Hunt Mark", "HuntMark", "hunt-mark", 13, "#", Rarity.Rare, "Linked hits: +6 damage at 20 HP or less."),
         Support("Blood Sigil", "SapChalice", "sap-chalice", 16, "##", Rarity.Rare, "Linked summons: heal 5 HP on a killing strike."),
         Support("Training Stand", "BeastCrest", "beast-crest", 12, "#", Rarity.Uncommon, "Linked animals gain 1 extra XP per kill.", Tech.EvolutionPath),
-        Support("Guardian Charm", "GuardianCharm", "sap-chalice", 14, "#", Rarity.Rare, "Linked animals restore 30% HP upon evolving.", Tech.GuardianCharm),
-        Support("Beast Crown", "BeastCrown", "hunt-mark", 17, "#", Rarity.Rare, "Linked level 4 and 5 animals deal 20% more damage.", Tech.BeastCrown),
+        Support("Guardian Charm", "GuardianCharm", "sap-chalice", 14, "#", Rarity.Rare, "Linked animals restore 15% HP upon evolving.", Tech.GuardianCharm),
+        Support("Beast Crown", "BeastCrown", "hunt-mark", 17, "#", Rarity.Rare, "Linked level 4 and 5 animals deal 10% more damage.", Tech.BeastCrown),
         Support("Breeding Nest", "PackWhistle", "pack-whistle", 12, "#", Rarity.Uncommon, "Linked totems summon 35% faster.", Tech.SwarmPath),
-        Support("Split Nest", "SplitNest", "fang-stone", 14, "#", Rarity.Rare, "Linked animals split into 3 offspring when killed.", Tech.SplitNest),
-        Support("Burst Seed", "BurstSeed", "calling-drum", 17, "#", Rarity.Rare, "Linked death burst\n150% ATK", Tech.BurstSeed)
+        Support("Split Nest", "SplitNest", "fang-stone", 14, "#", Rarity.Rare, "Linked animals split into 2 offspring when killed.", Tech.SplitNest),
+        Support("Burst Seed", "BurstSeed", "calling-drum", 17, "#", Rarity.Rare, "Linked death burst\n100% ATK", Tech.BurstSeed)
     };
 
     private static Module Support(string name, string scene, string icon, int cost, string shape, Rarity tier, string effect,
@@ -139,7 +139,9 @@ public partial class Main
     }
 
     private ProgressBar _summonProgress = null!;
-    private Control _animalExperience = null!;
+    private AnimalBattlePreview _animalExperience = null!;
+    private Control _elitePreviewsLayer = null!;
+    private readonly List<AnimalBattlePreview> _eliteAnimalPreviews = new();
     private Totem? _previewTotem;
 
     private int SummonLoad() => _animals.Count(animal => animal.Health > 0) + _totems.Count(totem => totem.Pending);
@@ -166,7 +168,11 @@ public partial class Main
 
     private void UpdateAnimalExperience()
     {
-        if (_research.DruidPath != DruidPath.Evolution) return;
+        if (_research.DruidPath != DruidPath.Evolution || _previewTotem != null)
+        {
+            _animalExperience.Hide();
+            return;
+        }
         Vector2 pointer = _actors.GetLocalMousePosition();
         AnimalGuard? hovered = null;
         float best = 24 * 24;
@@ -178,11 +184,37 @@ public partial class Main
             hovered = animal;
             best = distance;
         }
-        _animalExperience.Visible = hovered != null;
-        if (hovered == null) return;
-        _animalExperience.Position = (hovered.Position - new Vector2(26, 53)).Round();
-        _animalExperience.GetNode<Label>("Level").Text = UiText.Format("Lv. {0}", hovered.Level);
-        _animalExperience.GetNode<ProgressBar>("Progress").Value = Mathf.Clamp(hovered.ExperienceFraction, 0, 1);
+        if (hovered == null) _animalExperience.Hide();
+        else _animalExperience.ShowAnimal(hovered);
+    }
+
+    private void UpdateEliteAnimalPreviews()
+    {
+        int shown = 0;
+        if (_previewTotem is { Stats.DruidPath: DruidPath.Evolution } totem)
+        {
+            var field = _elitePreviewsLayer.GetParent<Control>();
+            var arena = new Rect2(-field.Position, field.GetParent<Control>().Size).Grow(-4);
+            foreach (var animal in _animals)
+            {
+                if (animal.Source != totem.Item || animal.Health <= 0) continue;
+                if (shown == _eliteAnimalPreviews.Count)
+                {
+                    var scene = GD.Load<PackedScene>(_animalExperience.SceneFilePath);
+                    var instance = scene.Instantiate<AnimalBattlePreview>();
+                    _elitePreviewsLayer.AddChild(instance);
+                    _eliteAnimalPreviews.Add(instance);
+                }
+                var preview = _eliteAnimalPreviews[shown];
+                preview.ShowAnimal(animal, arena);
+                while (preview.StatusRect.Intersects(_summonProgress.GetRect()) ||
+                    _eliteAnimalPreviews.Take(shown).Any(other => preview.StatusRect.Intersects(other.StatusRect)))
+                    preview.RaiseStatus();
+                shown++;
+            }
+        }
+        for (int i = shown; i < _eliteAnimalPreviews.Count; i++)
+            _eliteAnimalPreviews[i].Hide();
     }
 
     private bool _vanguardAvailable;
@@ -250,11 +282,18 @@ public partial class Main
                 totem.Item.AnimalExperience.TryDequeue(out int experience);
                 _animals.Add(new AnimalGuard(totem.Kind, totem.Stats, totem.LinkedDamage, origin, rest, _actors, _random,
                     totem.Item, experience));
+                _codex.Mark(CodexProgress.Animal(totem.Kind, _animals[^1].Level));
                 totem.Live++;
             }
         }
         foreach (var animal in _animals)
-            if (animal.Health > 0) animal.Advance(dt, _enemies);
+        {
+            if (animal.Health <= 0) continue;
+            int previous = animal.Level;
+            animal.Advance(dt, _enemies);
+            for (int level = previous + 1; level <= animal.Level; level++)
+                _codex.Mark(CodexProgress.Animal(animal.Kind, level));
+        }
     }
 
     private void ResolveAnimalDeaths()
@@ -275,15 +314,16 @@ public partial class Main
                 {
                     if (!enemy.IsTargetable || enemy.Position.DistanceTo(animal.Position) > radius + enemy.HitRadius) continue;
                     int before = enemy.CurrentHealth;
-                    enemy.Hit(animal.AttackDamage * 1.5m, animal.Position.DirectionTo(enemy.Position));
+                    enemy.Hit(animal.AttackDamage, animal.Position.DirectionTo(enemy.Position));
                     if (animal.Stats.BlastLag && enemy.IsAlive && enemy.CurrentHealth < before)
                         enemy.ApplyStasis(1.2f);
                 }
             }
             if (!animal.Stats.DruidSupport.HasFlag(DruidSupport.Split)) continue;
-            for (int child = 0; child < 3; child++)
+            const int offspringCount = 2;
+            for (int child = 0; child < offspringCount; child++)
             {
-                var point = animal.Position + Vector2.Right.Rotated(Mathf.Tau * child / 3f) * 12;
+                var point = animal.Position + Vector2.Right.Rotated(Mathf.Tau * child / offspringCount) * 12;
                 _animals.Add(new AnimalGuard(animal.Kind, animal.Stats, animal.LinkedDamage, point, point,
                     _actors, _random, animal.Source, offspring: true));
             }

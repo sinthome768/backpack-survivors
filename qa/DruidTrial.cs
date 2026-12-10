@@ -13,6 +13,8 @@ public partial class DruidTrial : Node
                 await GetNode<Main>("Game").MeasureDruidDuels();
             else if (OS.GetCmdlineUserArgs().Contains("film-cat") || OS.GetCmdlineUserArgs().Contains("film-raven"))
                 await GetNode<Main>("Game").RecordAnimalCloseup(OS.GetCmdlineUserArgs().Contains("film-cat") ? AnimalKind.Cat : AnimalKind.Raven);
+            else if (OS.GetCmdlineUserArgs().Contains("totem-hover"))
+                await GetNode<Main>("Game").VerifyTotemHover(OS.GetCmdlineUserArgs().Contains("swarm"));
             else if (OS.GetCmdlineUserArgs().Any(arg => arg is "grove" or "focus" or "evolution"))
                 await GetNode<Main>("Game").VerifyEvolutionRoutes();
             else
@@ -38,6 +40,98 @@ public partial class DruidTrial : Node
 
 public partial class Main
 {
+    internal async Task VerifyTotemHover(bool swarm)
+    {
+        static void Check(bool condition, string description)
+        {
+            if (!condition) throw new InvalidOperationException(description);
+        }
+
+        SetPhysicsProcess(false);
+        _druid = _stock.Druid = true;
+        _research.Reset(true);
+        _research.Add(4);
+        Check(_research.TryResearch(swarm ? Tech.SwarmPath : Tech.EvolutionPath), "open druid route");
+        Check(_research.TryResearch(Tech.WolfVanguard), "summon two wolves from the first totem");
+        if (!swarm) Check(_research.TryResearch(Tech.TrailSense), "increase actual search range");
+
+        var wolf = new PlacedModule(DruidTotems.Modules.Single(m => m.Animal == AnimalKind.Wolf), Vector2I.Zero);
+        var secondWolf = new PlacedModule(wolf.Module, Vector2I.Down);
+        _backpack.Add(wolf);
+        _backpack.Add(secondWolf);
+        _backpack.Add(new PlacedModule(DruidTotems.Modules.Single(m => m.Animal == AnimalKind.Bear), new Vector2I(2, 0)));
+        _backpack.Add(new PlacedModule(DruidTotems.Modules.Single(m => m.Animal == AnimalKind.Cat), new Vector2I(4, 0)));
+        _backpack.Add(new PlacedModule(DruidTotems.Modules.Single(m => m.Animal == AnimalKind.Raven), new Vector2I(4, 2)));
+        _phase = Phase.Preparing;
+        StartWave();
+        for (int frame = 0; frame < 300 && InputLocked; frame++)
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        Check(!InputLocked && _phase == Phase.Fighting, "enter battle");
+
+        var slot = _battleSlots.Single(s => s.Cell == Vector2I.Right);
+        int Shown() => _eliteAnimalPreviews.Count(preview => preview.IsVisibleInTree());
+        slot.EmitSignal(Control.SignalName.MouseEntered);
+        Check(_summonProgress.IsVisibleInTree() && Shown() == 0, "hover a non-origin cell before the first summon");
+        foreach (var totem in _totems)
+        {
+            totem.Motion.CallbackModeProcess = AnimationMixer.AnimationCallbackModeProcess.Manual;
+            totem.Remaining = 0;
+        }
+        TickSummons(0);
+        foreach (var totem in _totems) totem.Motion.Advance(0.5);
+        TickSummons(0);
+        UpdateEliteAnimalPreviews();
+        Check(Shown() == (swarm ? 0 : 2) && _animals.Count(a => a.Source == secondWolf) == 1,
+            "show only living elite animals belonging to the hovered totem");
+        slot.EmitSignal(Control.SignalName.MouseExited);
+        Check(!_summonProgress.IsVisibleInTree() && Shown() == 0, "hide all previews on exit");
+        if (swarm) return;
+
+        slot.EmitSignal(Control.SignalName.MouseEntered);
+        var animal = _animals.First(a => a.Source == wolf);
+        var preview = _eliteAnimalPreviews[0];
+        var ring = preview.GetNode<PixelGuide>("RangeRing");
+        var aim = preview.GetNode<PixelGuide>("AimLine");
+        var cooldown = preview.GetNode<ProgressBar>("Status/Cooldown");
+        var experience = preview.GetNode<ProgressBar>("Status/Experience");
+        Check(ring.IsVisibleInTree() && ring.Position + preview.Position == animal.SearchCenter &&
+            animal.SearchRange == DruidTotems.Stats(AnimalKind.Wolf).Reach + 40 &&
+            !aim.IsVisibleInTree() && cooldown.IsVisibleInTree() && cooldown.Value == 1 &&
+            experience.IsVisibleInTree() && experience.Value == 0 &&
+            !preview.StatusRect.Intersects(_eliteAnimalPreviews[1].StatusRect), "range, ready cooldown and both status rows");
+
+        var enemy = EnemyScene.Instantiate<Enemy>();
+        _actors.AddChild(enemy);
+        enemy.Configure(animal.Position + Vector2.Right * 17, animal.Position, 1000, 0, 0, false);
+        for (int tick = 0; tick < 120 && animal.Experience == 0; tick++)
+            animal.Advance(1f / 60, new[] { enemy });
+        UpdateEliteAnimalPreviews();
+        Check(aim.IsVisibleInTree() && animal.Target == enemy &&
+            cooldown.Value is > 0 and < 1 && experience.Value > 0, "live target, cooldown and experience update");
+        enemy.Hit(1000, Vector2.Zero);
+        UpdateEliteAnimalPreviews();
+        Check(!aim.IsVisibleInTree(), "defeated target no longer has an aim line");
+        animal.TakeHit(999);
+        UpdateEliteAnimalPreviews();
+        Check(Shown() == 1, "defeated animal loses its preview");
+
+        foreach (var cell in new[] { new Vector2I(3, 1), new Vector2I(4, 0) })
+        {
+            var otherSlot = _battleSlots.Single(s => s.Cell == cell);
+            otherSlot.EmitSignal(Control.SignalName.MouseEntered);
+            var otherAnimal = _animals.Single(a => a.Source == otherSlot.DisplayedItem);
+            Check(Shown() == 1 && preview.Position == otherAnimal.Position.Round() &&
+                ring.Position + preview.Position == otherAnimal.SearchCenter, "bear and cat show their own range and status");
+        }
+        var ravenSlot = _battleSlots.Single(s => s.Cell == new Vector2I(4, 2));
+        ravenSlot.EmitSignal(Control.SignalName.MouseEntered);
+        var field = _elitePreviewsLayer.GetParent<Control>();
+        Check(Shown() == 1 && ring.Position + preview.Position == -field.Position + new Vector2(4, 4),
+            "raven shows the boundary when its range covers the arena");
+        SelectBattlePreview(null);
+        Check(Shown() == 0, "wave cleanup hides preview without requiring pointer movement");
+    }
+
     internal async Task VerifyEvolutionRoutes()
     {
         static void Check(bool condition, string description)
@@ -55,6 +149,7 @@ public partial class Main
         TranslationServer.SetLocale("zh_CN");
         _druid = _stock.Druid = true;
         _research.Reset(true);
+        Check(PercentUpgrade == 7 && SoulsPerPoint == 25, "Druid upgrades and initial soul cost");
         _research.Add(20);
         _baseStats = StartingStats with { SpeedAffectsSummonsOnly = true, CritChancePercent = 0 };
         _phase = Phase.Preparing;
@@ -97,7 +192,7 @@ public partial class Main
             "rank I opens both optional nodes and the Training Stand without skipping the chain");
         foreach (var tech in new[] { Tech.BeastCrest, Tech.GuardianCharm, Tech.BeastCrown, Tech.WolfVanguard, Tech.SoulGathering })
             _studies[tech].EmitSignal(BaseButton.SignalName.Pressed);
-        Check(_research.Has(Tech.BeastCrown) && _research.Has(Tech.WolfVanguard) && SoulsPerPoint == 18,
+        Check(_research.Has(Tech.BeastCrown) && _research.Has(Tech.WolfVanguard) && SoulsPerPoint == 22,
             "left modules and both public studies are purchasable");
         _research.Add(18);
         foreach (var (chosen, other) in new[] { eliteOptions[0], eliteOptions[1], (Tech.Backfill, Tech.Renewal), eliteOptions[3] })
@@ -111,8 +206,8 @@ public partial class Main
         }
         var linked = LinkedStats(new PlacedModule(DruidTotems.Modules[0], default), Array.Empty<BoostLink>());
         Check(linked.BonusRange == 40 && linked.SummonHealth == 0 && linked.HealOnKill == 0 &&
-            linked.FirstEliteHitXp == 2 && !linked.FirstStrike && linked.Backfill && linked.CritChancePercent == 8 &&
-            linked.CritDamagePercent == 150 && linked.SummonDamageMultiplier == 1.10m && linked.SummonHealthMultiplier == 1.10m,
+            linked.FirstEliteHitXp == 2 && !linked.FirstStrike && linked.Backfill && linked.CritChancePercent == 5 &&
+            linked.CritDamagePercent == 150 && linked.SummonDamageMultiplier == 1.05m && linked.SummonHealthMultiplier == 1.05m,
             "only the four purchased elite side studies apply");
         CloseResearch();
         await WaitForUi();
@@ -175,8 +270,8 @@ public partial class Main
             "returning survivor enters through normal summoning at its level");
 
         var werewolf = new AnimalGuard(AnimalKind.Wolf, _baseStats with { DruidPath = DruidPath.Evolution }, 0,
-            home, home, _actors, _random, experience: 56);
-        Check(werewolf.Level == 5 && _actors.GetChildren().Any(node => node.SceneFilePath.EndsWith("/Wolf5.tscn")),
+            home, home, _actors, _random, experience: 72);
+        Check(werewolf.Level == 5 && werewolf.AttackDamage == 18.2m && _actors.GetChildren().Any(node => node.SceneFilePath.EndsWith("/Wolf5.tscn")),
             "level-five wolf loads werewolf scene");
         var frontline = EnemyScene.Instantiate<Enemy>();
         var behind = EnemyScene.Instantiate<Enemy>();
@@ -211,18 +306,28 @@ public partial class Main
             "the second blow does not grant drill XP again");
 
         var veteran = _baseStats with { DruidPath = DruidPath.Evolution };
-        var bear = new AnimalGuard(AnimalKind.Bear, veteran, 0, home, home, _actors, _random, experience: 56);
+        var crowned = new AnimalGuard(AnimalKind.Wolf,
+            veteran with { DruidSupport = DruidSupport.Charm | DruidSupport.Crown }, 0,
+            home, home, _actors, _random, experience: 39);
+        crowned.TakeHit(12);
+        Check(crowned.Health == 18 && crowned.AttackDamage == 14m * 1.20m, "Crown is inactive at level three");
+        var prey = Prey(home + Vector2.Right * 18);
+        for (int i = 0; i < 240 && crowned.Level < 4; i++)
+            crowned.Advance(1f / 60, prey.IsAlive ? new[] { prey } : Array.Empty<Enemy>());
+        Check(crowned.Level == 4 && crowned.Health == 23 && crowned.AttackDamage == 14m * 1.25m * 1.10m,
+            "Evolution heals 15% and level four activates the 10% crown bonus");
+        var bear = new AnimalGuard(AnimalKind.Bear, veteran, 0, home, home, _actors, _random, experience: 72);
         var outer = Stationary(Vector2.Down * 75);
         var bearTargets = new[] { Stationary(Vector2.Right * 18), outer };
         for (int i = 0; i < 300 && outer.CurrentHealth == 200; i++) bear.Advance(1f / 60, bearTargets);
         Check(outer.CurrentHealth < 200, "bear second shock ring reaches a target outside the inner ring");
 
-        var raven = new AnimalGuard(AnimalKind.Raven, veteran, 0, home, home, _actors, _random, experience: 56);
+        var raven = new AnimalGuard(AnimalKind.Raven, veteran, 0, home, home, _actors, _random, experience: 72);
         var ravenTargets = new[] { Stationary(new Vector2(18, 0)), Stationary(new Vector2(39, 45)), Stationary(new Vector2(45, -43)) };
         for (int i = 0; i < 120 && ravenTargets[0].CurrentHealth == 200; i++) raven.Advance(1f / 60, ravenTargets);
         Check(ravenTargets.All(target => target.CurrentHealth < 200), "raven level five pierces three targets in one action");
 
-        var cat = new AnimalGuard(AnimalKind.Cat, veteran, 0, home, home, _actors, _random, experience: 56);
+        var cat = new AnimalGuard(AnimalKind.Cat, veteran, 0, home, home, _actors, _random, experience: 72);
         var catTargets = new[] { Stationary(new Vector2(18, 0), 1), Stationary(new Vector2(70, 45), 1), Stationary(new Vector2(90, -60), 1) };
         for (int i = 0; i < 240 && catTargets.Any(target => target.IsAlive); i++) cat.Advance(1f / 60, catTargets);
         Check(catTargets.All(target => !target.IsAlive), "cat level five chains two further teleport kills");
@@ -255,19 +360,19 @@ public partial class Main
         Check(source.Health == 18, "swarm wolf has sixty percent health");
         source.TakeHit(999);
         ResolveAnimalDeaths();
-        Check(_animals.Count == 3 && _animals.All(animal => animal.IsOffspring && animal.Health == 5) &&
-            targetOfBurst.CurrentHealth == 79, "adult death bursts and creates three smaller offspring");
+        Check(_animals.Count == 2 && _animals.All(animal => animal.IsOffspring && animal.Health == 5) &&
+            targetOfBurst.CurrentHealth == 86, "adult death bursts and creates two smaller offspring");
         foreach (var child in _animals) child.TakeHit(999);
         ResolveAnimalDeaths();
-        Check(_animals.Count == 0 && targetOfBurst.CurrentHealth == 79, "offspring do not retrigger death effects");
+        Check(_animals.Count == 0 && targetOfBurst.CurrentHealth == 86, "offspring do not retrigger death effects");
         var sample = new Totem(totemItem, AnimalKind.Wolf, _totems[0].Device, right, 0) { Count = 1 };
-        Check(SummonRate(sample, 1) == SummonRate(sample, 50) && Math.Abs(SummonRate(sample, 50) - 1 / 0.6) < 0.001,
+        Check(SummonRate(sample, 1) == SummonRate(sample, 50) && Math.Abs(SummonRate(sample, 50) - 1 / 0.7) < 0.001,
             "swarm rate ignores population");
         foreach (var (chosen, other) in new[] { swarmOptions[0], swarmOptions[1], swarmOptions[2], (Tech.BlastLag, Tech.WideBurst) })
             Check(_research.TryResearch(chosen) && _research.ExcludedBy(other) == chosen && !_research.TryResearch(other),
                 $"{chosen} is available at its rank and excludes {other}");
         var boosted = LinkedStats(totemItem, Array.Empty<BoostLink>());
-        Check(boosted.AttackSpeedPercent == 15 && boosted.OffspringHealthFraction == 0.40m &&
+        Check(boosted.AttackSpeedPercent == 15 && boosted.OffspringHealthFraction == 0.35m &&
             boosted.OffspringDamageFraction == 0.25m && !boosted.SwiftDeploy && boosted.BlastLag &&
             boosted.DeathBurstRadius == 48 && boosted.SummonDamageMultiplier == 1.10m,
             "only the four purchased swarm side studies apply");
@@ -284,10 +389,24 @@ public partial class Main
         _animals.Add(enlarged);
         enlarged.TakeHit(999);
         ResolveAnimalDeaths();
-        Check(_animals.Count == 3 && _animals.All(animal => animal.Health == 7 && animal.AttackDamage == 3.85m)
-            && farBurstTarget.CurrentHealth == 177, "purchased offspring and burst effects apply to live actors");
+        Check(_animals.Count == 2 && _animals.All(animal => animal.Health == 6 && animal.AttackDamage == 3.85m)
+            && farBurstTarget.CurrentHealth == 185, "purchased offspring and burst effects apply to live actors");
         float travelSlowed = farBurstTarget.Position.DistanceTo(farBurstTarget.PredictPosition(0.25f));
         Check(Math.Abs(travelSlowed / travelWithoutSlow - 0.65f) < 0.001f, "burst survivors move 35% slower");
+
+        _research.Reset(true);
+        _research.Add(40);
+        foreach (var tech in swarmRanks.Append(Tech.SharpToothCub).Append(Tech.WideBurst))
+            Check(_research.TryResearch(tech), $"Alternate swarm research: {tech}");
+        var wide = LinkedStats(totemItem, Array.Empty<BoostLink>());
+        Check(wide.OffspringDamageFraction == 0.35m && wide.OffspringHealthFraction == 0.25m &&
+            wide.DeathBurstRadius == 56 && !wide.BlastLag, "Sharp-tooth cub and wide burst");
+
+        _research.Reset(true);
+        _research.Add(40);
+        foreach (var tech in eliteRanks.Append(Tech.Renewal))
+            Check(_research.TryResearch(tech), $"Alternate evolution research: {tech}");
+        Check(LinkedStats(totemItem, Array.Empty<BoostLink>()).HealOnKill == 2, "Lifeblood restores two HP");
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
     }
 
@@ -401,7 +520,12 @@ public partial class Main
         Mark("cleared");
         await Pause(1);
         Press("WaveRewards/Summary/Continue");
-        Check(_choices.Visible && _picks.Select((button, i) => button.Text == DruidUpgradeNames[(int)_offers[i]]).All(ok => ok),
+        Check(_choices.Visible && _picks.Select((button, i) => button.Text == (_offers[i] switch
+        {
+            Upgrade.Speed => UiText.Format("Summon rate  +{0}%", 7),
+            Upgrade.Multiplier => UiText.Format("Summon multiplier  +{0}%", 7),
+            _ => DruidUpgradeNames[(int)_offers[i]]
+        })).All(ok => ok),
             "experience rewards use druid upgrade choices");
         Mark("choices");
         await Pause(2.5f);

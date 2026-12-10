@@ -102,6 +102,8 @@ public partial class Main
             if (equip) Check(TransferCharm(item, false), "equip charm");
             return item;
         }
+        Check(Enumerable.Range(1, 10).Select(GamblerKit.LuckAt).SequenceEqual(new[] { 2, 2, 2, 3, 3, 3, 4, 4, 4, 5 }),
+            "luck every three levels");
         int original = Luck;
         var first = Purchase(GamblerKit.Clover, true);
         var second = Purchase(GamblerKit.Clover, true);
@@ -136,23 +138,33 @@ public partial class Main
         int expectedLuck = 0;
         for (int i = 0; i < 10000; i++)
         {
-            if (expectedRolls.Next(100) < 2) expectedLuck++;
+            if (expectedRolls.Next(100) < 1) expectedLuck++;
             RollKillLuck();
         }
         Check(Luck - before == expectedLuck && expectedLuck > 0, "kill luck");
         int kept = Luck;
         Check(TransferCharm(tag, true) && Luck == kept, "permanent kill luck");
         _runLuck = 0;
-        StartWave();
-        await page("Battle");
         int prior = Luck;
-        FinishWave(true);
-        await page("WaveRewards");
-        Check(Luck == prior + 1, "wave luck");
-        ContinueSummary();
-        while (_pendingRewards > 0) ChooseUpgrade(Array.FindIndex(_offers, u => u != Upgrade.Cell));
-        await page("Shop");
-        Check(TransferCharm(chip, true) && Luck == prior + 1, "permanent wave luck");
+        async Task ClearForChips(int earned)
+        {
+            StartWave();
+            await page("Battle");
+            FinishWave(true);
+            await page("WaveRewards");
+            Check(Luck == prior + earned, "equipped chip payout");
+            ContinueSummary();
+            while (_pendingRewards > 0) ChooseUpgrade(Array.FindIndex(_offers, u => u != Upgrade.Cell));
+            await page("Shop");
+        }
+        await ClearForChips(0);
+        Check(chip.PassiveWaveClears == 1 && TransferCharm(chip, true), "bank first chip clear");
+        var otherChip = Purchase(GamblerKit.Evergreen, true);
+        await ClearForChips(0);
+        Check(chip.PassiveWaveClears == 1 && otherChip.PassiveWaveClears == 1 && TransferCharm(chip, false),
+            "stored chip pauses, new chip counts independently");
+        await ClearForChips(2);
+        Check(TransferCharm(chip, true) && TransferCharm(otherChip, true) && Luck == prior + 2, "permanent wave luck");
         Check(TransferCharm(reserve, false), "equip reserve");
         var extra = Purchase(GamblerKit.Clover, true);
         _runLuck += 19 - Luck;

@@ -280,6 +280,17 @@ offset_top = 372.0
 offset_right = -84.0
 offset_bottom = 626.0
 
+[node name="Codex" type="Button" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -354.0
+offset_top = 43.0
+offset_right = -233.0
+offset_bottom = 81.0
+script = ExtResource("feedback_button")
+theme_type_variation = &"RetroCompact"
+text = "Codex"
+
 [node name="RefreshShop" type="Button" parent="."]
 anchor_left = 0.5
 anchor_right = 0.5

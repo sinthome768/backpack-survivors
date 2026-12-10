@@ -140,6 +140,10 @@ public partial class Main
             if (!condition) throw new InvalidOperationException(message);
         }
 
+        Check(PercentUpgrade == 15, "Engineer speed and damage upgrades");
+        _gambler = true;
+        Check(PercentUpgrade == 10, "Gambler speed and damage upgrades");
+        _gambler = false;
         Module Find(string id) => Module.Expansion.Single(module => module.DeviceScene == id);
         var upgradePremiums = new[] { 0, 2, 6, 11, 19 };
         var unlocked = ResearchProgress.Equipment;
@@ -185,7 +189,21 @@ public partial class Main
             _loadoutStats.NormalDamage(mortar.Module, 2), "Linked weapon earned self powered damage");
         grid.Remove(coil);
         Check(LinkedStats(mortar, grid.BoostLinks()).NormalDamage(mortar.Module, 0) ==
-            _loadoutStats.NormalDamage(mortar.Module, 4), "Unlinked mortar must gain the full 4 damage");
+            _loadoutStats.NormalDamage(mortar.Module, 6), "Unlinked mortar must gain the full 6 damage");
+        _research.Add(3);
+        Check(_research.TryResearch(Tech.Pulse) && EffectiveWeapon(StartingWeapon).Damage == StartingWeapon.Damage + 2,
+            "Pulse tuning adds two damage per shot");
+        _research.Reset();
+        _research.Add(7);
+        Check(_research.TryResearch(Tech.BaseII) && _research.TryResearch(Tech.Shells), "Wide shells unlock");
+        var heavyMortar = all.Single(m => m.DeviceScene == "HeavyMortar");
+        Check(mortar.Module is { BaseDamage: 25, BaseInterval: 1.25f, DamageScalingPercent: 90, BlastRadius: 44 } &&
+            heavyMortar is { BaseDamage: 55, BaseInterval: 1.50f, DamageScalingPercent: 75, BlastRadius: 46 },
+            "Engineer mortar damage, firing intervals, scaling and radii");
+        Check(StartingStats.WeaponTooltip(mortar.Module).Contains("1.25"), "Mortar tooltip retains hundredths");
+        foreach (var mortarType in new[] { mortar.Module, heavyMortar })
+            Check(Mathf.IsEqualApprox(EffectiveWeapon(mortarType).BlastRadius, mortarType.BlastRadius * 1.30f),
+                "Wide shells increase both mortar radii by 30%");
         _research.Reset();
         var stock = new ShopStock { RandomSource = new Random(8731) };
         Module[] Offers() => Enumerable.Range(0, 6).Select(i => stock[i]!.Module).ToArray();
@@ -207,8 +225,8 @@ public partial class Main
         stock.Refresh(_research, 5);
         Check(!stock.Locked(1) && stock[1] != lockedFirst && stock[4] != lockedSecond, "Released goods retained");
         Check(_research.TryResearch(Tech.BaseIV) && _research.TryResearch(Tech.Overdrive), "Base IV");
-        Check(FireRateMultiplier(30, 31) == 1.15f && FireRateMultiplier(15, 31) == 1 &&
-            FireRateMultiplier(10, 31) == 1.15f && FireRateMultiplier(9, 18) == 1.15f, "Overdrive windows");
+        Check(FireRateMultiplier(30, 31) == 1.25f && FireRateMultiplier(15, 31) == 1 &&
+            FireRateMultiplier(10, 31) == 1.25f && FireRateMultiplier(9, 18) == 1.25f, "Overdrive windows");
         foreach (int wave in new[] { 1, 5, 9 })
         {
             var counts = new int[4];
@@ -679,6 +697,8 @@ public partial class Main
         var shared = Module.Expansion.Single(m => m.DeviceScene == "StasisLauncher");
         var samples = DruidTotems.Modules.Concat(DruidTotems.Supports).Append(DruidTotems.SoulCollector)
             .Select(m => (Module: m, Role: ModuleRole.Druid))
+            .Concat(GamblerKit.Modules.Append(GamblerKit.Cards).Append(GamblerKit.Revolver)
+                .Select(m => (Module: m, Role: ModuleRole.Gambler)))
             .Append((mortar, ModuleRole.Engineer)).Append((shared, ModuleRole.Shared));
 
         foreach (var (module, role) in samples)
@@ -707,12 +727,13 @@ public partial class Main
 
         void CheckCorners(Control corners, Vector2I[] shape, Vector2I pos, ModuleRole role)
         {
-            check(corners.Visible == (role != ModuleRole.Shared), $"Incorrect corner style for {role}");
+            bool decorated = role is ModuleRole.Engineer or ModuleRole.Druid;
+            check(corners.Visible == decorated, $"Incorrect corner style for {role}");
             foreach (var corner in corners.GetChildren().Cast<TextureRect>())
             {
                 var horizontal = corner.FlipH ? Vector2I.Right : Vector2I.Left;
                 var vertical = corner.FlipV ? Vector2I.Down : Vector2I.Up;
-                bool exposed = role != ModuleRole.Shared && !shape.Contains(pos + horizontal) && !shape.Contains(pos + vertical);
+                bool exposed = decorated && !shape.Contains(pos + horizontal) && !shape.Contains(pos + vertical);
                 check(corner.Visible == exposed, $"Incorrect exposed corner at {pos}/{corner.Name}");
                 if (!exposed) continue;
                 var art = role == ModuleRole.Engineer ? "plate" : corner.FlipH == corner.FlipV ? "leaf" : "twig";

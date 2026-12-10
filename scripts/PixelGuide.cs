@@ -16,6 +16,12 @@ public partial class PixelGuide : Node2D
         QueueRedraw();
     }
 
+    internal void SetPerimeter(Vector2 size)
+    {
+        _path = new[] { Vector2.Zero, new Vector2(size.X, 0), size, new Vector2(0, size.Y), Vector2.Zero };
+        QueueRedraw();
+    }
+
     internal void SetAim(Vector2 muzzle, Vector2 target, MortarFlight? flight)
     {
         int segments = flight.HasValue ? 32 : 1;

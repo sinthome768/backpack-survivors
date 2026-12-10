@@ -12,6 +12,54 @@ public partial class Main
         public override double NextDouble() => samples.Length == 0 ? 0 : samples[Count++];
     }
 
+    // Both routes keep the free starter and can buy at most one extra off-route weapon.
+    private async Task<int> ShopGamblerCampaign(Func<Task> open, Func<Task> close, bool revolver)
+    {
+        await open();
+        foreach (var tech in new[] { Tech.Clover, Tech.HuntersTag, Tech.Evergreen, Tech.LastChance, Tech.FortunesFavor })
+            if (_research.CanBuy(tech)) Study(tech);
+        while (_research.CanUpgrade(_research.OreDice)) UpgradeDie(_research.OreDice);
+        while (_research.CanUpgrade(_research.ResearchDice)) UpgradeDie(_research.ResearchDice);
+        await close();
+        int refreshes = 0;
+        int Rank(Module m) => m.DeviceScene switch
+        {
+            "DiceRevolver" when revolver => 1,
+            "CardShooter" when !revolver => 1,
+            "CardShooter" when EquippedCount("CardShooter") == 1 => 2,
+            "DiceRevolver" when EquippedCount("DiceRevolver") == 0 => 2,
+            "GamblerPiercing" or "GamblerGhostFlame" or "GamblerBounty" => 3,
+            "AmplifierCoil" or "PressureCapacitor" or "CoolingFan" => 4,
+            "GamblerShield" or "GamblerMark" or "HuntersTag" or "Evergreen" => 5,
+            _ => 0
+        };
+        for (int attempt = 0; attempt < 15; attempt++)
+        {
+            var options = Enumerable.Range(0, ShopStock.SlotCount)
+                .Where(i => _stock[i]?.Module is { } m && Rank(m) > 0 && CanBuy(m) &&
+                    _backpack.FindSpace(m.Cells) != null).OrderBy(i => Rank(_stock[i]!.Module));
+            int slot = options.FirstOrDefault(-1);
+            if (slot < 0)
+            {
+                if (!CanRefreshShop || _gold < 16 || _backpack.Cells.All(c => _backpack.At(c) != null)) break;
+                RefreshShop();
+                refreshes++;
+                continue;
+            }
+            Buy(slot);
+            var item = _storage.Items.Single();
+            var cell = _backpack.Cells.Where(c => _backpack.CanPlace(item.Shape, c))
+                .OrderByDescending(c =>
+                {
+                    var candidate = new PlacedModule(item.Module, c);
+                    return _backpack.Items.Sum(i => ModuleGrid.ContactsBetween(candidate, i).Count() +
+                        ModuleGrid.ContactsBetween(i, candidate).Count());
+                }).First();
+            Relocate(item, false, true, cell);
+        }
+        return refreshes;
+    }
+
     // Play through the regular shops with earned currency. No forced damage, resources or dice.
     private async Task PlayGamblerCampaign(Func<Task> open, Func<Task> close, Func<string, Task> page,
         Func<Func<bool>, string, Task> until)
@@ -19,43 +67,7 @@ public partial class Main
         int procs = 0;
         while (true)
         {
-            await open();
-            foreach (var tech in new[] { Tech.Clover, Tech.HuntersTag, Tech.Evergreen, Tech.LastChance, Tech.FortunesFavor })
-                if (_research.CanBuy(tech)) Study(tech);
-            while (_research.CanUpgrade(_research.OreDice)) UpgradeDie(_research.OreDice);
-            while (_research.CanUpgrade(_research.ResearchDice)) UpgradeDie(_research.ResearchDice);
-            await close();
-            int Rank(Module m) => m.DeviceScene switch
-            {
-                "CardShooter" => 1, "DiceRevolver" when EquippedCount("DiceRevolver") == 0 => 2,
-                "GamblerPiercing" or "GamblerGhostFlame" or "GamblerBounty" => 3,
-                "AmplifierCoil" or "PressureCapacitor" or "CoolingFan" => 4,
-                "GamblerShield" or "GamblerMark" or "HuntersTag" or "Evergreen" => 5,
-                _ => 0
-            };
-            for (int attempt = 0; attempt < 15; attempt++)
-            {
-                var options = Enumerable.Range(0, ShopStock.SlotCount)
-                    .Where(i => _stock[i]?.Module is { } m && Rank(m) > 0 && CanBuy(m) &&
-                        _backpack.FindSpace(m.Cells) != null).OrderBy(i => Rank(_stock[i]!.Module));
-                int slot = options.FirstOrDefault(-1);
-                if (slot < 0)
-                {
-                    if (!CanRefreshShop || _gold < 16 || _backpack.Cells.All(c => _backpack.At(c) != null)) break;
-                    RefreshShop();
-                    continue;
-                }
-                Buy(slot);
-                var item = _storage.Items.Single();
-                var cell = _backpack.Cells.Where(c => _backpack.CanPlace(item.Shape, c))
-                    .OrderByDescending(c =>
-                    {
-                        var candidate = new PlacedModule(item.Module, c);
-                        return _backpack.Items.Sum(i => ModuleGrid.ContactsBetween(candidate, i).Count() +
-                            ModuleGrid.ContactsBetween(i, candidate).Count());
-                    }).First();
-                Relocate(item, false, true, cell);
-            }
+            await ShopGamblerCampaign(open, close, false);
             int balance = _gold;
             StartWave();
             await page("Battle");
@@ -134,6 +146,8 @@ public partial class Main
         }
         void Link(GamblerEffect kind, int x, int y) =>
             BuyAt(GamblerKit.Modules.Single(m => m.Effect == kind), x, y);
+        // Free the starter coil's cell for the fixed ten-effect layout.
+        _backpack.Remove(_backpack.Items.Single(i => i.Module == GamblerKit.StartingCoil));
         BuyAt(GamblerKit.Revolver, 1, 2);
         BuyAt(GamblerKit.Cards, 0, 4);
         BuyAt(GamblerKit.Clover, 0, 0);

@@ -32,13 +32,18 @@ internal static class SpecialEnemyWaves
         int draw = random.RandiRange(0, excluded < 0 ? Elites.Length - 1 : Elites.Length - 2);
         if (excluded >= 0 && draw >= excluded) draw++;
         var kind = Elites[draw];
+        return new(kind, EliteHealth(kind, waveIndex, difficulty), waveIndex == 8 ? 4 : 8,
+            Balance.DamageMultiplier(waveIndex) * (difficulty?.EnemyDamage ?? 1));
+    }
+
+    internal static int EliteHealth(SpecialEnemyKind kind, int waveIndex, RunDifficulty? difficulty = null)
+    {
         int health = kind switch
         {
             SpecialEnemyKind.Charger => waveIndex == 8 ? 420 : 630,
             SpecialEnemyKind.Plateback => waveIndex == 8 ? 450 : 680,
             _ => waveIndex == 8 ? 370 : 550,
         };
-        return new(kind, Balance.Scale(health, Balance.HealthMultiplier(waveIndex) * (difficulty?.EnemyHealth ?? 1)), waveIndex == 8 ? 4 : 8,
-            Balance.DamageMultiplier(waveIndex) * (difficulty?.EnemyDamage ?? 1));
+        return Balance.Scale(health, Balance.HealthMultiplier(waveIndex) * (difficulty?.EnemyHealth ?? 1));
     }
 }

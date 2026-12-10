@@ -72,7 +72,10 @@ public partial class ShopCard : Panel
         var freeSpace = _preview.Size - footprintSize;
         // Tall previews extend upward so their bottom edge stays clear of the title.
         _grid.Position = new Vector2(freeSpace.X / 2, Mathf.Min(freeSpace.Y / 2, freeSpace.Y)).Round();
-        _icon.Position = _grid.Position + PlacedModule.ContentPosition(shape, cellSize, _icon.Size);
+        var iconOffset = width == 2 && height == 2 && shape.Length == 4
+            ? ((footprintSize - _icon.Size) / 2).Round()
+            : PlacedModule.ContentPosition(shape, cellSize, _icon.Size);
+        _icon.Position = _grid.Position + iconOffset;
         for (int i = 0; i < _cells.Length; i++)
         {
             var tile = _cells[i].GetNode<Panel>("Tile");

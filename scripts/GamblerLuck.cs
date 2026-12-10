@@ -12,7 +12,7 @@ public partial class Main
     private void RollKillLuck()
     {
         foreach (var item in _backpack.Items)
-            if (item.Module.DeviceScene == "HuntersTag" && _luckRoll.Next(100) < 2)
+            if (item.Module.DeviceScene == "HuntersTag" && _luckRoll.Next(100) == 0)
                 _runLuck++;
     }
 

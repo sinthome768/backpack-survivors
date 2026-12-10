@@ -5,14 +5,15 @@ using System.Linq;
 public partial class Main
 {
     private enum Upgrade { Damage, Speed, Multiplier, CritChance, CritDamage, Cell, SummonHealth }
+    private int PercentUpgrade => _druid ? 7 : _gambler ? 10 : 15;
     private static readonly string[] UpgradeNames =
     {
-        "Damage  +2", "Attack speed  +10%", "Damage multiplier  +10%",
+        "Damage  +2", "Attack speed  +{0}%", "Damage multiplier  +{0}%",
         "Critical chance  +5%", "Critical damage  +20%", "Expand backpack  +1 cell"
     };
     private static readonly string[] DruidUpgradeNames =
     {
-        "Summon damage  +1", "Summon rate  +10%", "Summon multiplier  +10%",
+        "Summon damage  +1", "Summon rate  +{0}%", "Summon multiplier  +{0}%",
         "Summon crit chance  +5%", "Summon crit damage  +20%", "Expand backpack  +1 cell", "Summon health  +8"
     };
     private int _level = 1, _experience, _pendingRewards, _waveKills, _waveExperience;
@@ -148,7 +149,7 @@ public partial class Main
             _choices.Hide();
             _wave++;
             _phase = Phase.Preparing;
-            _stock.Refresh(_research, _wave);
+            RestockShop();
             RefreshLoadout();
             ShowScreen("Shop", "StartWave");
             return;
@@ -161,7 +162,9 @@ public partial class Main
             int draw = _random.RandiRange(0, pool.Count - 1);
             _offers[i] = pool[draw];
             pool.RemoveAt(draw);
-            _picks[i].Text = _druid ? DruidUpgradeNames[(int)_offers[i]] : UpgradeNames[(int)_offers[i]];
+            string label = (_druid ? DruidUpgradeNames : UpgradeNames)[(int)_offers[i]];
+            _picks[i].Text = _offers[i] is Upgrade.Speed or Upgrade.Multiplier
+                ? UiText.Format(label, PercentUpgrade) : label;
             var symbol = _offers[i] switch
             {
                 Upgrade.Damage => StatSymbol.Damage,
@@ -199,8 +202,8 @@ public partial class Main
         {
             Upgrade.SummonHealth => stats with { SummonHealth = stats.SummonHealth + 8 },
             Upgrade.Damage => stats with { BonusDamage = stats.BonusDamage + (_druid ? 1 : 2) },
-            Upgrade.Speed => stats with { AttackSpeedPercent = stats.AttackSpeedPercent + 10 },
-            Upgrade.Multiplier => stats with { DamagePercent = stats.DamagePercent + 10 },
+            Upgrade.Speed => stats with { AttackSpeedPercent = stats.AttackSpeedPercent + PercentUpgrade },
+            Upgrade.Multiplier => stats with { DamagePercent = stats.DamagePercent + PercentUpgrade },
             Upgrade.CritChance => stats with { CritChancePercent = stats.CritChancePercent + 5 },
             Upgrade.CritDamage => stats with { CritDamagePercent = stats.CritDamagePercent + 20 },
             _ => throw new InvalidOperationException()

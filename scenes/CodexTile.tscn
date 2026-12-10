@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StyleBoxFlat" id="Base"]
+resource_local_to_scene = true
+bg_color = Color(0.1647, 0.2078, 0.2824, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6667, 0.6392, 0.5961, 1)
+corner_detail = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9529, 0.8667, 1)
+
+[sub_resource type="StyleBoxFlat" id="Empty"]
+bg_color = Color(0, 0, 0, 0)
+
+[node name="Tile" type="Button"]
+custom_minimum_size = Vector2(65, 65)
+toggle_mode = true
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/hover_pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Focus")
+
+[node name="Surface" type="Panel" parent="."]
+show_behind_parent = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Base")
+
+[node name="Icon" type="TextureRect" parent="."]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 52.0
+offset_bottom = 52.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Unknown" type="Label" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 65.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.7255, 0.7137, 0.6824, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "?"
+visible = false
+
+[node name="Selection" type="Node2D" parent="."]
+visible = false
+
+[node name="Corner0" type="Line2D" parent="Selection"]
+position = Vector2(-4, -4)
+scale = Vector2(1, 1)
+points = PackedVector2Array(0, 14, 0, 0, 14, 0)
+width = 3.0
+default_color = Color(1, 0.7569, 0.3686, 1)
+
+[node name="Corner1" type="Line2D" parent="Selection"]
+position = Vector2(69, -4)
+scale = Vector2(-1, 1)
+points = PackedVector2Array(0, 14, 0, 0, 14, 0)
+width = 3.0
+default_color = Color(1, 0.7569, 0.3686, 1)
+
+[node name="Corner2" type="Line2D" parent="Selection"]
+position = Vector2(-4, 69)
+scale = Vector2(1, -1)
+points = PackedVector2Array(0, 14, 0, 0, 14, 0)
+width = 3.0
+default_color = Color(1, 0.7569, 0.3686, 1)
+
+[node name="Corner3" type="Line2D" parent="Selection"]
+position = Vector2(69, 69)
+scale = Vector2(-1, -1)
+points = PackedVector2Array(0, 14, 0, 0, 14, 0)
+width = 3.0
+default_color = Color(1, 0.7569, 0.3686, 1)

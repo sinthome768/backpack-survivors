@@ -84,7 +84,7 @@ internal sealed record Module(
             Icon: GD.Load<Texture2D>("res://assets/ui/pixel-svg/pulse-gun.svg"), Footprint: "##", FiresPulseBolt: true)
             { Knockback = new(6, 0.10f) },
         new("Mortar", "M", "Deals {1} damage in an area.", new Color("#8ea7ff"), Balance.MortarPrice, "Mortar", ModuleCategory.Weapon,
-            BaseDamage: Balance.MortarDamage, BaseInterval: 1.35f, Range: 345, BlastRadius: 44, DamageScalingPercent: 80,
+            BaseDamage: Balance.MortarDamage, BaseInterval: 1.25f, Range: 345, BlastRadius: 44, DamageScalingPercent: 90,
             Icon: GD.Load<Texture2D>("res://assets/ui/pixel-svg/mortar.svg"), Tier: Rarity.Uncommon, Footprint: "##/#."),
         new("Boost Coil", "+", "Each shared edge grants +{0} weapon damage.", new Color("#c2a2fd"), 6, "AmplifierCoil", ModuleCategory.Enhancement,
             AdjacentDamage: 1,

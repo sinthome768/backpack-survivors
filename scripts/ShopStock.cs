@@ -98,6 +98,13 @@ internal sealed class ShopStock
                 var group = groups.First(g => (roll -= Weight(g.Key)) < 0);
                 offer = group.ElementAt(RandomSource.Next(group.Count()));
             }
+            if (Gambler)
+                offer = offer.DeviceScene switch
+                {
+                    "Mortar" => offer with { BaseDamage = 22, BaseInterval = 1.35f, DamageScalingPercent = 80 },
+                    "HeavyMortar" => offer with { BaseDamage = 50, BaseInterval = 1.65f, DamageScalingPercent = 60 },
+                    _ => offer
+                };
             if (offer.IsWeapon)
             {
                 int rolledUpgrade = upgradedStock ? RandomSource.Next(1000) switch
