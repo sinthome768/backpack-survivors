@@ -12,7 +12,7 @@ Agent 开工前请从 [AGENTS.md](AGENTS.md) 进入，阅读 [项目注意事项
 
 首次从 [GitHub Releases](https://github.com/sinthome768/backpack-survivors/releases/latest) 下载 `BackpackSurvivors-win-Setup.exe`。之后通过快捷方式启动游戏，启动器会检查并安装可用更新。检查或下载失败时会打开本地版本。当前版本显示在主菜单右下角。
 
-发布时先更新 `project.godot` 的 `config/version`，再对该提交推送同版本的 Git 标签（例如 `v0.1.1`）。GitHub Actions 会导出 Windows x64 版，验证主菜单的版本号，然后发布安装包和更新包。本地也可以运行 `release/Build-Windows.ps1`，传入 Godot .NET 的控制台可执行文件、Velopack CLI 和新的输出目录。
+发布时先更新 `project.godot` 的 `config/version` 并推送提交，再单独推送同版本的 Git 标签（例如 `v0.1.1`）。GitHub Actions 会导出 Windows x64 版，验证主菜单的版本号，然后发布安装包和更新包。需要手动补跑时，在 Actions 的 Windows release 工作流中填写已经存在的版本标签。本地也可以运行 `release/Build-Windows.ps1`，传入 Godot .NET 的控制台可执行文件、Velopack CLI 和新的输出目录。
 
 ## 编辑器演示
 

@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag, for example v0.1.1
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -19,8 +25,11 @@ jobs:
       GODOT_VERSION: 4.6.1-stable
       VELOPACK_VERSION: 1.2.161
       GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
@@ -58,14 +67,14 @@ jobs:
           $output = Join-Path $env:RUNNER_TEMP backpack-release
           $vpk = Join-Path $toolDir vpk.exe
           dotnet tool install vpk --version $env:VELOPACK_VERSION --tool-path $toolDir
-          ./release/Build-Windows.ps1 -Godot $env:GODOT_EXE -Vpk $vpk -Output $output -Tag $env:GITHUB_REF_NAME -UsePreviousRelease
+          ./release/Build-Windows.ps1 -Godot $env:GODOT_EXE -Vpk $vpk -Output $output -Tag $env:RELEASE_TAG -UsePreviousRelease
 
           $gameLog = Join-Path $output smoke.log
           $args = "--headless --log-file `"$gameLog`" --quit-after 300 -- --release-smoke"
           $game = Start-Process -FilePath (Join-Path $output 'game/BackpackSurvivorsGame.exe') `
               -ArgumentList $args -WindowStyle Hidden -Wait -PassThru
           Get-Content -LiteralPath $gameLog
-          if ($game.ExitCode -ne 0 -or !(Select-String -LiteralPath $gameLog -SimpleMatch "Release main menu: $env:GITHUB_REF_NAME,")) {
+          if ($game.ExitCode -ne 0 -or !(Select-String -LiteralPath $gameLog -SimpleMatch "Release main menu: $env:RELEASE_TAG,")) {
               throw 'The exported game did not display the release version.'
           }
 
@@ -76,4 +85,4 @@ jobs:
         shell: pwsh
         run: |
           & $env:VPK_EXE upload github --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token $env:GH_TOKEN `
-              --outputDir $env:RELEASE_PACKAGES --publish --tag $env:GITHUB_REF_NAME --releaseName "Backpack Survivors $env:GITHUB_REF_NAME"
+              --outputDir $env:RELEASE_PACKAGES --publish --tag $env:RELEASE_TAG --releaseName "Backpack Survivors $env:RELEASE_TAG"
