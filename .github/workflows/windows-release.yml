@@ -10,6 +10,10 @@ on:
         description: Existing release tag, for example v0.1.1
         required: true
         type: string
+      publish:
+        description: Publish the package after verifying the build
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -21,16 +25,21 @@ concurrency:
 jobs:
   publish:
     runs-on: windows-latest
+    timeout-minutes: 12
     env:
       GODOT_VERSION: 4.6.1-stable
       VELOPACK_VERSION: 1.2.161
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+      PUBLISH_RELEASE: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+      DOTNET_CLI_USE_MSBUILD_SERVER: '0'
+      MSBUILDDISABLENODEREUSE: '1'
+      UseSharedCompilation: 'false'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: refs/tags/${{ inputs.tag || github.ref_name }}
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 8.0.x
 
@@ -52,7 +61,7 @@ jobs:
           New-Item -ItemType Directory -Path $templateDir -Force | Out-Null
           $zip = [IO.Compression.ZipFile]::OpenRead($templateZip)
           try {
-              foreach ($name in @('version.txt', 'windows_release_x86_64.exe')) {
+              foreach ($name in @('version.txt', 'icudt_godot.dat', 'windows_release_x86_64.exe')) {
                   [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry("templates/$name"), (Join-Path $templateDir $name))
               }
           } finally {
@@ -67,22 +76,31 @@ jobs:
           $output = Join-Path $env:RUNNER_TEMP backpack-release
           $vpk = Join-Path $toolDir vpk.exe
           dotnet tool install vpk --version $env:VELOPACK_VERSION --tool-path $toolDir
-          ./release/Build-Windows.ps1 -Godot $env:GODOT_EXE -Vpk $vpk -Output $output -Tag $env:RELEASE_TAG -UsePreviousRelease
+          ./release/Build-Windows.ps1 -Godot $env:GODOT_EXE -Vpk $vpk -Output $output -Tag $env:RELEASE_TAG `
+              -UsePreviousRelease:($env:PUBLISH_RELEASE -eq 'true')
+          "VPK_EXE=$vpk" >> $env:GITHUB_ENV
+          "RELEASE_OUTPUT=$output" >> $env:GITHUB_ENV
 
-          $gameLog = Join-Path $output smoke.log
-          $args = "--headless --log-file `"$gameLog`" --quit-after 300 -- --release-smoke"
-          $game = Start-Process -FilePath (Join-Path $output 'game/BackpackSurvivorsGame.exe') `
-              -ArgumentList $args -WindowStyle Hidden -Wait -PassThru
+      - name: Check the version in the exported main menu
+        shell: pwsh
+        run: |
+          $gameLog = Join-Path $env:RELEASE_OUTPUT smoke.log
+          $launchArgs = "--headless --log-file `"$gameLog`" --quit-after 300 -- --release-smoke"
+          $game = Start-Process -FilePath (Join-Path $env:RELEASE_OUTPUT 'game/BackpackSurvivorsGame.exe') `
+              -ArgumentList $launchArgs -WindowStyle Hidden -PassThru
+          if (!$game.WaitForExit(30000)) {
+              Stop-Process -InputObject $game
+              throw 'The exported game did not finish its version check.'
+          }
           Get-Content -LiteralPath $gameLog
           if ($game.ExitCode -ne 0 -or !(Select-String -LiteralPath $gameLog -SimpleMatch "Release main menu: $env:RELEASE_TAG,")) {
               throw 'The exported game did not display the release version.'
           }
 
-          "VPK_EXE=$vpk" >> $env:GITHUB_ENV
-          "RELEASE_PACKAGES=$(Join-Path $output packages)" >> $env:GITHUB_ENV
-
       - name: Publish GitHub Release
+        if: github.event_name != 'workflow_dispatch' || inputs.publish
         shell: pwsh
         run: |
+          $packages = Join-Path $env:RELEASE_OUTPUT packages
           & $env:VPK_EXE upload github --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token $env:GH_TOKEN `
-              --outputDir $env:RELEASE_PACKAGES --publish --tag $env:RELEASE_TAG --releaseName "Backpack Survivors $env:RELEASE_TAG"
+              --outputDir $packages --publish --tag $env:RELEASE_TAG --releaseName "Backpack Survivors $env:RELEASE_TAG"
