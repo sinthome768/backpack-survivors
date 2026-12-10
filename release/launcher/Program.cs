@@ -10,8 +10,8 @@ if (!firstInstance)
 
 try
 {
-    var updater = new UpdateManager(new GithubSource(
-        "https://github.com/sinthome768/backpack-survivors", accessToken: null, prerelease: false));
+    var updater = new UpdateManager(new SimpleWebSource(
+        "https://github.com/sinthome768/backpack-survivors/releases/latest/download/"));
     if (updater.IsInstalled)
     {
         var update = updater.CheckForUpdatesAsync().GetAwaiter().GetResult();
