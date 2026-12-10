@@ -41,7 +41,9 @@ internal sealed record BaseCombatStats(
     public string WeaponTooltip(Module weapon, int adjacentDamage = 0)
     {
         string extra = weapon.HasExtraShot ? "\n" + UiText.Translate("50% chance of one extra shot") : "";
-        string interval = UiText.Format("Shot interval  {0:0.0} s", ShotInterval(weapon));
+        string interval = UiText.Format(weapon.Role == ModuleRole.Gambler ? "Shot interval  {0:0.##} s" : "Shot interval  {0:0.0} s", ShotInterval(weapon));
+        if (weapon.DeviceScene == "DiceRevolver")
+            extra += "\n" + UiText.Translate("D6 rounds per reload (1.8 s). Targets highest HP.");
         string range = UiText.Format("Range  {0:0.##}", WeaponRange(weapon));
         if (weapon.Damage == 0)
             return $"{weapon.Name}\n{weapon.Description}\n{interval}\n{range}{extra}";

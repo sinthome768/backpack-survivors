@@ -60,9 +60,17 @@ public partial class HistoryPage : Control
             int n = Balance.EndlessNumber(wave.Number - 1);
             row.GetNode<Label>("Wave").Text = n > 0 ? UiText.Format("Endless {0}   ·   {1}", n, status)
                 : UiText.Format("Wave {0}   ·   {1}", wave.Number, status);
-            row.GetNode<Label>("Income").Text = UiText.Format(
-                "Ore +{0}  (base {1} + devices {2})     RP +{3}     XP +{4}     Kills {5}",
-                wave.OreEarned, wave.BaseOre, wave.DeviceOre, wave.ResearchEarned, wave.ExperienceEarned, wave.Kills);
+            string bounty = wave.BountyOre > 0 ? UiText.Format(" + {0} bounty", wave.BountyOre) : "";
+            row.GetNode<Label>("Income").Text = wave.Dice is { } dice
+                ? UiText.Format("Ore +{0}  ({1})     RP +{2}     XP +{3}     Kills {4}", wave.OreEarned,
+                    string.Join(" + ", dice) + bounty, wave.ResearchDice is { } researchDice
+                        ? $"{wave.ResearchEarned}  ({string.Join(" + ", researchDice)})" : wave.ResearchEarned.ToString(),
+                    wave.ExperienceEarned, wave.Kills)
+                : wave.BountyOre > 0
+                ? UiText.Format("Bounty +{0} [ore]     XP +{1}     Kills {2}", wave.BountyOre, wave.ExperienceEarned, wave.Kills)
+                : UiText.Format(
+                    "Ore +{0}  (base {1} + devices {2})     RP +{3}     XP +{4}     Kills {5}",
+                    wave.OreEarned, wave.BaseOre, wave.DeviceOre, wave.ResearchEarned, wave.ExperienceEarned, wave.Kills);
             row.GetNode<Label>("Health").Text = UiText.Format("HP   Start {0}     Lowest {1}     Last {2}/{3}",
                 wave.StartHealth, wave.LowestHealth, wave.LastHealth, wave.MaxHealth);
             var purchases = wave.PurchasesAfterWave.Select(p =>

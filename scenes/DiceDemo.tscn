@@ -103,7 +103,7 @@ _diceScenes = Array[PackedScene]([ExtResource("d4"), ExtResource("d6"), ExtResou
 [node name="Stage" type="SubViewport" parent="."]
 own_world_3d = true
 size = Vector2i(256, 144)
-render_target_update_mode = 4
+render_target_update_mode = 2
 
 [node name="World" type="Node3D" parent="Stage"]
 

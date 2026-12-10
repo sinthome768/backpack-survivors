@@ -27,6 +27,13 @@
 [ext_resource type="PackedScene" path="res://scenes/VideoSettings.tscn" id="VideoSettings"]
 [ext_resource type="PackedScene" path="res://scenes/WaveRewards.tscn" id="WaveRewards"]
 
+[ext_resource type="PackedScene" path="res://scenes/PayoutDice.tscn" id="dice"]
+[ext_resource type="PackedScene" path="res://scenes/LastChance.tscn" id="last_chance"]
+[ext_resource type="Shader" path="res://scenes/CrtFilter.gdshader" id="crt"]
+
+[sub_resource type="ShaderMaterial" id="CrtMaterial"]
+shader = ExtResource("crt")
+
 [node name="Main" type="Control" unique_id=890184303]
 layout_mode = 3
 anchors_preset = 15
@@ -83,6 +90,14 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
+[node name="LastChance" parent="." instance=ExtResource("last_chance")]
+visible = false
+layout_mode = 1
+
+[node name="PayoutDice" parent="." instance=ExtResource("dice")]
+visible = false
+layout_mode = 1
+
 [node name="WaveRewards" parent="." unique_id=1905642315 instance=ExtResource("WaveRewards")]
 visible = false
 layout_mode = 1
@@ -92,3 +107,15 @@ visible = false
 layout_mode = 1
 
 [node name="Feedback" parent="." unique_id=329030035 instance=ExtResource("Feedback")]
+
+[node name="CrtFilter" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="Screen" type="ColorRect" parent="CrtFilter"]
+material = SubResource("CrtMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

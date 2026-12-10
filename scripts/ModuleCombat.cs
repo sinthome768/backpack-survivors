@@ -64,7 +64,9 @@ public partial class Main
 
     private void TakeContactDamage(int damage, bool contact = true)
     {
+        if (_revivalGrace > 0) return;
         if (contact) damage = Math.Max(0, damage - _loadoutStats.ContactReduction);
+        if (_gamblerEffects != null) damage = _gamblerEffects.Absorb(damage);
         int absorbed = Math.Min(damage, _shield);
         _shield -= absorbed;
         if (absorbed > 0)
@@ -147,11 +149,16 @@ public partial class Main
     }
 
     private void LaunchBolt(Vector2 start, Vector2 direction, decimal damage, float range,
-        Knockback knockback, HashSet<Enemy>? volleyHits = null)
+        Knockback knockback, HashSet<Enemy>? volleyHits = null, GamblerShot? shot = null)
     {
         var bolt = PulseBoltScene.Instantiate<PulseBolt>();
         _actors.AddChild(bolt);
-        bolt.Launch(start, direction, damage, range, knockback, volleyHits);
+        bolt.Launch(start, direction, damage, range, knockback, volleyHits, card: shot != null);
+        if (shot != null)
+        {
+            bolt.CardShot = shot;
+            _gamblerArt!.AddFlightEffects(bolt, shot);
+        }
         _pulseBolts.Add(bolt);
     }
 

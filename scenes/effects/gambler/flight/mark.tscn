@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.7569, 0.4627, 0.4627, 1, 0.5608, 0.298, 0.3569, 1)
+
+[node name="Mark" type="Node2D"]
+texture_filter = 1
+show_behind_parent = true
+
+[node name="Edge0" type="Polygon2D" parent="."]
+color = Color(0.7569, 0.4627, 0.4627, 1)
+polygon = PackedVector2Array(-4, -8, 4, -8, 4, -6, 2, -6, 2, -4, -2, -4, -2, -6, -4, -6)
+
+[node name="Drops" type="CPUParticles2D" parent="."]
+position = Vector2(-2, -5)
+amount = 5
+lifetime = 0.16
+preprocess = 0.16
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+direction = Vector2(-1, 0)
+spread = 12
+gravity = Vector2(0, 260)
+initial_velocity_min = 48
+initial_velocity_max = 87
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

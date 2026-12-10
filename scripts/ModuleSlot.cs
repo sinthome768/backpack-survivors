@@ -13,6 +13,8 @@ public partial class ModuleSlot : PanelContainer
     internal PlacedModule? DisplayedItem { get; private set; }
 
     private Control _artwork = null!;
+    private TextureRect _emptyFrame = null!;
+    private int _outerWidth;
     private ModuleCorners _corners = null!;
     private Label _symbol = null!;
     private TextureRect _icon = null!;
@@ -32,6 +34,7 @@ public partial class ModuleSlot : PanelContainer
     public override void _Ready()
     {
         _artwork = GetNode<Control>("Content/Artwork");
+        _emptyFrame = GetNode<TextureRect>("Content/EmptyFrame");
         _corners = GetNode<ModuleCorners>("Content/ModuleCorners");
         _symbol = _artwork.GetNode<Label>("Symbol");
         _icon = _artwork.GetNode<TextureRect>("Icon");
@@ -50,6 +53,7 @@ public partial class ModuleSlot : PanelContainer
         _style = (StyleBoxFlat)GetThemeStylebox("panel").Duplicate();
         _emptyFill = _style.BgColor;
         _emptyBorder = _style.BorderColor;
+        _outerWidth = _style.BorderWidthLeft;
         _cellFill = _emptyFill;
         AddThemeStyleboxOverride("panel", _style);
         MouseEntered += () => Game?.HoverSlot(this, true);
@@ -70,6 +74,8 @@ public partial class ModuleSlot : PanelContainer
         }
         DisplayedItem = item;
         var module = item?.Module;
+        _emptyFrame.Visible = item is null;
+        if (item is null) RefreshEmptyFrame();
         _artwork.Visible = item is not null;
         if (item is not null)
         {
@@ -116,25 +122,43 @@ public partial class ModuleSlot : PanelContainer
         hint.Color = new Color(color, 0.32f);
     }
 
+    private void RefreshEmptyFrame()
+    {
+        var parent = GetParent();
+        bool Exposed(Vector2I next) => parent switch
+        {
+            BackpackBoard board => !board.SlotsByCell.ContainsKey(next),
+            GridContainer grid => next.X < 0 || next.X >= grid.Columns || next.Y < 0 ||
+                next.Y * grid.Columns + next.X >= grid.GetChildCount(),
+            _ => true
+        };
+
+        bool top = Exposed(Cell + Vector2I.Up), bottom = Exposed(Cell + Vector2I.Down);
+        bool left = Exposed(Cell + Vector2I.Left), right = Exposed(Cell + Vector2I.Right);
+        _emptyFrame.GetNode<Control>("TopLeft").Visible = top && left;
+        _emptyFrame.GetNode<Control>("TopRight").Visible = top && right;
+        _emptyFrame.GetNode<Control>("BottomLeft").Visible = bottom && left;
+        _emptyFrame.GetNode<Control>("BottomRight").Visible = bottom && right;
+
+        // At small scales, back each shared line once in case sampling skips the rim.
+        bool compact = Scale.X <= 0.5f;
+        int width = compact ? Mathf.RoundToInt(1 / Scale.X) : _outerWidth;
+        _style.BorderWidthLeft = left || compact ? width : 0;
+        _style.BorderWidthTop = top || compact ? width : 0;
+        _style.BorderWidthRight = right ? width : 0;
+        _style.BorderWidthBottom = bottom ? width : 0;
+    }
+
     internal void ShowEquipmentHover(bool hovered)
     {
         _detail.Visible = hovered;
         _style.BgColor = hovered ? _cellFill.Lerp(_style.BorderColor, 0.08f) : _cellFill;
-        int borderWidth = DisplayedItem is null ? 1 :
-            GetThemeConstant(hovered ? "hover_outline_width" : "outline_width", "ModuleFootprint");
-        var board = GetParent() as BackpackBoard;
+        if (DisplayedItem is not { } item) return;
+        int borderWidth = GetThemeConstant(hovered ? "hover_outline_width" : "outline_width", "ModuleFootprint");
         for (int i = 0; i < Sides.Length; i++)
         {
             var next = Cell + Neighbors[i];
-            bool drawBorder;
-            if (DisplayedItem is { } item)
-                drawBorder = !item.Shape.Contains(next - item.Origin);
-            else
-            {
-                var neighbor = board?.SlotsByCell.GetValueOrDefault(next);
-                drawBorder = neighbor == null || (neighbor.DisplayedItem == null &&
-                    (Sides[i] == Side.Left || Sides[i] == Side.Top));
-            }
+            bool drawBorder = !item.Shape.Contains(next - item.Origin);
             _style.SetBorderWidth(Sides[i], drawBorder ? borderWidth : 0);
         }
     }

@@ -59,26 +59,54 @@ internal sealed class PlacedModule(Module module, Vector2I origin, bool isFixed 
 internal readonly record struct BoostContact(Vector2I BoosterCell, Vector2I WeaponCell);
 internal sealed record BoostLink(PlacedModule Booster, PlacedModule Weapon, BoostContact[] Contacts);
 
-internal sealed class ModuleGrid(int width, int height)
+internal sealed class ModuleGrid
 {
     private static readonly Vector2I[] Directions =
         { Vector2I.Left, Vector2I.Right, Vector2I.Up, Vector2I.Down };
 
+    private readonly int _width, _height;
+    private readonly List<Vector2I> _cells = new();
     private readonly List<PlacedModule> _items = new();
+
+    public ModuleGrid(int width, int height)
+    {
+        _width = width;
+        _height = height;
+        Clear();
+    }
+
     public IReadOnlyList<PlacedModule> Items => _items;
-    public Vector2I CellAtIndex(int index) => new(index % width, index / width);
-    private readonly List<Vector2I> _extensions = new();
-    public IEnumerable<Vector2I> Cells => Enumerable.Range(0, width * height).Select(CellAtIndex).Concat(_extensions);
-    private bool Contains(Vector2I cell) =>
-        (cell.X >= 0 && cell.X < width && cell.Y >= 0 && cell.Y < height) || _extensions.Contains(cell);
+    public Vector2I CellAtIndex(int index) => _cells[index];
+    public IReadOnlyList<Vector2I> Cells => _cells;
+    private bool Contains(Vector2I cell) => _cells.Contains(cell);
     public IEnumerable<Vector2I> Frontier => Cells.SelectMany(cell => Directions.Select(d => cell + d))
         .Distinct().Where(cell => !Contains(cell));
     public bool TryExpand(Vector2I cell)
     {
         if (Contains(cell) || !Directions.Any(d => Contains(cell + d))) return false;
-        _extensions.Add(cell);
+        _cells.Add(cell);
         return true;
     }
+
+    public bool CanRemoveCell(Vector2I cell)
+    {
+        if (_cells.Count <= 1 || !Contains(cell) || At(cell) != null) return false;
+
+        // All remaining cells must be reachable without crossing the sold cell.
+        var remaining = _cells.ToHashSet();
+        remaining.Remove(cell);
+        var start = remaining.First();
+        remaining.Remove(start);
+        var pending = new Stack<Vector2I>();
+        pending.Push(start);
+        while (pending.TryPop(out var current))
+            foreach (var direction in Directions)
+                if (remaining.Remove(current + direction)) pending.Push(current + direction);
+        return remaining.Count == 0;
+    }
+
+    public bool TryRemoveCell(Vector2I cell) => CanRemoveCell(cell) && _cells.Remove(cell);
+
     public PlacedModule? At(Vector2I cell) =>
         _items.Find(item => item.Shape.Contains(cell - item.Origin));
 
@@ -87,7 +115,9 @@ internal sealed class ModuleGrid(int width, int height)
     public void Clear()
     {
         _items.Clear();
-        _extensions.Clear();
+        _cells.Clear();
+        for (int i = 0; i < _width * _height; i++)
+            _cells.Add(new Vector2I(i % _width, i / _width));
     }
 
     public bool CanPlace(Vector2I[] shape, Vector2I origin, PlacedModule? moving = null) =>
@@ -117,6 +147,9 @@ internal sealed class ModuleGrid(int width, int height)
         bool collectorLink = totemResonance && booster.Module == DruidTotems.SoulCollector && weapon.Module.Animal.HasValue;
         if ((!booster.Module.IsBooster && !collectorLink) || !weapon.Module.IsArmament || weapon.IsUpgrading) yield break;
         if (booster.Module.TotemSupport && !weapon.Module.Animal.HasValue) yield break;
+        if (booster.Module.Effect is { } effect &&
+            (weapon.Module.DeviceScene is not ("CardShooter" or "DiceRevolver") ||
+             (GamblerEffects.Rule(effect).RevolverOnly && weapon.Module.DeviceScene != "DiceRevolver"))) yield break;
         string type = booster.Module.DeviceScene;
         if (weapon.Module.Animal == null && weapon.Module.Damage == 0 && type is not ("CoolingFan" or "OverloadReactor")) yield break;
         foreach (var source in booster.Cells)

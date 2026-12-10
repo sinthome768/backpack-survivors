@@ -7,6 +7,7 @@ public partial class BackpackBoard : Control
 {
     [Export] public PackedScene SlotScene { get; set; } = null!;
     [Export] public PackedScene ExpansionScene { get; set; } = null!;
+    [Export] public PackedScene SaleScene { get; set; } = null!;
 
     internal readonly Dictionary<Vector2I, ModuleSlot> SlotsByCell = new();
 
@@ -17,7 +18,8 @@ public partial class BackpackBoard : Control
         return new Rect2I(min, max - min + Vector2I.One);
     }
 
-    internal ModuleSlot[] Populate(ModuleGrid grid, Main game, Action<Vector2I>? select = null)
+    internal ModuleSlot[] Populate(ModuleGrid grid, Main game, Action<Vector2I>? select = null,
+        Action<Vector2I>? sell = null)
     {
         foreach (var child in GetChildren())
         {
@@ -49,6 +51,16 @@ public partial class BackpackBoard : Control
             SlotsByCell.Add(cell, slot);
         }
         var candidates = frontier.ToHashSet();
+        if (sell != null)
+        {
+            foreach (var cell in grid.Cells.Where(grid.CanRemoveCell))
+            {
+                var button = SaleScene.Instantiate<Button>();
+                Place(button, cell);
+                button.MouseEntered += () => button.GrabFocus();
+                button.Pressed += () => sell(cell);
+            }
+        }
         foreach (var cell in frontier)
         {
             var button = ExpansionScene.Instantiate<Button>();

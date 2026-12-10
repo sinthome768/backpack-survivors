@@ -34,12 +34,13 @@ public partial class ShopCard : Panel
         LockButton.GetNode<Line2D>("Shackle").Position = locked ? Vector2.Zero : new Vector2(4, -3);
     }
 
-    internal void ShowOffer(Module? module, bool canBuy, BaseCombatStats stats, int? price = null)
+    internal void ShowOffer(Module? module, bool canBuy, BaseCombatStats stats, int? price = null, string effectHint = "")
     {
         Visible = module is not null;
         BuyButton.Disabled = !canBuy;
         TooltipText = module switch
         {
+            { Effect: not null } => effectHint,
             { Animal: not null } => DruidTotems.Tooltip(module, stats),
             { IsWeapon: true } => stats.WeaponTooltip(module),
             { Passive: { Growth: > 0 } growth } => growth.GrowthDescription,

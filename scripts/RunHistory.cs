@@ -17,7 +17,10 @@ internal sealed class HistoryWave
     public int MaxHealth { get; set; }
     public int BaseOre { get; set; }
     public int DeviceOre { get; set; }
-    public int OreEarned => BaseOre + DeviceOre;
+    public int BountyOre { get; set; }
+    public int[]? Dice { get; set; }
+    public int[]? ResearchDice { get; set; }
+    public int OreEarned => BaseOre + DeviceOre + BountyOre + (Dice?.Sum() ?? 0);
     public int ResearchEarned { get; set; }
     public int ExperienceEarned { get; set; }
     public int Kills { get; set; }

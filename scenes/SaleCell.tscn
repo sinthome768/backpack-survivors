@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ExpansionCell.tscn" id="cell"]
+
+[sub_resource type="StyleBoxFlat" id="Sale"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.23, 0.12, 0.105, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.28, 0.21, 1)
+
+[sub_resource type="StyleBoxFlat" id="Highlight"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.98, 0.52, 0.36, 1)
+
+[node name="SaleCell" instance=ExtResource("cell")]
+theme_override_styles/normal = SubResource("Sale")
+theme_override_styles/hover = SubResource("Highlight")
+theme_override_styles/pressed = SubResource("Highlight")
+theme_override_styles/focus = SubResource("Highlight")
+theme_override_colors/font_color = Color(1, 0.68, 0.55, 1)
+text = "-"

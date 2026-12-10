@@ -1,0 +1,20 @@
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+
+PASS nine synergies, deterministic rolls, overlap, execution payouts and inheritance limits
+PASS 1024 flight combinations and layer priorities
+GAMBLER EFFECT TRIAL PASSED (10 effects, four luck values, loadout links, D6 reload and battle)
+Godot Engine v4.6.1.stable.mono.official.14d19694e - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 596.86 - Compatibility - Using Device: NVIDIA - NVIDIA RTX 3000 Ada Generation Laptop GPU
+
+Using trial flight layers and particle scenes
+quick_reload : 2 particle emitters | loop=False
+impact : 2 particle emitters | loop=False
+ghost_flame : 5 particle emitters | loop=True
+execution : 2 particle emitters | loop=False
+piercing : 2 particle emitters | loop=False
+mark : 1 particle emitters | loop=True
+gather : 4 particle emitters | loop=False
+shield : 2 particle emitters | loop=False
+interrupt : 2 particle emitters | loop=False
+bounty : 2 particle emitters | loop=False
+PASS | 9 flight effects, 1 weapon effect, 10 feedback scenes | 16 completed, 2 persistent | Windows

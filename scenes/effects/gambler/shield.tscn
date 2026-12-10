@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/shield.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.5216, 0.6824, 0.6235, 1, 0.3529, 0.502, 0.4784, 1)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Shield" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.5216, 0.6824, 0.6235, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Guard0" type="CPUParticles2D" parent="."]
+position = Vector2(-21, 15)
+amount = 6
+lifetime = 0.39
+texture = ExtResource("1_grain")
+one_shot = true
+explosiveness = 0.7
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(2, 4)
+direction = Vector2(0, -1)
+spread = 6
+gravity = Vector2(0, 0)
+initial_velocity_min = 62
+initial_velocity_max = 94
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")
+
+[node name="Guard1" type="CPUParticles2D" parent="."]
+position = Vector2(21, 15)
+amount = 6
+lifetime = 0.39
+texture = ExtResource("1_grain")
+one_shot = true
+explosiveness = 0.7
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(2, 4)
+direction = Vector2(0, -1)
+spread = 6
+gravity = Vector2(0, 0)
+initial_velocity_min = 62
+initial_velocity_max = 94
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

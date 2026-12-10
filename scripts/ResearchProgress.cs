@@ -11,7 +11,8 @@ internal enum Tech
     TrailSense, FangTraining, ThickHide, KeenEyes, PackBond, Menagerie, Renewal, QuickCall, RazorClaws, FinishingInstinct,
     TotemResonance, WolfVanguard, SoulGathering, UpgradedStock,
     EvolutionPath, SwarmPath, BeastCrest, GuardianCharm, BeastCrown, PackWhistle, SplitNest, BurstSeed, SturdyOffspring, WideBurst,
-    Drill, FirstStrike, Backfill, SwiftDeploy, SharpToothCub, BlastLag
+    Drill, FirstStrike, Backfill, SwiftDeploy, SharpToothCub, BlastLag,
+    Clover, Evergreen, HuntersTag, LastChance, FortunesFavor
 }
 
 internal sealed record Study(string Name, string Description, int Tier, int Cost,
@@ -118,7 +119,7 @@ internal sealed class ResearchProgress
     {
         return Catalog.TryGetValue(tech, out var node) && !Has(tech) && Points >= node.Cost &&
             (node.Headquarters ? Tier == node.Tier - 1 : Tier >= node.Tier) &&
-            (node.Prerequisite is not Tech prerequisite || Has(prerequisite)) &&
+            MeetsPrerequisite(tech) &&
             ExcludedBy(tech) == null;
     }
 
@@ -132,9 +133,38 @@ internal sealed class ResearchProgress
         return true;
     }
 
-    public void Reset(bool druid = false)
+    public static readonly Dictionary<Tech, Study> GamblerTree = new()
     {
-        Catalog = druid ? DruidTree : Tree;
+        [Tech.Clover] = new("Four-leaf clover", "Unlock Four-leaf Clover, Impact Shot and Piercing. Each equipped clover adds 1 Luck.", 1, 3),
+        [Tech.Evergreen] = new("Evergreen chip", "Unlock Evergreen Chip, Gather Shot and Ghost Flame. Each chip grants 1 permanent Luck per clear.", 1, 5, Prerequisite: Tech.Clover),
+        [Tech.HuntersTag] = new("Hunter's tag", "Unlock Hunter's Tag, Execution Pin and Bounty Tag. Each tag has a 2% chance per kill to grant 1 permanent Luck.", 1, 5, Prerequisite: Tech.Clover),
+        [Tech.LastChance] = new("Last chance", "At 0 HP roll D20. Roll at or below Luck to revive at half HP and halve Luck, losing equipped clovers first. 1 fully heals for free. 20 ends the run. Unlock Shield Chip and Offbeat.", 1, 8),
+        [Tech.FortunesFavor] = new("Fortune's favor", "Each failed weapon effect has a 25% chance to roll again once. Unlock Weak Spot and Quick Reload.", 1, 12, Prerequisite: Tech.LastChance)
+    };
+
+    public bool MeetsPrerequisite(Tech tech) => tech == Tech.LastChance
+        ? Has(Tech.Evergreen) || Has(Tech.HuntersTag)
+        : Catalog[tech].Prerequisite is not Tech prerequisite || Has(prerequisite);
+
+    public DiceTrack OreDice { get; } = new(5, 6, 8, 20, 3, 9);
+    public DiceTrack ResearchDice { get; } = new(2, 4, 6, 8, 5, 9);
+
+    public bool CanUpgrade(DiceTrack track) => Catalog == GamblerTree &&
+        (track == OreDice || track == ResearchDice) && !track.Maxed && Points >= track.Cost;
+
+    public bool TryUpgrade(DiceTrack track)
+    {
+        if (!CanUpgrade(track)) return false;
+        Points -= track.Cost;
+        track.Upgrade();
+        return true;
+    }
+
+    public void Reset(bool druid = false, bool gambler = false)
+    {
+        Catalog = gambler ? GamblerTree : druid ? DruidTree : Tree;
+        OreDice.Reset();
+        ResearchDice.Reset();
         Points = 0;
         Tier = 1;
         _owned.Clear();

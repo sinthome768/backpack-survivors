@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" shape-rendering="crispEdges">
+  <title>装备格与仓库空格</title>
+  <path fill="#383632" d="M0 0H40V1H1V40H0Z"/>
+  <path fill="#514D46" d="M1 1H39V2H2V39H1Z"/>
+  <path fill="#655F54" d="M39 1H40V40H1V39H39Z"/>
+  <path fill="#45413B" d="M2 2H6V4H4V6H2Z M35 2H39V6H37V4H35Z"/>
+  <path fill="#59544A" d="M2 35H4V37H6V39H2Z M37 35H39V39H35V37H37Z"/>
+  <path fill="#766F61" d="M1 37H3V39H1Z M37 37H39V39H37Z"/>
+</svg>

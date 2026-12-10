@@ -5,6 +5,7 @@ public partial class ModuleCorners : Control
     [Export] public Texture2D Leaf { get; set; } = null!;
     [Export] public Texture2D Twig { get; set; } = null!;
     [Export] public Texture2D Plate { get; set; } = null!;
+    [Export] public Texture2D Diamond { get; set; } = null!;
     [Export] public int Radius { get; set; } = 4;
 
     private TextureRect _topLeft = null!, _topRight = null!, _bottomLeft = null!, _bottomRight = null!;
@@ -20,8 +21,8 @@ public partial class ModuleCorners : Control
     internal void Apply(ModuleRole role, StyleBoxFlat panel)
     {
         Visible = role != ModuleRole.Shared;
-        var main = role == ModuleRole.Druid ? Leaf : Plate;
-        var other = role == ModuleRole.Druid ? Twig : Plate;
+        var main = role switch { ModuleRole.Druid => Leaf, ModuleRole.Gambler => Diamond, _ => Plate };
+        var other = role == ModuleRole.Druid ? Twig : main;
         SetCorner(_topLeft, Corner.TopLeft, main, panel.BorderWidthTop, panel.BorderWidthLeft);
         SetCorner(_topRight, Corner.TopRight, other, panel.BorderWidthTop, panel.BorderWidthRight);
         SetCorner(_bottomLeft, Corner.BottomLeft, other, panel.BorderWidthBottom, panel.BorderWidthLeft);

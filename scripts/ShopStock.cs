@@ -40,6 +40,7 @@ internal sealed class ShopStock
     };
 
     internal bool Druid { get; set; }
+    internal bool Gambler { get; set; }
     private bool Available(Module m) => m.Role == ModuleRole.Shared ||
         m.Role == (Druid ? ModuleRole.Druid : ModuleRole.Engineer);
 
@@ -53,10 +54,18 @@ internal sealed class ShopStock
 
     public void Refresh(ResearchProgress research, int wavesCleared)
     {
-        int equipmentTier = Druid ? 4 : research.Tier;
+        int equipmentTier = Druid || Gambler ? 4 : research.Tier;
         var pool = Module.Catalog.Concat(Module.Expansion.Where(m => (int)m.Tier < equipmentTier))
             .Concat(ResearchProgress.Equipment.Take(research.Tier switch { 1 => 0, 2 => 1, _ => 3 }))
             .Where(Available).ToList();
+        if (Gambler)
+        {
+            pool.RemoveAll(m => m.Income > 0 || m.Science > 0);
+            pool.Add(ResearchProgress.Equipment.Single(m => m.DeviceScene == "HeavyMortar"));
+            pool.Add(GamblerKit.Cards);
+            pool.Add(GamblerKit.Revolver);
+            pool.AddRange(GamblerKit.Modules.Where(m => m.RequiredStudy is Tech tech && research.Has(tech)));
+        }
         if (Druid)
         {
             pool.AddRange(DruidTotems.Modules);
@@ -71,7 +80,9 @@ internal sealed class ShopStock
         int total = groups.Sum(g => Weight(g.Key));
         var starters = Array.Empty<Module>();
         if (_firstShop)
-            starters = Druid
+            starters = Gambler
+                ? Module.Catalog.Where(m => m.Income == 0 && m.Science == 0).Append(GamblerKit.Cards).Append(GamblerKit.Revolver).ToArray()
+                : Druid
                 ? new[] { DruidTotems.Modules[0], DruidTotems.SoulCollector, Module.Catalog.Single(m => m.DeviceScene == "Refinery") }
                 : Module.Catalog.ToArray();
         RandomSource.Shuffle(starters);

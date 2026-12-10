@@ -65,6 +65,16 @@ public partial class BattleFormation : Node2D
         }
     }
 
+    internal void RemoveDevice(PlacedModule item, Node2D device)
+    {
+        if (_highlighted == device) Highlight(null);
+        foreach (var cell in item.Cells)
+            _occupied.Remove(new Rect2((Vector2)cell * CellSize, CellSize));
+        _deviceBodies.RemoveAll(body => body.GetParent() == device);
+        _devices.RemoveChild(device);
+        device.QueueFree();
+    }
+
     internal void ConnectDevices(Node2D booster, Node2D weapon)
     {
         var cable = CableScene.Instantiate<BoostCable>();

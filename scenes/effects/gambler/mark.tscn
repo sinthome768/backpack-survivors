@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/mark.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.7569, 0.4627, 0.4627, 1, 0.5608, 0.298, 0.3569, 1)
+
+[sub_resource type="AtlasTexture" id="Tip"]
+atlas = ExtResource("1_grain")
+region = Rect2(1, 1, 3, 2)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": SubResource("Tip")}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Mark" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.7569, 0.4627, 0.4627, 1)
+position = Vector2(0, -26)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+position = Vector2(0, -33)
+amount = 3
+lifetime = 0.53
+preprocess = 0.53
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(5, 2)
+direction = Vector2(0, 1)
+spread = 7
+gravity = Vector2(0, 0)
+initial_velocity_min = 6
+initial_velocity_max = 13
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

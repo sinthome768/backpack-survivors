@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/attributes/luck.svg" id="clover"]
+
+[node name="Luck" type="HBoxContainer"]
+visible = false
+mouse_filter = 1
+tooltip_text = "Luck\nGain 1 Luck every two levels."
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("clover")
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.46, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1

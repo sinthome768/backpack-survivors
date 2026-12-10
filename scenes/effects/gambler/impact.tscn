@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/impact.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.749, 0.5647, 0.4078, 1, 0.5294, 0.3686, 0.2863, 1)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null}],
+"loop": false,
+"name": &"default",
+"speed": 25.0
+}]
+
+[node name="Impact" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.749, 0.5647, 0.4078, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Kick" type="CPUParticles2D" parent="."]
+amount = 6
+lifetime = 0.19
+texture = ExtResource("1_grain")
+one_shot = true
+explosiveness = 1
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(1, 4)
+direction = Vector2(1, 0)
+spread = 39
+gravity = Vector2(0, 0)
+initial_velocity_min = 110
+initial_velocity_max = 185
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")
+
+[node name="Chips" type="CPUParticles2D" parent="."]
+position = Vector2(2, 0)
+amount = 4
+lifetime = 0.22
+one_shot = true
+explosiveness = 1
+local_coords = true
+fixed_fps = 40
+direction = Vector2(1, 0)
+spread = 69
+gravity = Vector2(0, 0)
+initial_velocity_min = 65
+initial_velocity_max = 135
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

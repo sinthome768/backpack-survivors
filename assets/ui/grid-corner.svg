@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges">
+  <title>格网外沿护角</title>
+  <path fill="#312E2B" d="M0 0H10V4H7V7H4V10H0Z"/>
+  <path fill="#928777" d="M0 0H10V2H6V4H4V6H2V10H0Z"/>
+  <path fill="#686156" d="M2 2H8V3H6V6H3V8H2Z"/>
+  <path fill="#C5B79E" d="M2 2H4V4H2Z"/>
+</svg>

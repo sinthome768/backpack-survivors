@@ -14,12 +14,15 @@ public partial class ModuleTrial : Node
             game.VerifyModules();
             GD.Print("MODULE TRIAL PASSED");
             var tree = GetTree();
+            await game.StopMusicForExit();
+            foreach (var player in game.FindChildren("*", "AudioStreamPlayer").OfType<AudioStreamPlayer>())
+                player.Stop();
             game.QueueFree();
             await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
             GC.Collect();
             GC.WaitForPendingFinalizers();
             // Allow the dummy audio driver to release the final firing sounds.
-            await ToSignal(tree.CreateTimer(0.4), SceneTreeTimer.SignalName.Timeout);
+            await System.Threading.Tasks.Task.Delay(250);
             tree.Quit();
         }
         catch (Exception error)
@@ -628,9 +631,10 @@ public partial class Main
             {
                 var style = (StyleBoxFlat)slot.GetThemeStylebox("panel");
                 check(style.BgColor.IsEqualApprox(fill) && style.BorderColor.IsEqualApprox(border) &&
-                    HasOutline(style, item.Shape, slot.Cell, 2), $"Slot footprint: {module.Name}, cell {slot.Cell}");
+                    !slot.GetNode<Control>("Content/EmptyFrame").Visible &&
+                    HasOutline(style, item.Shape, slot.Cell, 3), $"Slot footprint: {module.Name}, cell {slot.Cell}");
                 slot.ShowEquipmentHover(true);
-                check(style.BorderColor.IsEqualApprox(border) && HasOutline(style, item.Shape, slot.Cell, 3),
+                check(style.BorderColor.IsEqualApprox(border) && HasOutline(style, item.Shape, slot.Cell, 4),
                     $"Hovered footprint: {module.Name}, cell {slot.Cell}");
                 if (module.DeviceScene == "HeavyMortar")
                 {
@@ -661,6 +665,7 @@ public partial class Main
         {
             slot.ShowModule(null, "", "");
             check(((StyleBoxFlat)slot.GetThemeStylebox("panel")).BgColor == emptyFill, "Empty slot fill changed");
+            check(slot.GetNode<Control>("Content/EmptyFrame").Visible, "Missing empty slot frame");
         }
         card.ShowOffer(null, false, _baseStats);
     }

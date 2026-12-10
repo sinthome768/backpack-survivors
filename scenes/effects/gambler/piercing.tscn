@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/piercing.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.5137, 0.7098, 0.6784, 1, 0.3412, 0.4902, 0.4745, 1)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null}],
+"loop": false,
+"name": &"default",
+"speed": 25.0
+}]
+
+[node name="Piercing" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.5137, 0.7098, 0.6784, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Through" type="CPUParticles2D" parent="."]
+position = Vector2(-10, 0)
+amount = 5
+lifetime = 0.21
+texture = ExtResource("1_grain")
+one_shot = true
+explosiveness = 0.65
+local_coords = true
+fixed_fps = 40
+direction = Vector2(1, 0)
+spread = 2
+gravity = Vector2(0, 0)
+initial_velocity_min = 180
+initial_velocity_max = 335
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")
+
+[node name="Fleck" type="CPUParticles2D" parent="."]
+amount = 4
+lifetime = 0.18
+one_shot = true
+explosiveness = 1
+local_coords = true
+fixed_fps = 40
+direction = Vector2(1, 0)
+spread = 21
+gravity = Vector2(0, 0)
+initial_velocity_min = 95
+initial_velocity_max = 165
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

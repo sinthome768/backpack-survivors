@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/quick_reload.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.7647, 0.6471, 0.451, 1, 0.5451, 0.4314, 0.3059, 1)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="QuickReload" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.7647, 0.6471, 0.451, 1)
+position = Vector2(-15, -9)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Feed" type="CPUParticles2D" parent="."]
+position = Vector2(-20, -9)
+amount = 4
+lifetime = 0.26
+texture = ExtResource("1_grain")
+one_shot = true
+explosiveness = 0.38
+local_coords = true
+fixed_fps = 40
+direction = Vector2(1, 0)
+spread = 3
+gravity = Vector2(0, 0)
+initial_velocity_min = 85
+initial_velocity_max = 113
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")
+
+[node name="Tick" type="CPUParticles2D" parent="."]
+position = Vector2(-15, -14)
+amount = 3
+lifetime = 0.21
+one_shot = true
+explosiveness = 0.54
+local_coords = true
+fixed_fps = 40
+direction = Vector2(1, 0)
+spread = 1
+gravity = Vector2(0, 0)
+initial_velocity_min = 72
+initial_velocity_max = 90
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

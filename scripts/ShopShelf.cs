@@ -21,14 +21,14 @@ public partial class ShopShelf : Control
     }
 
     internal void ShowStock(ShopStock stock, int first, Func<Module, bool> canBuy, Func<Module, Module> effectiveDevice,
-        RunDifficulty difficulty, BaseCombatStats stats, bool showLocks, bool canShop)
+        RunDifficulty difficulty, BaseCombatStats stats, bool showLocks, bool canShop, Func<GamblerEffect, string> effectHint)
     {
         for (int i = 0; i < _cards.Length; i++)
         {
             var module = stock[first + i]?.Module;
             _cards[i].ShowLock(showLocks, stock.Locked(first + i), canShop);
             _cards[i].ShowOffer(module is null ? null : effectiveDevice(module), module is not null && canBuy(module), stats,
-                module is null ? 0 : difficulty.ShelfPrice(module));
+                module is null ? 0 : difficulty.ShelfPrice(module), module?.Effect is { } effect ? effectHint(effect) : "");
         }
     }
 }

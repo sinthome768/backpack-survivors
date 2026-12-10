@@ -9,6 +9,38 @@
 
 [ext_resource type="PackedScene" path="res://scenes/FloatingModule.tscn" id="floating"]
 [ext_resource type="PackedScene" path="res://scenes/EquippedGrid.tscn" id="grid"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/buy-cell.svg" id="buy_cell"]
+[ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/sell-cell.svg" id="sell_cell"]
+
+[sub_resource type="StyleBoxFlat" id="CellNormal"]
+content_margin_top = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.104, 0.101, 0.107, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43, 0.4, 0.35, 1)
+
+[sub_resource type="StyleBoxFlat" id="CellActive"]
+content_margin_top = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.22, 0.15, 0.079, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.72, 0.29, 1)
+
+[sub_resource type="StyleBoxFlat" id="CellDisabled"]
+content_margin_top = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.075, 0.074, 0.079, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.21, 0.2, 1)
 
 [sub_resource type="StyleBoxFlat" id="Surface"]
 bg_color = Color(0.072, 0.071, 0.076, 1)
@@ -92,6 +124,46 @@ theme_override_font_sizes/font_size = 16
 text = "Equipped"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BuyCell" type="Button" parent="Loadout"]
+offset_left = 429.0
+offset_top = 224.0
+offset_right = 585.0
+offset_bottom = 360.0
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 24
+theme_override_constants/icon_max_width = 48
+theme_override_styles/normal = SubResource("CellNormal")
+theme_override_styles/hover = SubResource("CellActive")
+theme_override_styles/pressed = SubResource("CellActive")
+theme_override_styles/disabled = SubResource("CellDisabled")
+theme_override_colors/icon_disabled_color = Color(0.48, 0.46, 0.43, 1)
+toggle_mode = true
+icon = ExtResource("buy_cell")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("feedback_button")
+
+[node name="SellCell" type="Button" parent="Loadout"]
+offset_left = 429.0
+offset_top = 380.0
+offset_right = 585.0
+offset_bottom = 516.0
+theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 24
+theme_override_constants/icon_max_width = 48
+theme_override_styles/normal = SubResource("CellNormal")
+theme_override_styles/hover = SubResource("CellActive")
+theme_override_styles/pressed = SubResource("CellActive")
+theme_override_styles/disabled = SubResource("CellDisabled")
+theme_override_colors/icon_disabled_color = Color(0.48, 0.46, 0.43, 1)
+toggle_mode = true
+icon = ExtResource("sell_cell")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("feedback_button")
 
 [node name="Backpack" parent="Loadout" instance=ExtResource("grid")]
 offset_left = 102.0

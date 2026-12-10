@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/bounty.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.8078, 0.6902, 0.4118, 1, 0.5765, 0.4706, 0.2784, 1)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null},
+{"duration": 1.0, "texture": null}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Bounty" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.8078, 0.6902, 0.4118, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Ore" type="CPUParticles2D" parent="."]
+amount = 1
+lifetime = 0.45
+texture = ExtResource("1_grain")
+one_shot = true
+explosiveness = 1
+local_coords = true
+fixed_fps = 40
+direction = Vector2(0, -1)
+spread = 0
+gravity = Vector2(0, 370)
+initial_velocity_min = 125
+initial_velocity_max = 125
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")
+
+[node name="Grit" type="CPUParticles2D" parent="."]
+amount = 5
+lifetime = 0.38
+one_shot = true
+explosiveness = 1
+local_coords = true
+fixed_fps = 40
+direction = Vector2(0, -1)
+spread = 29
+gravity = Vector2(0, 292)
+initial_velocity_min = 70
+initial_velocity_max = 116
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

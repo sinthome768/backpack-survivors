@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback"]
 [ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
 [ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/weathered_temple.png" id="frame"]
+[ext_resource type="PackedScene" path="res://scenes/SettingsSwitch.tscn" id="switch"]
 
 [sub_resource type="StyleBoxFlat" id="Surface"]
 bg_color = Color(0.071, 0.070, 0.076, 1)
@@ -46,25 +47,25 @@ color = Color(0.041, 0.044, 0.052, 1)
 
 [node name="Surface" type="Panel" parent="."]
 offset_left = 354.0
-offset_top = 190.0
+offset_top = 172.0
 offset_right = 926.0
-offset_bottom = 530.0
+offset_bottom = 548.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Surface")
 
 [node name="Border" type="Panel" parent="."]
 offset_left = 346.0
-offset_top = 182.0
+offset_top = 164.0
 offset_right = 934.0
-offset_bottom = 538.0
+offset_bottom = 556.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Border")
 
 [node name="Title" type="Label" parent="."]
 offset_left = 412.0
-offset_top = 212.0
+offset_top = 198.0
 offset_right = 868.0
-offset_bottom = 262.0
+offset_bottom = 248.0
 theme_override_font_sizes/font_size = 38
 text = "Video Settings"
 horizontal_alignment = 1
@@ -72,9 +73,9 @@ vertical_alignment = 1
 
 [node name="ResolutionLabel" type="Label" parent="."]
 offset_left = 412.0
-offset_top = 280.0
+offset_top = 260.0
 offset_right = 868.0
-offset_bottom = 316.0
+offset_bottom = 296.0
 theme_override_font_sizes/font_size = 22
 text = "Window Resolution"
 horizontal_alignment = 1
@@ -82,9 +83,9 @@ vertical_alignment = 1
 
 [node name="Resolution1280" type="Button" parent="."]
 offset_left = 412.0
-offset_top = 325.0
+offset_top = 305.0
 offset_right = 548.0
-offset_bottom = 369.0
+offset_bottom = 349.0
 mouse_default_cursor_shape = 2
 auto_translate_mode = 2
 theme_type_variation = &"RetroCompact"
@@ -98,9 +99,9 @@ script = ExtResource("feedback")
 
 [node name="Resolution1600" type="Button" parent="."]
 offset_left = 572.0
-offset_top = 325.0
+offset_top = 305.0
 offset_right = 708.0
-offset_bottom = 369.0
+offset_bottom = 349.0
 mouse_default_cursor_shape = 2
 auto_translate_mode = 2
 theme_type_variation = &"RetroCompact"
@@ -114,9 +115,9 @@ script = ExtResource("feedback")
 
 [node name="Resolution1920" type="Button" parent="."]
 offset_left = 732.0
-offset_top = 325.0
+offset_top = 305.0
 offset_right = 868.0
-offset_bottom = 369.0
+offset_bottom = 349.0
 mouse_default_cursor_shape = 2
 auto_translate_mode = 2
 theme_type_variation = &"RetroCompact"
@@ -129,20 +130,36 @@ button_pressed = true
 text = "1920×1080"
 script = ExtResource("feedback")
 
+[node name="CrtLabel" type="Label" parent="."]
+offset_left = 412.0
+offset_top = 378.0
+offset_right = 790.0
+offset_bottom = 416.0
+theme_override_font_sizes/font_size = 22
+text = "CRT Filter"
+vertical_alignment = 1
+
+[node name="Crt" parent="." instance=ExtResource("switch")]
+accessibility_name = "CRT Filter"
+offset_left = 804.0
+offset_top = 378.0
+offset_right = 868.0
+offset_bottom = 416.0
+
 [node name="Back" type="Button" parent="."]
 offset_left = 478.0
-offset_top = 434.0
+offset_top = 454.0
 offset_right = 630.0
-offset_bottom = 474.0
+offset_bottom = 494.0
 theme_type_variation = &"RetroCompact"
 text = "Back"
 script = ExtResource("feedback")
 
 [node name="Apply" type="Button" parent="."]
 offset_left = 650.0
-offset_top = 434.0
+offset_top = 454.0
 offset_right = 802.0
-offset_bottom = 474.0
+offset_bottom = 494.0
 theme_type_variation = &"RetroPrimary"
 text = "Apply"
 script = ExtResource("feedback")

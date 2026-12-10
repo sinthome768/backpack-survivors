@@ -65,7 +65,7 @@ public partial class Enemy : Node2D
         GrantsRewards = grantsRewards;
         IsArmored = stats.Armored;
         Position = position;
-        _health = stats.Health;
+        _health = _maximumHealth = stats.Health;
         _speed = stats.Speed;
         _impact = stats.ContactDamage;
         _contactOffset = stats.ContactOffset;
@@ -161,8 +161,10 @@ public partial class Enemy : Node2D
     }
 
     private AnimalGuard? _prey;
+    private int _maximumHealth;
     internal AnimalGuard? TargetGuard => _prey;
     internal int CurrentHealth => Special?.Health ?? _health;
+    internal int MaximumHealth => Special?.MaxHealth ?? _maximumHealth;
     internal bool AttackingBuilding => Special != null ? Special.State == SpecialEnemyState.MeleeWindup && _prey == null
         : _body.Animation == "attack" && _prey == null;
     internal bool CastingSupport => IsSupport && (_body.Animation == "buff" || _body.Animation == "summon");
@@ -172,6 +174,15 @@ public partial class Enemy : Node2D
         if (!CastingSupport || _releaseAbility == null) return;
         _releaseAbility = null;
         _body.Play("walk");
+    }
+
+    internal bool TryInterruptGamblerCast()
+    {
+        if (!IsAlive || !CastingSupport || _releaseAbility == null) return false;
+        InterruptSupport();
+        _abilityCooldown = AbilityInterval;
+        if (Kind == EnemyKind.Summoner) _summonsRemaining++;
+        return true;
     }
 
     internal void ChoosePrey(AnimalGuard? animal, Func<Vector2, Vector2> building)
@@ -392,7 +403,18 @@ public partial class Enemy : Node2D
             return;
         }
         if (!IsAlive) return;
-        int loss = BaseCombatStats.HealthLoss(damage * IncomingMultiplier);
+        ApplyNormalHit(BaseCombatStats.HealthLoss(damage * IncomingMultiplier), direction, knockback);
+    }
+
+    internal void GamblerExecute(Vector2 direction)
+    {
+        if (Special == null && IsAlive) ApplyNormalHit(_health, direction, default);
+    }
+
+    internal void QueueGamblerDisplacement(Vector2 offset) => _pendingKnockback += offset;
+
+    private void ApplyNormalHit(int loss, Vector2 direction, Knockback knockback)
+    {
         _health -= loss;
         if (loss > 0) Damaged?.Invoke(this, loss);
         if (!IsAlive)

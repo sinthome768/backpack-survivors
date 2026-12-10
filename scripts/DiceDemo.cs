@@ -1,4 +1,5 @@
 using Godot;
+using System.Linq;
 using System.Collections.Generic;
 using System.Globalization;
 
@@ -12,7 +13,8 @@ public partial class DiceDemo : Control
     [
         [new(-1.5f, 0.18f), new(1.5f, -0.18f)],
         [new(-1.64f, 0.8f), new(0, -1.54f), new(1.64f, 0.8f)],
-        [new(-2.03f, -1.25f), new(-1.63f, 1.55f), new(1.75f, -1.70f), new(2.12f, 1.63f)]
+        [new(-2.03f, -1.25f), new(-1.63f, 1.55f), new(1.75f, -1.70f), new(2.12f, 1.63f)],
+        [new(-3.1f, -1.3f), new(-1.55f, 1.3f), new(0, -1.3f), new(1.55f, 1.3f), new(3.1f, -1.3f)]
     ];
     private const string Pending = "—";
     private const float EntranceTime = 0.64f;
@@ -25,7 +27,7 @@ public partial class DiceDemo : Control
 
     private sealed record DieRoll(int Slot, RigidBody3D Body, ConvexPolygonShape3D Hull, Vector3[] Corners, Vector3[] Faces)
     {
-        public int SideCount => Sides[Slot];
+        public int SideCount => Faces.Length;
         public Vector3 RestDirection => SideCount == 4 ? Vector3.Down : Vector3.Up;
     }
 
@@ -37,6 +39,9 @@ public partial class DiceDemo : Control
     private Button _replay = null!;
     private Label[] _values = [];
     private Tween? _motion;
+    [Export] public bool Campaign { get; set; }
+    internal int[] PayoutFaces { get; private set; } = [];
+    private int[] _campaignSides = [];
     private int _mode = 4;
     private int _nextSlot;
     private float _wait;
@@ -48,6 +53,12 @@ public partial class DiceDemo : Control
         _tray = GetNode<Node3D>("Stage/World/Tray");
         _dice = GetNode<Node3D>("Stage/World/Dice");
         _camera = GetNode<Camera3D>("Stage/World/Camera");
+        if (Campaign)
+        {
+            GetNode<Control>("Readout").Hide();
+            SetPhysicsProcess(false);
+            return;
+        }
         var actions = GetNode<Control>("Readout/Actions");
         _replay = actions.GetNode<Button>("Replay");
         for (int mode = 1; mode <= Sides.Length; mode++)
@@ -71,7 +82,14 @@ public partial class DiceDemo : Control
         StartRoll();
     }
 
-    private int RollCount => _mode == 1 ? Sides.Length : _mode;
+    private int RollCount => !Campaign && _mode == 1 ? Sides.Length : _mode;
+
+    internal void RollCampaign(int[] sides)
+    {
+        _campaignSides = (int[])sides.Clone();
+        _mode = sides.Length;
+        StartRoll();
+    }
 
     private void StartRoll()
     {
@@ -90,7 +108,8 @@ public partial class DiceDemo : Control
         _nextSlot = 0;
         _batch.Clear();
         _wait = EntranceTime + 0.14f;
-        _replay.Disabled = true;
+        if (Campaign) PayoutFaces = [];
+        else _replay.Disabled = true;
         _tray.Position = TrayOffscreen;
         _motion = CreateTween().SetProcessMode(Tween.TweenProcessMode.Physics);
         _motion.TweenProperty(_tray, "position", Vector3.Zero, EntranceTime)
@@ -154,9 +173,20 @@ public partial class DiceDemo : Control
 
     private DieRoll DropDie(int slot, bool grouped)
     {
-        int sides = Sides[slot];
-        var die = _diceScenes[slot].Instantiate<RigidBody3D>();
-        Vector2 start = grouped ? GroupStarts[_mode - 2][slot] : new Vector2(-3.62f + slot * 2.41f, -0.24f);
+        int kind = Campaign ? System.Array.IndexOf(Sides, _campaignSides[slot]) : slot;
+        int sides = Sides[kind];
+        var die = _diceScenes[kind].Instantiate<RigidBody3D>();
+        // Keep five large dice inside the same tray. The shared demo hull stays unchanged.
+        if (Campaign && _mode == 5 && sides is 8 or 20)
+        {
+            float scale = sides == 20 ? 0.74f : 0.86f;
+            die.GetNode<MeshInstance3D>("Model").Scale *= scale;
+            var collision = die.GetNode<CollisionShape3D>("Hull");
+            var points = ((ConvexPolygonShape3D)collision.Shape).Points;
+            collision.Shape = new ConvexPolygonShape3D { Points = points.Select(p => p * scale).ToArray() };
+        }
+        Vector2 start = RollCount == 1 ? Vector2.Zero : grouped ? GroupStarts[_mode - 2][slot] :
+            new Vector2(Mathf.Lerp(-3.62f, 3.62f, slot / (RollCount - 1f)), -0.24f);
         Vector2 drift = new(_random.RandfRange(-0.18f, 0.18f), _random.RandfRange(-0.18f, 0.18f));
         // Converging paths meet above the middle of the tray without overlapping at spawn.
         Vector2 velocity = grouped ? -start * 1.18f + drift : drift;
@@ -321,6 +351,8 @@ public partial class DiceDemo : Control
 
     private void RecordBatch()
     {
+        // The sum reads left to right even when dice cross during their fall.
+        if (Campaign) _batch.Sort((a, b) => a.Body.Position.X.CompareTo(b.Body.Position.X));
         var results = new (int Sides, int Value)[_batch.Count];
         for (int i = 0; i < _batch.Count; i++)
         {
@@ -328,7 +360,7 @@ public partial class DiceDemo : Control
             // In the orthographic view, the D4 is read from its most visible marked face.
             Vector3 direction = roll.SideCount == 4 ? _camera.GlobalBasis.Z : Vector3.Up;
             int value = ClosestFace(roll, direction).Value;
-            _values[roll.Slot].Text = value.ToString(CultureInfo.InvariantCulture);
+            if (!Campaign) _values[roll.Slot].Text = value.ToString(CultureInfo.InvariantCulture);
             results[i] = (roll.SideCount, value);
         }
         _batch.Clear();
@@ -336,7 +368,8 @@ public partial class DiceDemo : Control
 
         bool finished = _nextSlot == RollCount;
         SetPhysicsProcess(!finished);
-        _replay.Disabled = !finished;
+        if (Campaign) PayoutFaces = results.Select(result => result.Value).ToArray();
+        else _replay.Disabled = !finished;
         foreach (var (sides, value) in results)
             EmitSignal(SignalName.DieSettled, sides, value);
         if (finished)

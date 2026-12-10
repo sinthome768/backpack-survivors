@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/ghost_flame.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.4706, 0.6627, 0.7922, 1, 0.2784, 0.4196, 0.5804, 1)
+
+[node name="GhostFlame" type="Node2D"]
+texture_filter = 1
+show_behind_parent = true
+
+[node name="Upper" type="CPUParticles2D" parent="."]
+position = Vector2(4, -4)
+amount = 10
+lifetime = 0.17
+texture = ExtResource("1_grain")
+preprocess = 0.17
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(1, 0.6)
+direction = Vector2(-1, -0.1)
+spread = 9
+gravity = Vector2(0, 0)
+initial_velocity_min = 70
+initial_velocity_max = 121
+scale_amount_min = 1.8
+scale_amount_max = 1.8
+color_ramp = SubResource("Dust")
+
+[node name="Lower" type="CPUParticles2D" parent="."]
+position = Vector2(4, 4)
+amount = 9
+lifetime = 0.16
+texture = ExtResource("1_grain")
+preprocess = 0.16
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(1, 0.6)
+direction = Vector2(-1, 0.08)
+spread = 10
+gravity = Vector2(0, 0)
+initial_velocity_min = 67
+initial_velocity_max = 115
+scale_amount_min = 1.8
+scale_amount_max = 1.8
+color_ramp = SubResource("Dust")
+
+[node name="Crown" type="CPUParticles2D" parent="."]
+position = Vector2(7, 0)
+amount = 8
+lifetime = 0.14
+preprocess = 0.14
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(0.5, 3)
+direction = Vector2(-1, 0)
+spread = 21
+gravity = Vector2(0, 0)
+initial_velocity_min = 19
+initial_velocity_max = 41
+scale_amount_min = 3
+scale_amount_max = 3
+color_ramp = SubResource("Dust")
+
+[node name="Tongue" type="CPUParticles2D" parent="."]
+position = Vector2(-3, 0)
+amount = 7
+lifetime = 0.16
+preprocess = 0.16
+randomness = 0.35
+local_coords = true
+fixed_fps = 40
+direction = Vector2(-1, -0.08)
+spread = 10
+gravity = Vector2(0, 0)
+initial_velocity_min = 66
+initial_velocity_max = 109
+scale_amount_min = 3
+scale_amount_max = 4
+color_ramp = SubResource("Dust")
+
+[node name="Cinders" type="CPUParticles2D" parent="."]
+position = Vector2(-4, 0)
+amount = 3
+lifetime = 0.21
+preprocess = 0.21
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(1, 3)
+direction = Vector2(-1, 0)
+spread = 17
+gravity = Vector2(0, 0)
+initial_velocity_min = 65
+initial_velocity_max = 123
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")

@@ -3,6 +3,8 @@
 [ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
 [ext_resource type="Script" path="res://scripts/ModuleSlot.cs" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ModuleCorners.tscn" id="corners"]
+[ext_resource type="Texture2D" path="res://assets/ui/empty-slot.svg" id="empty_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/grid-corner.svg" id="grid_corner"]
 
 [sub_resource type="StyleBoxFlat" id="Slot"]
 anti_aliasing = false
@@ -11,10 +13,10 @@ content_margin_left = 1.0
 content_margin_top = 1.0
 content_margin_right = 1.0
 content_margin_bottom = 1.0
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 bg_color = Color(0.075, 0.075, 0.084, 1)
 border_color = Color(0.32, 0.30, 0.27, 1)
 
@@ -52,6 +54,57 @@ script = ExtResource("1")
 [node name="Content" type="Control" parent="."]
 layout_mode = 2
 mouse_filter = 2
+
+[node name="EmptyFrame" type="TextureRect" parent="Content"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("empty_slot")
+expand_mode = 1
+
+[node name="TopLeft" type="TextureRect" parent="Content/EmptyFrame"]
+visible = false
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("grid_corner")
+
+[node name="TopRight" type="TextureRect" parent="Content/EmptyFrame"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("grid_corner")
+flip_h = true
+
+[node name="BottomLeft" type="TextureRect" parent="Content/EmptyFrame"]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_right = 10.0
+mouse_filter = 2
+texture = ExtResource("grid_corner")
+flip_v = true
+
+[node name="BottomRight" type="TextureRect" parent="Content/EmptyFrame"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+mouse_filter = 2
+texture = ExtResource("grid_corner")
+flip_h = true
+flip_v = true
 
 [node name="ModuleCorners" parent="Content" instance=ExtResource("corners")]
 offset_left = -1.0

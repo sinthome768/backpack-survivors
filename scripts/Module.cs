@@ -4,7 +4,7 @@ using System.Linq;
 
 internal enum Rarity { Common, Uncommon, Rare, VeryRare }
 internal enum ModuleCategory { Economy, Weapon, Enhancement, Growth }
-internal enum ModuleRole { Shared, Engineer, Druid }
+internal enum ModuleRole { Shared, Engineer, Druid, Gambler }
 internal readonly record struct Knockback(int Distance, float RecoverySeconds);
 
 internal sealed record Module(
@@ -60,16 +60,18 @@ internal sealed record Module(
     public bool IsWeapon => Interval > 0;
     public bool TotemSupport { get; init; }
     public Tech? RequiredStudy { get; init; }
+    public GamblerEffect? Effect { get; init; }
     public ModuleRole Role
     {
         get
         {
+            if (Effect != null || DeviceScene is "CardShooter" or "DiceRevolver" or "Clover" or "Evergreen" or "HuntersTag") return ModuleRole.Gambler;
             if (Animal.HasValue || TotemSupport || DeviceScene == "SoulCollector") return ModuleRole.Druid;
             if (Science != 0 || (IsWeapon && DeviceScene != "StasisLauncher")) return ModuleRole.Engineer;
             return ModuleRole.Shared;
         }
     }
-    public bool IsBooster => TotemSupport || AdjacentDamage > 0 || DeviceScene is "CoolingFan" or "FireControl" or "OverloadReactor";
+    public bool IsBooster => Effect != null || TotemSupport || AdjacentDamage > 0 || DeviceScene is "CoolingFan" or "FireControl" or "OverloadReactor";
 
     public static readonly Module MiningCore = new("Mining Shaft", "M", "Produce {0} [ore] every 20 seconds of combat.",
         new Color("#efc47b"), 0, "MiningCore", ModuleCategory.Economy, Income: 5,

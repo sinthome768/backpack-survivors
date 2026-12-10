@@ -114,11 +114,22 @@ public partial class Main
         Check(_screen == video && defaultChoice.ButtonPressed &&
             video.GetNode<Label>("ResolutionLabel").GetTotalCharacterCount() == 5 && apply.Tr(apply.Text) == "应用",
             "Video Settings must open on the default resolution and use the current language");
+        var crt = video.GetNode<Button>("Crt");
+        var filter = GetNode<CanvasLayer>("CrtFilter");
+        Check(crt.ButtonPressed && filter.Visible && crt.GetNode<Panel>("OnTrack").Visible &&
+            video.GetNode<Label>("CrtLabel").Tr("CRT Filter") == "CRT 滤镜" &&
+            filter.GetNode<ColorRect>("Screen").MouseFilter == MouseFilterEnum.Ignore,
+            "The default CRT filter must be enabled, localized and transparent to input");
         ChooseResolution(smallChoice);
+        crt.ButtonPressed = false;
+        Check(!filter.Visible && crt.GetNode<Panel>("OffTrack").Visible,
+            "Disabling the CRT filter must take effect immediately");
         Check(window.Size == initialWindowSize && !defaultChoice.ButtonPressed,
             "Selecting a resolution must only change the selected button");
         var videoConfig = new ConfigFile();
         videoConfig.Load("user://settings.cfg");
+        Check(!videoConfig.GetValue("video", "crt_filter", true).AsBool(),
+            "The CRT setting must be saved without applying the pending resolution");
         Check(!videoConfig.HasSectionKey("video", "window_resolution"), "Unapplied resolution must not be saved");
         video.GetNode<Button>("Back").EmitSignal(BaseButton.SignalName.Pressed);
         await WaitForPage();
@@ -126,6 +137,10 @@ public partial class Main
         openVideo.EmitSignal(BaseButton.SignalName.Pressed);
         await WaitForPage();
         Check(defaultChoice.ButtonPressed && !smallChoice.ButtonPressed, "Leaving must discard unapplied resolution");
+        Check(!crt.ButtonPressed && !filter.Visible, "Reopening video settings must retain the CRT choice");
+        crt.ButtonPressed = true;
+        Check(filter.Visible && videoConfig.Load("user://settings.cfg") == Error.Ok &&
+            videoConfig.GetValue("video", "crt_filter", false).AsBool(), "Re-enabling CRT must save immediately");
         ChooseResolution(mediumChoice);
         apply.EmitSignal(BaseButton.SignalName.Pressed);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

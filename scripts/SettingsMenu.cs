@@ -23,8 +23,8 @@ public partial class SettingsMenu : Control
         BindVolume("Master", "Master", "master");
         BindVolume("Music", "Music", "music");
         BindVolume("Effects", "SFX", "effects");
-        _damage = BindToggle("Damage", "damage_numbers");
-        _resources = BindToggle("Resources", "resource_numbers");
+        _damage = BindToggle(GetNode<Button>("Damage"), "display", "damage_numbers");
+        _resources = BindToggle(GetNode<Button>("Resources"), "display", "resource_numbers");
         BindLanguage();
         var savedResolution = _config.GetValue("video", "window_resolution", Vector2I.Zero);
         if (savedResolution.VariantType == Variant.Type.Vector2I &&
@@ -35,8 +35,12 @@ public partial class SettingsMenu : Control
         }
     }
 
-    internal void BindVideoPage(Control page)
+    internal void BindVideoPage(Control page, CanvasLayer crtFilter)
     {
+        var crt = BindToggle(page.GetNode<Button>("Crt"), "video", "crt_filter");
+        crtFilter.Visible = crt.ButtonPressed;
+        crt.Toggled += enabled => crtFilter.Visible = enabled;
+
         var pending = _windowResolution;
         Button ResolutionButton(Vector2I resolution) => page.GetNode<Button>($"Resolution{resolution.X}");
         foreach (var resolution in WindowResolutions)
@@ -160,9 +164,8 @@ public partial class SettingsMenu : Control
         };
     }
 
-    private Button BindToggle(string name, string key)
+    private Button BindToggle(Button toggle, string section, string key)
     {
-        var toggle = GetNode<Button>(name);
         var onTrack = toggle.GetNode<Panel>("OnTrack");
         var offTrack = toggle.GetNode<Panel>("OffTrack");
         void ShowState(bool enabled)
@@ -171,12 +174,12 @@ public partial class SettingsMenu : Control
             offTrack.Visible = !enabled;
         }
 
-        toggle.ButtonPressed = (bool)_config.GetValue("display", key, true);
+        toggle.ButtonPressed = (bool)_config.GetValue(section, key, true);
         ShowState(toggle.ButtonPressed);
         toggle.Toggled += enabled =>
         {
             ShowState(enabled);
-            Save("display", key, enabled);
+            Save(section, key, enabled);
         };
         return toggle;
     }

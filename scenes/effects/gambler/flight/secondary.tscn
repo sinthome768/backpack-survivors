@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[node name="Secondary" type="CPUParticles2D"]
+show_behind_parent = true
+amount = 3
+lifetime = 0.19
+preprocess = 0.19
+randomness = 0.5
+fixed_fps = 40
+local_coords = true
+direction = Vector2(-1, 0)
+spread = 9.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 75.0
+initial_velocity_max = 125.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0

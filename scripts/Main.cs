@@ -14,7 +14,7 @@ public partial class Main : Control
     [Export] public PackedScene PulseBoltScene { get; set; } = null!;
     [Export] public PackedScene MortarShellScene { get; set; } = null!;
 
-    private enum Phase { Menu, Preparing, Fighting, Cleared, Settlement, Ended }
+    private enum Phase { Menu, Preparing, Fighting, LastChance, Cleared, Settlement, Ended }
     private int MaxHealth => 50 + (_level - 1) * 5 + _loadoutStats.BonusHealth;
     private const float WarningSeconds = 0.48f;
     private const float ClearPause = 0.3f;
@@ -52,8 +52,9 @@ public partial class Main : Control
     private ModuleSlot? _dropPreview;
     private ModuleSlot? _hoveredSlot;
     private ShopShelf[] _shelves = null!;
-    private readonly Dictionary<Tech, Button> _engineerStudies = new(), _druidStudies = new();
-    private Dictionary<Tech, Button> _studies => _research.Catalog == ResearchProgress.DruidTree ? _druidStudies : _engineerStudies;
+    private readonly Dictionary<Tech, Button> _engineerStudies = new(), _druidStudies = new(), _gamblerStudies = new();
+    private Dictionary<Tech, Button> _studies => _research.Catalog == ResearchProgress.GamblerTree
+        ? _gamblerStudies : _research.Catalog == ResearchProgress.DruidTree ? _druidStudies : _engineerStudies;
     private PanelContainer _studyTip = null!;
     private Tech? _inspectedStudy;
     private int _freeRefreshes;
@@ -96,8 +97,8 @@ public partial class Main : Control
     private int _waveMinedOre;
     private int _health;
     private static readonly BaseCombatStats StartingStats = new();
-    private bool _druid;
-    private Module StartingEquipment => _druid ? DruidTotems.Modules[0] : StartingWeapon;
+    private bool _druid, _gambler;
+    private Module StartingEquipment => _druid ? DruidTotems.Modules[0] : _gambler ? GamblerKit.Cards : StartingWeapon;
     private static Module StartingWeapon => Module.Catalog[0];
     private BaseCombatStats _baseStats = StartingStats;
     private BaseCombatStats _loadoutStats = StartingStats;
@@ -116,10 +117,12 @@ public partial class Main : Control
         public Marker2D Muzzle { get; } = device.GetNode<Marker2D>("Aim/Muzzle");
         public AnimationPlayer Motion { get; } = device.GetNode<AnimationPlayer>("AnimationPlayer");
         public float Cooldown { get; set; }
+        public GamblerModule[] Links { get; init; } = [];
+        public GamblerRevolver? Cylinder { get; } = module.DeviceScene == "DiceRevolver" ? new() : null;
     }
 
     internal bool IsPreparing => _phase == Phase.Preparing && !_researchPanel.Visible;
-    internal bool CanEditBackpack => !InputLocked && IsPreparing && _screen.Name == "Shop" && !_moduleMenu.Visible;
+    internal bool CanEditBackpack => !InputLocked && CanShop && _screen.Name == "Shop";
     private Label LabelAt(string path) => GetNode<Label>(path);
 
     public override void _Ready()
@@ -163,13 +166,16 @@ public partial class Main : Control
         _action.Pressed += StartWave;
         var baseChoice = GetNode<Button>("CharacterSelect/Roster/Choices/MiningBase");
         var druidChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Druid");
+        var gamblerChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Gambler");
+        Button SelectedCharacter() => _gambler ? gamblerChoice : _druid ? druidChoice : baseChoice;
         var deploy = GetNode<Button>("CharacterSelect/StatsPanel/Confirm");
         LabelAt("MainMenu/Version").Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
         GetNode<Button>("MainMenu/Play").Pressed += () =>
         {
             baseChoice.ButtonPressed = false;
             druidChoice.ButtonPressed = false;
-            _druid = false;
+            gamblerChoice.ButtonPressed = false;
+            _druid = _gambler = false;
             RefreshProfile();
             ShowScreen("CharacterSelect", "Roster/Choices/MiningBase");
         };
@@ -184,7 +190,7 @@ public partial class Main : Control
         _settings.GetNode<Button>("Back").Pressed += CloseSettings;
         _settings.GetNode<Button>("Video").Pressed += () => ShowScreen("VideoSettings", "Back");
         var videoSettings = GetNode<Control>("VideoSettings");
-        _settings.BindVideoPage(videoSettings);
+        _settings.BindVideoPage(videoSettings, GetNode<CanvasLayer>("CrtFilter"));
         videoSettings.GetNode<Button>("Back").Pressed += CloseVideoSettings;
         GetNode<Button>("MainMenu/Quit").Pressed += () =>
         {
@@ -196,17 +202,19 @@ public partial class Main : Control
         void SelectCharacter(bool selected)
         {
             _druid = druidChoice.ButtonPressed;
+            _gambler = gamblerChoice.ButtonPressed;
             RefreshProfile();
-            bool chosen = baseChoice.ButtonPressed || _druid;
+            bool chosen = baseChoice.ButtonPressed || _druid || _gambler;
             deploy.Disabled = !chosen;
             deploy.FocusMode = chosen ? FocusModeEnum.All : FocusModeEnum.None;
         }
         baseChoice.Toggled += SelectCharacter;
         druidChoice.Toggled += SelectCharacter;
+        gamblerChoice.Toggled += SelectCharacter;
         var difficultyPage = GetNode<DifficultySelect>("DifficultySelect");
         deploy.Pressed += () =>
         {
-            var chosen = _druid ? druidChoice : baseChoice;
+            var chosen = SelectedCharacter();
             difficultyPage.SetCharacter(chosen.Text, chosen.Icon);
             difficultyPage.RefreshRules();
             ShowScreen("DifficultySelect", difficultyPage.SelectedButtonPath);
@@ -221,15 +229,17 @@ public partial class Main : Control
         void RefreshProfile()
         {
             var profile = GetNode<Control>("CharacterSelect/Profile");
-            var chosen = _druid ? druidChoice : baseChoice;
+            var chosen = SelectedCharacter();
             profile.GetNode<TextureRect>("Portrait").Texture = chosen.Icon;
             profile.GetNode<Label>("Character").Text = chosen.Text;
-            profile.GetNode<Label>("Description").Text = _druid ? "Totems summon animals throughout each wave."
+            ShowLuck("CharacterSelect/StatsPanel/Luck", GamblerKit.LuckAt(1));
+            profile.GetNode<Label>("Description").Text = _gambler ? "Roll 5D6 for ore and 2D4 for RP. No mining."
+                : _druid ? "Totems summon animals throughout each wave."
                 : "A standard engineering site that can upgrade weapons.\nStarts with one immovable mining device.";
             var row = profile.GetNode<Control>("StartingWeapon");
             row.GetNode<TextureRect>("Icon").Texture = StartingEquipment.Icon;
             row.GetNode<Label>("Name").Text = _druid ? $"{StartingEquipment.Name} ×2" : StartingEquipment.Name;
-            row.TooltipText = _druid ? DruidTotems.Tooltip(StartingEquipment, StartingStats) : StartingStats.WeaponTooltip(StartingWeapon);
+            row.TooltipText = _druid ? DruidTotems.Tooltip(StartingEquipment, StartingStats) : StartingStats.WeaponTooltip(StartingEquipment);
             ShowBaseStats(GetNode<GridContainer>("CharacterSelect/StatsPanel/Stats"), StartingStats);
         }
         RefreshProfile();
@@ -239,6 +249,7 @@ public partial class Main : Control
         _floating = GetNode<FloatingModule>("Shop/Inventory/FloatingModule");
         _floating.Settled += () => RefreshSlots(_slots, EquippedBoostLinks());
         BindWaveRewards();
+        BindCellTrade();
         RebuildBoards();
 
         _moduleMenu = GetNode<Control>("Shop/Inventory/ModuleMenu");
@@ -278,6 +289,8 @@ public partial class Main : Control
         _researchScience = _researchPanel.GetNode<BalanceReadout>("Points");
         _openResearch = GetNode<Button>("Shop/Research");
         _openResearch.Pressed += OpenResearch;
+        _researchPanel.GetNode<Button>("GamblerStudies/Ore").Pressed += () => UpgradeDie(_research.OreDice);
+        _researchPanel.GetNode<Button>("GamblerStudies/Science").Pressed += () => UpgradeDie(_research.ResearchDice);
         _researchFlash = _openResearch.GetNode<AnimationPlayer>("AvailableBorder/Motion");
         _openResearch.VisibilityChanged += UpdateResearchIndicator;
         _closeResearch = GetNode<Button>("Shop/ResearchPanel/Close");
@@ -286,6 +299,7 @@ public partial class Main : Control
         _studyTip.MinimumSizeChanged += () => Callable.From(PositionStudyTip).CallDeferred();
         BindStudies("Studies", ResearchProgress.Tree.Keys, _engineerStudies);
         BindStudies("DruidStudies", ResearchProgress.DruidTree.Keys, _druidStudies);
+        BindStudies("GamblerStudies", ResearchProgress.GamblerTree.Keys, _gamblerStudies);
         ShowMenu();
         if (DisplayServer.GetName() == "headless" && OS.GetCmdlineUserArgs().Contains("--release-smoke"))
             VerifyReleaseVersion();
@@ -354,6 +368,12 @@ public partial class Main : Control
     {
         if (InputLocked)
             GetViewport().SetInputAsHandled();
+        else if (_cellTrade != CellTrade.None && (input.IsActionPressed("ui_cancel") ||
+            input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true }))
+        {
+            FinishCellTrade(false);
+            GetViewport().SetInputAsHandled();
+        }
     }
 
     private async void ShowScreen(string name, string? focus = null)
@@ -370,6 +390,8 @@ public partial class Main : Control
         }
         CloseModuleMenu();
         _screen = GetNode<Control>(name);
+        if (_screen is DiceDemo lastChance) lastChance.RollCampaign([20]);
+        if (_screen is PayoutDice trays) trays.StartRoll(_research.OreDice, _research.ResearchDice);
         foreach (var screen in _screens)
             screen.Visible = screen == _screen;
         if (animate)
@@ -662,10 +684,10 @@ public partial class Main : Control
             EffectiveDevice(link.Booster.Module).AdjacentDamage *
             (link.Booster.Module.DeviceScene == "AmplifierCoil" ? link.Contacts.Length : 1));
     private int DeviceIncome(PlacedModule item) => EffectiveDevice(item.Module).Income;
-    private int ScienceIncome() => _druid ? 0 : 1 + _backpack.Items.Sum(item => item.Module.Science);
+    private int ScienceIncome() => _druid || _gambler ? 0 : 1 + _backpack.Items.Sum(item => item.Module.Science);
     private bool HasWeapon() => _backpack.Items.Any(item => item.Module.IsArmament);
 
-    private bool CanShop => IsPreparing && !_moduleMenu.Visible;
+    private bool CanShop => IsPreparing && !_moduleMenu.Visible && _cellTrade == CellTrade.None;
     private bool CanRefreshShop => CanShop && (_freeRefreshes > 0 || _gold >= ShopStock.RefreshCost) &&
         Enumerable.Range(0, ShopStock.SlotCount).Any(i => !_stock.Locked(i));
     private bool CanBuy(Module module) => CanShop && _gold >= _difficulty.ShelfPrice(module) && _storage.FindSpace(module.Cells) is not null;
@@ -699,6 +721,8 @@ public partial class Main : Control
             if (_research.Tier < requiredTier)
                 status += UiText.Format(_druid ? "  /  Requires Grove {0}" : "  /  Requires Base {0}",
                     new[] { "I", "II", "III", "IV" }[requiredTier - 1]);
+            else if (tech == Tech.LastChance && !_research.MeetsPrerequisite(tech))
+                status += UiText.Translate("  /  Requires either branch");
             else if (study.Prerequisite is Tech prerequisite && !_research.Has(prerequisite))
                 status += UiText.Format("  /  Requires {0}", UiText.Translate(_research.Catalog[prerequisite].Name));
             else if (_research.Points < study.Cost)
@@ -797,7 +821,8 @@ public partial class Main : Control
 
     private void UpdateResearchIndicator()
     {
-        bool shouldFlash = _openResearch.IsVisibleInTree() && IsPreparing && _studies.Keys.Any(IsStudyAvailable);
+        bool shouldFlash = _openResearch.IsVisibleInTree() && CanShop &&
+            (_studies.Keys.Any(IsStudyAvailable) || _research.CanUpgrade(_research.OreDice) || _research.CanUpgrade(_research.ResearchDice));
         if (shouldFlash == _researchFlash.IsPlaying()) return;
 
         _researchFlash.GetParent<Control>().Visible = shouldFlash;
@@ -808,6 +833,23 @@ public partial class Main : Control
         }
         else
             _researchFlash.Stop();
+    }
+
+    private void UpgradeDie(DiceTrack track)
+    {
+        if (_phase != Phase.Preparing || !_researchPanel.Visible || InputLocked || !_research.TryUpgrade(track)) return;
+        RefreshLoadout();
+    }
+
+    private void RefreshDiceStudy(string name, DiceTrack track)
+    {
+        var button = _researchPanel.GetNode<Button>($"GamblerStudies/{name}");
+        button.Disabled = !_researchPanel.Visible || !_research.CanUpgrade(track);
+        button.GetNode<Label>("Pool").Text = track.Composition;
+        button.GetNode<Label>("Step").Text = track.Maxed ? $"D{track.Lowest}" : $"D{track.Lowest} → D{track.Next}";
+        button.GetNode<Label>("Price").Text = track.Maxed ? UiText.Translate("Max level") : $"{UiText.Research} {track.Cost}";
+        button.GetNode<Label>("Price").SelfModulate = button.Disabled && !track.Maxed
+            ? new Color("#e18d79") : Colors.White;
     }
 
     private void Study(Tech tech)
@@ -885,6 +927,7 @@ public partial class Main : Control
             string tooltip = module.Animal.HasValue ? DruidTotems.Tooltip(module, stats, bonus) : module.IsWeapon
                 ? stats.WeaponTooltip(module, bonus)
                 : $"{module.Name}\n{module.Describe(item.PassiveWaveClears)}";
+            if (module.Effect is { } effect) tooltip += "\n" + EffectHint(effect);
             if (module.Passive is { Growth: > 0 } growth) tooltip += "\n" + growth.GrowthDescription;
             if (!item.IsFixed) tooltip += $"\n{module.TierName}";
             slot.ShowModule(item, item.IsUpgrading ? "OFF" : detail,
@@ -922,21 +965,28 @@ public partial class Main : Control
         RefreshSlots(_slots, EquippedBoostLinks());
         for (int i = 0; i < _shelves.Length; i++)
             _shelves[i].ShowStock(_stock, i * ShopStock.PerShelf, CanBuy, EffectiveDevice, _difficulty,
-                _loadoutStats, _research.Has(Tech.Locks), CanShop);
+                _loadoutStats, _research.Has(Tech.Locks), CanShop, EffectHint);
         int refreshCost = _freeRefreshes > 0 ? 0 : ShopStock.RefreshCost;
         _refreshShop.Text = $"{UiText.Refresh}  {UiText.Ore} {refreshCost}";
         _refreshShop.TooltipText = _freeRefreshes > 0 ? UiText.Format("Free roll x{0}", _freeRefreshes) : UiText.Translate("Refresh");
         _refreshShop.Disabled = !CanRefreshShop;
+        RefreshCellTrade();
 
-        _openResearch.Disabled = !IsPreparing;
+        ShowLuck("Shop/Luck", Luck);
+        _openResearch.Disabled = !CanShop;
         UpdateResearchIndicator();
+        if (_gambler)
+        {
+            RefreshDiceStudy("Ore", _research.OreDice);
+            RefreshDiceStudy("Science", _research.ResearchDice);
+        }
         foreach (var (tech, button) in _studies)
         {
             var study = _research.Catalog[tech];
             bool owned = _research.Has(tech);
             bool excluded = _research.ExcludedBy(tech).HasValue;
             bool reachable = _research.Tier >= study.Tier - (study.Headquarters ? 1 : 0) &&
-                (study.Prerequisite is not Tech prerequisite || _research.Has(prerequisite));
+                _research.MeetsPrerequisite(tech);
             button.Disabled = !_researchPanel.Visible || !IsStudyAvailable(tech);
 
             button.ThemeTypeVariation = owned ? "ResearchActive" : "ResearchIdle";
@@ -950,8 +1000,8 @@ public partial class Main : Control
                 tier <= _research.Tier ? new Color(1.8f, 1.55f, 1.15f) : Colors.White;
         if (_researchPanel.Visible && _inspectedStudy is Tech inspected) InspectStudy(inspected);
 
-        _action.Disabled = !IsPreparing || !HasWeapon();
-        _action.TooltipText = IsPreparing && _action.Disabled ? UiText.Translate("Equip a weapon.") : "";
+        _action.Disabled = !CanShop || !HasWeapon();
+        _action.TooltipText = CanShop && _action.Disabled ? UiText.Translate("Equip a weapon.") : "";
         RefreshHeader();
     }
 
@@ -966,8 +1016,8 @@ public partial class Main : Control
     {
         LabelAt("Battle/Columns/Combat/Wave").Text = WaveLabel();
         string health = $"{_health}/{MaxHealth}";
-        LabelAt("Battle/Columns/Combat/Health").Text = _shield > 0
-            ? health + "\n" + UiText.Format("+{0} SH", _shield) : health;
+        LabelAt("Battle/Columns/Combat/Health").Text = TotalShield > 0
+            ? health + "\n" + UiText.Format("+{0} SH", TotalShield) : health;
         var bar = GetNode<ProgressBar>("Battle/Columns/Combat/HealthBar");
         bar.MaxValue = MaxHealth;
         bar.Value = _health;
@@ -981,13 +1031,21 @@ public partial class Main : Control
 
     private void StartRun()
     {
+        _cellTrade = CellTrade.None;
+        _cellsBought = 0;
+        _lastCellSaleWave = -1;
         _backpack.Clear();
         _storage.Clear();
         _level = 1;
+        _runLuck = 0;
+        _revivalGrace = 0;
         _experience = _pendingRewards = 0;
         RebuildBoards();
-        var mine = _druid ? Module.MiningCore with { Cost = 5 } : Module.MiningCore;
-        _backpack.Add(new PlacedModule(mine, new Vector2I(2, 2), isFixed: !_druid));
+        if (!_gambler)
+        {
+            var mine = _druid ? Module.MiningCore with { Cost = 5 } : Module.MiningCore;
+            _backpack.Add(new PlacedModule(mine, new Vector2I(2, 2), isFixed: !_druid));
+        }
         _backpack.Add(new PlacedModule(StartingEquipment, new Vector2I(2, 1)));
         if (_druid) _backpack.Add(new PlacedModule(StartingEquipment, new Vector2I(1, 3)));
         _wave = 0;
@@ -996,15 +1054,17 @@ public partial class Main : Control
         _baseStats = StartingStats with { SpeedAffectsSummonsOnly = _druid };
         _loadoutStats = _baseStats;
         _health = MaxHealth;
-        _research.Reset(_druid);
+        _research.Reset(_druid, _gambler);
         _souls = 0;
         _inspectedStudy = null;
-        _researchPanel.GetNode<Control>("Studies").Visible = !_druid;
+        _researchPanel.GetNode<Control>("Studies").Visible = !_druid && !_gambler;
+        _researchPanel.GetNode<Control>("GamblerStudies").Visible = _gambler;
         _researchPanel.GetNode<Control>("DruidStudies").Visible = _druid;
-        _researchPanel.GetNode<Node2D>("Branches").Visible = !_druid;
+        _researchPanel.GetNode<Node2D>("Branches").Visible = !_druid && !_gambler;
         _freeRefreshes = 0;
         _armoryOffer = null;
         _stock.Druid = _druid;
+        _stock.Gambler = _gambler;
         _stock.Reset();
         _researchPanel.Hide();
         _phase = Phase.Preparing;
@@ -1022,6 +1082,7 @@ public partial class Main : Control
         _shield = EquippedCount("BufferArmor") * 18;
         _repairPerTick = EquippedCount("RepairStation") * 6;
         _repairElapsed = 0;
+        _revivalGrace = 0;
         _waveKills = _waveExperience = _waveSoulResearch = _waveMinedOre = 0;
         _collectors.Clear();
         if (_history != null)
@@ -1043,6 +1104,7 @@ public partial class Main : Control
         _animals.Clear();
         _formation.Clear();
         _formation.FitBackpack(_backpack.Cells);
+        if (_gambler) StartGamblerCombat();
         var links = EquippedBoostLinks();
         foreach (var item in _backpack.Items)
         {
@@ -1054,7 +1116,14 @@ public partial class Main : Control
             if (item.Module.Animal is { } kind)
                 _totems.Add(new Totem(item, kind, device, LinkedStats(item, links), DamageBonus(item, links)));
             else if (item.Module.IsWeapon)
-                _weapons.Add(new Weapon(EffectiveWeapon(item.Module), DamageBonus(item, links), LinkedStats(item, links), device));
+            {
+                var weapon = new Weapon(EffectiveWeapon(item.Module), DamageBonus(item, links), LinkedStats(item, links), device)
+                {
+                    Links = _gambler ? EffectLinks(item, links) : []
+                };
+                _weapons.Add(weapon);
+                if (weapon.Cylinder != null) Reload(weapon);
+            }
             else if (item.Module.IsBooster && links.Any(link => link.Booster == item))
                 device.GetNodeOrNull<AnimationPlayer>("AnimationPlayer")?.Play("work");
         }
@@ -1071,7 +1140,8 @@ public partial class Main : Control
         _spawned = _generatedEnemies = 0;
         PrepareEncounter();
         RefreshSlots(_battleSlots, links);
-        GetNode<TextureRect>("Battle/Columns/Loadout/EngineerBackdrop").Visible = !_druid;
+        GetNode<TextureRect>("Battle/Columns/Loadout/EngineerBackdrop").Visible = !_druid && !_gambler;
+        GetNode<TextureRect>("Battle/Columns/Loadout/GamblerBackdrop").Visible = _gambler;
         GetNode<TextureRect>("Battle/Columns/Loadout/DruidBackdrop").Visible = _druid;
         ShowScreen("Battle");
         RefreshHeader();
@@ -1084,11 +1154,13 @@ public partial class Main : Control
             return;
 
         float dt = (float)delta;
+        if (_revivalGrace > 0) _revivalGrace -= delta;
         int previousSeconds = Mathf.CeilToInt(_time);
         int previousHealth = _health;
-        int previousShield = _shield;
+        int previousShield = TotalShield;
+        _gamblerEffects?.Advance(delta);
         int previousEnemies = _enemies.Count;
-        TickMining(delta);
+        if (!_gambler) TickMining(delta);
         TickRepairs(dt);
         _time = Mathf.Max(0, _time - dt);
 
@@ -1127,7 +1199,8 @@ public partial class Main : Control
         if (_health == 0)
         {
             RefreshHeader();
-            FinishWave(false);
+            if (_gambler && _research.Has(Tech.LastChance)) RollLastChance();
+            else FinishWave(false);
             return;
         }
 
@@ -1137,6 +1210,8 @@ public partial class Main : Control
             if (!bolt.Advance(dt, _enemies, out var hit)) continue;
             if (hit != null)
             {
+                if (bolt.CardShot is { } card)
+                    _gamblerEffects!.Hit(card, hit, bolt.Position, Vector2.FromAngle(bolt.Rotation));
                 if (bolt.IsPellet)
                     Effect("pellet_hit", bolt.Position, bolt.Rotation);
                 else
@@ -1162,13 +1237,19 @@ public partial class Main : Control
         {
             weapon.Cooldown -= dt * (_druid ? 1f : FireRateMultiplier(_time, _activeWave.Seconds));
             var pivot = _actors.ToLocal(weapon.Aim.GlobalPosition);
-            var target = weapon.Module.DeviceScene == "Railgun" ? NearestEnemy(pivot, weapon.Range, armoredOnly: true) : null;
+            if (weapon.Cylinder is { IsLoading: true } cylinder)
+            {
+                cylinder.Advance(dt);
+                if (!cylinder.IsLoading) RefreshCylinder(weapon);
+            }
+            var target = weapon.Cylinder != null ? HighestHealthEnemy(pivot, weapon.Range)
+                : weapon.Module.DeviceScene == "Railgun" ? NearestEnemy(pivot, weapon.Range, armoredOnly: true) : null;
             target ??= NearestEnemy(pivot, weapon.Range);
             weapon.Target = target;
             if (target == null) continue;
             if (weapon.Module.DeviceScene is not ("Mortar" or "HeavyMortar"))
                 weapon.Aim.LookAt(target.GlobalPosition);
-            if (weapon.Cooldown <= 0)
+            if (weapon.Cooldown <= 0 && weapon.Cylinder is not { IsLoading: true })
                 Fire(weapon, target, pivot);
         }
         UpdateAimPreview();
@@ -1176,7 +1257,8 @@ public partial class Main : Control
         AdvanceEnemyAbilities(dt);
         if (previousSeconds != Mathf.CeilToInt(_time) || (_time == 0 && previousEnemies != _enemies.Count))
             RefreshBattleStatus();
-        if (previousHealth != _health || previousShield != _shield)
+        if (_gamblerEffects != null) _gamblerArt!.Update(_gamblerEffects);
+        if (previousHealth != _health || previousShield != TotalShield)
             RefreshHeader();
         if (_time == 0 && _enemies.Count == 0)
             BeginWavePayout();
@@ -1354,13 +1436,19 @@ public partial class Main : Control
             _pulseFire.Play();
             return;
         }
+        if (weapon.Cylinder != null)
+        {
+            FireRevolver(weapon, target, muzzle, direction, damage);
+            return;
+        }
         if (module.FiresPulseBolt)
         {
             weapon.Muzzle.GetNode<CpuParticles2D>("Flash").Restart();
             _pulseFire.Play();
             // An attacker alongside the mount can already be inside the barrel's length.
             var start = pivot.DistanceSquaredTo(impact) < pivot.DistanceSquaredTo(muzzle) ? impact : muzzle;
-            LaunchBolt(start, direction, damage, weapon.Range - pivot.DistanceTo(start), module.Knockback);
+            LaunchBolt(start, direction, damage, weapon.Range - pivot.DistanceTo(start), module.Knockback,
+                shot: module.DeviceScene == "CardShooter" ? RollShot(weapon, damage) : null);
             if (extra)
                 LaunchBolt(start + secondMuzzle - muzzle, direction, damage, weapon.Range - pivot.DistanceTo(start),
                     module.Knockback);
@@ -1421,12 +1509,14 @@ public partial class Main : Control
 
     private void RemoveDefeated()
     {
+        int priorLuck = Luck;
         int gained = 0;
         for (int i = _enemies.Count - 1; i >= 0; i--)
         {
             var enemy = _enemies[i];
             if (!enemy.CanResolveDefeat) continue;
             _waveKills++;
+            if (_gambler) RollKillLuck();
             _enemies.RemoveAt(i);
             if (enemy.GrantsRewards)
             {
@@ -1439,6 +1529,11 @@ public partial class Main : Control
                 SpawnLarvae(enemy);
         }
         if (gained > 0) GainExperience(gained);
+        if (priorLuck != Luck)
+        {
+            ShowLuck("Battle/Columns/Loadout/Luck", Luck);
+            RefreshSlots(_battleSlots, EquippedBoostLinks());
+        }
     }
 
     private void RefreshBattleStatus() => _timer.Text = _time > 0
@@ -1460,6 +1555,16 @@ public partial class Main : Control
         while (_soulFlights.Count > 0)
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         int payout = 0, science = 0;
+        int[]? dice = null, researchDice = null;
+        if (survived && _gambler)
+        {
+            if (showPayout) await PlayClearFeedback();
+            var trays = GetNode<PayoutDice>("PayoutDice");
+            ShowScreen("PayoutDice");
+            await ToSignal(trays, PayoutDice.SignalName.Settled);
+            dice = trays.Ore.PayoutFaces;
+            researchDice = trays.Science.PayoutFaces;
+        }
         if (survived)
         {
             foreach (var item in _backpack.Items.Where(item => item.IsUpgrading))
@@ -1470,8 +1575,9 @@ public partial class Main : Control
             foreach (var item in _backpack.Items)
                 if (item.Module.Passive is { Growth: > 0 })
                     item.PassiveWaveClears++;
-            payout = Balance.BaseGold(_wave);
-            science = ScienceIncome();
+            if (_gambler) _runLuck += EquippedCount("Evergreen");
+            payout = dice?.Sum() ?? Balance.BaseGold(_wave);
+            science = researchDice?.Sum() ?? ScienceIncome();
             _gold += payout;
             _research.Add(science);
         }
@@ -1480,7 +1586,9 @@ public partial class Main : Control
         {
             SnapshotWave(wave);
             wave.Result = survived ? "cleared" : "failed";
-            wave.BaseOre = survived ? Balance.BaseGold(_wave) : 0;
+            wave.BaseOre = dice == null ? payout : 0;
+            wave.Dice = dice;
+            wave.ResearchDice = researchDice;
             wave.ResearchEarned = science;
             if (!survived) _history.Result = "failed";
             else if (_wave == Balance.Waves.Length - 1) _history.Result = "evacuated";
@@ -1489,18 +1597,17 @@ public partial class Main : Control
         if (survived)
         {
             if (_research.Has(Tech.Vouchers)) _freeRefreshes = 2;
-            if (showPayout)
-            {
-                if (ShowScienceIncome())
-                    await ToSignal(GetTree().CreateTimer(0.8), SceneTreeTimer.SignalName.Timeout);
-                _waveFinishMotion.Play("flash");
-                await ToSignal(_waveFinishMotion, AnimationMixer.SignalName.AnimationFinished);
-            }
+            if (dice != null)
+                await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
+            else if (showPayout) await PlayClearFeedback();
         }
 
         SelectBattlePreview(null);
         _animalExperience.Hide();
         HideSpawnWarnings();
+        int bounty = WaveBounty;
+        _gamblerArt?.Clear();
+        _gamblerEffects = null;
         foreach (var actor in _actors.GetChildren())
             actor.QueueFree();
         foreach (var popup in _floatingText.GetChildren())
@@ -1513,10 +1620,18 @@ public partial class Main : Control
         if (survived)
         {
             _phase = Phase.Settlement;
-            ShowWaveSummary(payout + _waveMinedOre, science);
+            ShowWaveSummary(payout + _waveMinedOre + bounty, science, dice, researchDice, bounty);
         }
         else
             ShowRunResult(false);
+    }
+
+    private async Task PlayClearFeedback()
+    {
+        if (ShowScienceIncome())
+            await ToSignal(GetTree().CreateTimer(0.8), SceneTreeTimer.SignalName.Timeout);
+        _waveFinishMotion.Play("flash");
+        await ToSignal(_waveFinishMotion, AnimationMixer.SignalName.AnimationFinished);
     }
 
     private void ShowRunResult(bool survived)
@@ -1539,6 +1654,7 @@ public partial class Main : Control
     private void SnapshotWave(HistoryWave wave)
     {
         wave.DeviceOre = _waveMinedOre;
+        wave.BountyOre = WaveBounty;
         wave.LastHealth = _health;
         wave.MaxHealth = MaxHealth;
         wave.ExperienceEarned = _waveExperience;

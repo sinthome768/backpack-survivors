@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/LuckReadout.tscn" id="luck_readout"]
 [ext_resource type="PackedScene" path="res://scenes/BaseStatsGrid.tscn" id="stats"]
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
 [ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
@@ -7,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/engineer.png" id="engineer_portrait"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/druid.png" id="druid_portrait"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/gambler.png" id="gambler_portrait"]
 
 [sub_resource type="StyleBoxFlat" id="Surface"]
 bg_color = Color(0.071, 0.070, 0.076, 1)
@@ -199,6 +202,22 @@ icon = ExtResource("druid_portrait")
 expand_icon = true
 script = ExtResource("feedback_button")
 
+[node name="Gambler" type="Button" parent="Roster/Choices"]
+custom_minimum_size = Vector2(176, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"RetroCompact"
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 36
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("BaseChoices")
+text = "Gambler"
+icon = ExtResource("gambler_portrait")
+expand_icon = true
+script = ExtResource("feedback_button")
+
 [node name="StatsPanel" type="Panel" parent="."]
 offset_left = 870.0
 offset_top = 68.0
@@ -231,6 +250,13 @@ scale = Vector2(2, 2)
 columns = 4
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 13
+
+[node name="Luck" parent="StatsPanel" instance=ExtResource("luck_readout")]
+offset_left = 125.0
+offset_top = 268.0
+offset_right = 175.0
+offset_bottom = 294.0
+scale = Vector2(2, 2)
 
 [node name="Confirm" type="Button" parent="StatsPanel"]
 offset_left = 24.0

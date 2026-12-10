@@ -10,14 +10,16 @@ public partial class PulseBolt : Node2D
     private Knockback _knockback;
     private HashSet<Enemy>? _volleyHits;
 
+    internal GamblerShot? CardShot { get; set; }
     internal bool IsPellet => _volleyHits != null;
 
     internal void Launch(Vector2 muzzle, Vector2 direction, decimal damage, float range,
-        Knockback knockback, HashSet<Enemy>? volleyHits)
+        Knockback knockback, HashSet<Enemy>? volleyHits, bool card = false)
     {
         _volleyHits = volleyHits;
-        GetNode<Polygon2D>("Body").Visible = !IsPellet;
-        GetNode<Polygon2D>("Tip").Visible = !IsPellet;
+        GetNode<Sprite2D>("Card").Visible = card;
+        GetNode<Polygon2D>("Body").Visible = !IsPellet && !card;
+        GetNode<Polygon2D>("Tip").Visible = !IsPellet && !card;
         GetNode<Polygon2D>("Pellet").Visible = IsPellet;
         Position = muzzle;
         _direction = direction;
@@ -53,7 +55,7 @@ public partial class PulseBolt : Node2D
         if (hit != null)
         {
             bool firstHit = _volleyHits == null || _volleyHits.Add(hit);
-            hit.Hit(_damage, _direction, firstHit ? _knockback : default);
+            if (CardShot == null) hit.Hit(_damage, _direction, firstHit ? _knockback : default);
             return true;
         }
         _rangeLeft -= step;

@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/battle/gambler/ghost_flame.png" id="1_grain"]
+
+[sub_resource type="Gradient" id="Dust"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.54)
+colors = PackedColorArray(0.4706, 0.6627, 0.7922, 1, 0.2784, 0.4196, 0.5804, 1)
+
+[sub_resource type="SpriteFrames" id="Cue"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_grain")},
+{"duration": 1.0, "texture": null}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="GhostFlame" type="Node2D"]
+texture_filter = 1
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.4706, 0.6627, 0.7922, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("Cue")
+autoplay = "default"
+
+[node name="Coals" type="CPUParticles2D" parent="."]
+position = Vector2(0, 8)
+amount = 14
+lifetime = 0.46
+preprocess = 0.46
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(20, 10)
+direction = Vector2(0, -1)
+spread = 15
+gravity = Vector2(0, 0)
+initial_velocity_min = 14
+initial_velocity_max = 28
+scale_amount_min = 2
+scale_amount_max = 2
+color_ramp = SubResource("Dust")
+
+[node name="Wisp0" type="CPUParticles2D" parent="."]
+position = Vector2(15, 10)
+amount = 5
+lifetime = 0.37
+texture = ExtResource("1_grain")
+preprocess = 0.37
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(3, 2)
+direction = Vector2(0, -1)
+spread = 18
+gravity = Vector2(0, 0)
+initial_velocity_min = 17
+initial_velocity_max = 36
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Dust")
+
+[node name="Wisp1" type="CPUParticles2D" parent="."]
+position = Vector2(-14, 7)
+amount = 5
+lifetime = 0.405
+texture = ExtResource("1_grain")
+preprocess = 0.405
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(3, 2)
+direction = Vector2(0, -1)
+spread = 18
+gravity = Vector2(0, 0)
+initial_velocity_min = 17
+initial_velocity_max = 36
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Dust")
+
+[node name="Wisp2" type="CPUParticles2D" parent="."]
+position = Vector2(2, -8)
+amount = 5
+lifetime = 0.44
+texture = ExtResource("1_grain")
+preprocess = 0.44
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(3, 2)
+direction = Vector2(0, -1)
+spread = 18
+gravity = Vector2(0, 0)
+initial_velocity_min = 17
+initial_velocity_max = 36
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Dust")
+
+[node name="Wisp3" type="CPUParticles2D" parent="."]
+position = Vector2(-2, 18)
+amount = 5
+lifetime = 0.475
+texture = ExtResource("1_grain")
+preprocess = 0.475
+randomness = 0.4
+local_coords = true
+fixed_fps = 40
+emission_shape = 3
+emission_rect_extents = Vector2(3, 2)
+direction = Vector2(0, -1)
+spread = 18
+gravity = Vector2(0, 0)
+initial_velocity_min = 17
+initial_velocity_max = 36
+scale_amount_min = 1.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Dust")

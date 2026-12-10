@@ -26,10 +26,17 @@ public partial class Main
 
     private void RebuildBoards()
     {
+        RebuildShopBoard();
+        _battleSlots = GetNode<BackpackBoard>("Battle/Columns/Loadout/Backpack").Populate(_backpack, this);
+    }
+
+    private void RebuildShopBoard()
+    {
         _hoveredSlot = null;
         _dropPreview = null;
-        var equipped = GetNode<BackpackBoard>("Shop/Inventory/Loadout/Backpack").Populate(_backpack, this);
-        _battleSlots = GetNode<BackpackBoard>("Battle/Columns/Loadout/Backpack").Populate(_backpack, this);
+        var equipped = _shopBoard.Populate(_backpack, this,
+            _cellTrade == CellTrade.Buy ? BuyCell : null,
+            _cellTrade == CellTrade.Sell ? SellCell : null);
         var storage = GetNode("Shop/Inventory/Loadout/Storage").GetChildren().Cast<ModuleSlot>().ToArray();
         for (int i = 0; i < storage.Length; i++)
         {
@@ -73,13 +80,14 @@ public partial class Main
 
     private void RefreshExperience()
     {
+        ShowLuck("Battle/Columns/Loadout/Luck", Luck);
         LabelAt("Battle/Columns/Loadout/Experience").Text = $"{_experience}/{NextLevelCost}";
         var bar = GetNode<ProgressBar>("Battle/Columns/Loadout/ExperienceBar");
         bar.MaxValue = NextLevelCost;
         bar.Value = _experience;
     }
 
-    private void ShowWaveSummary(int gold, int science)
+    private void ShowWaveSummary(int gold, int science, int[]? dice = null, int[]? researchDice = null, int bounty = 0)
     {
         _summary.Show();
         _choices.Hide();
@@ -90,6 +98,15 @@ public partial class Main
         _summary.GetNode<Label>("Kills").Text = _waveKills.ToString();
         _summary.GetNode<Label>("Experience").Text = $"+{_waveExperience}";
         _summary.GetNode<Label>("Gold").Text = $"+{gold}";
+        var roll = _summary.GetNode<Control>("Dice");
+        roll.Visible = dice != null && researchDice != null;
+        if (dice != null && researchDice != null)
+        {
+            string breakdown = string.Join(" + ", dice);
+            if (bounty > 0) breakdown += UiText.Format(" + {0} bounty", bounty);
+            roll.GetNode<Label>("Ore").Text = $"{UiText.Ore}  {breakdown} = {gold}";
+            roll.GetNode<Label>("Science").Text = $"{UiText.Research}  {string.Join(" + ", researchDice)} = {science}";
+        }
         _summary.GetNode<Label>("Science").Text = $"+{science}";
         _summary.GetNode<Control>("SoulProgress").Visible = _druid;
         _summary.GetNode<Label>("SoulProgress/Souls").Text = $"{_souls}/{SoulsPerPoint}";

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/module-corners/twig.png" id="twig"]
 [ext_resource type="Texture2D" path="res://assets/ui/module-corners/plate.png" id="plate"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/module-corners/diamond.svg" id="diamond"]
+
 [node name="ModuleCorners" type="Control"]
 visible = false
 anchor_right = 1.0
@@ -15,6 +17,7 @@ script = ExtResource("script")
 Leaf = ExtResource("leaf")
 Twig = ExtResource("twig")
 Plate = ExtResource("plate")
+Diamond = ExtResource("diamond")
 
 [node name="TopLeft" type="TextureRect" parent="."]
 anchor_right = 0.3
