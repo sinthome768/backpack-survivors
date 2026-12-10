@@ -164,6 +164,7 @@ public partial class Main : Control
         var baseChoice = GetNode<Button>("CharacterSelect/Roster/Choices/MiningBase");
         var druidChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Druid");
         var deploy = GetNode<Button>("CharacterSelect/StatsPanel/Confirm");
+        LabelAt("MainMenu/Version").Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
         GetNode<Button>("MainMenu/Play").Pressed += () =>
         {
             baseChoice.ButtonPressed = false;
@@ -286,6 +287,26 @@ public partial class Main : Control
         BindStudies("Studies", ResearchProgress.Tree.Keys, _engineerStudies);
         BindStudies("DruidStudies", ResearchProgress.DruidTree.Keys, _druidStudies);
         ShowMenu();
+        if (DisplayServer.GetName() == "headless" && OS.GetCmdlineUserArgs().Contains("--release-smoke"))
+            VerifyReleaseVersion();
+    }
+
+    private async void VerifyReleaseVersion()
+    {
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        var version = LabelAt("MainMenu/Version");
+        var bounds = version.GetGlobalRect();
+        var viewport = GetViewportRect();
+        if (!version.IsVisibleInTree() || !viewport.Encloses(bounds) || bounds.GetCenter().X <= viewport.GetCenter().X ||
+            bounds.GetCenter().Y <= viewport.GetCenter().Y)
+        {
+            GD.PushError($"Version label is outside the main menu's bottom-right corner: {bounds} in {viewport}");
+            GetTree().Quit(1);
+            return;
+        }
+        GD.Print($"Release main menu: {version.Text}, language: {TranslationServer.GetLocale()}, bounds: {bounds}");
+        await StopMusicForExit();
+        GetTree().Quit();
     }
 
     private void BindStudies(string group, IEnumerable<Tech> technologies, Dictionary<Tech, Button> buttons)

@@ -8,6 +8,14 @@ Agent 开工前请从 [AGENTS.md](AGENTS.md) 进入，阅读 [项目注意事项
 
 使用 **Godot 4.6.1 .NET** 导入本目录的 `project.godot`，按 **F5** 运行。项目目标框架为 `.NET 8`。首次打开时 Godot 会还原并构建 C# 项目。
 
+## Windows 安装与更新
+
+首次从 [GitHub Releases](https://github.com/sinthome768/backpack-survivors/releases/latest) 下载 `BackpackSurvivors-win-Setup.exe`。之后通过快捷方式启动游戏，启动器会检查并安装可用更新。检查或下载失败时会打开本地版本。当前版本显示在主菜单右下角。
+
+发布时先更新 `project.godot` 的 `config/version`，再对该提交推送同版本的 Git 标签（例如 `v0.1.1`）。GitHub Actions 会导出 Windows x64 版，验证主菜单的版本号，然后发布安装包和更新包。本地也可以运行 `release/Build-Windows.ps1`，传入 Godot .NET 的控制台可执行文件、Velopack CLI 和新的输出目录。
+
+## 编辑器演示
+
 在编辑器打开[独立掷骰演示](scenes/DiceDemo.tscn)，按 **F6** 播放。底部可切换「逐颗」「2 颗」「3 颗」「4 颗」，选中后立即演示。「逐颗」依次投下 D4、D6、D8、D20。多颗模式按同一顺序取前 2 至 4 颗，同批落下并在盘里碰撞，停稳后一起显示点数。「再投一次」重播当前模式。
 
 ## 游戏历史与测试反馈

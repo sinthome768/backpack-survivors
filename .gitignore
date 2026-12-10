@@ -3,5 +3,7 @@
 /.vs/
 /bin/
 /obj/
+/release/launcher/bin/
+/release/launcher/obj/
 /qa/results/*.log
 !/qa/results/2026-12-07-batch-spawns.log
