@@ -112,6 +112,7 @@ public partial class Main
         _summary.GetNode<Control>("SoulProgress").Visible = _druid;
         _summary.GetNode<Label>("SoulProgress/Souls").Text = $"{_souls}/{SoulsPerPoint}";
         _summary.GetNode<Label>("Health").Text = $"{_health}/{MaxHealth}";
+        ShowGardenGrowthSummary();
         _continue.Text = _wave == Balance.Waves.Length - 1 ? "Continue" :
             _pendingRewards > 0 ? UiText.Format("Level up ({0})", _pendingRewards) : "Enter shop";
         ShowScreen("WaveRewards", "Summary/Continue");
@@ -156,7 +157,7 @@ public partial class Main
         }
 
         _rewardTitle.Text = UiText.Format("Level {0} upgrade", _level - _pendingRewards + 1);
-        var pool = Enum.GetValues<Upgrade>().Where(u => _druid || u != Upgrade.SummonHealth).ToList();
+        var pool = Enum.GetValues<Upgrade>().Where(u => _gardener ? u is Upgrade.Damage or Upgrade.Speed or Upgrade.Multiplier or Upgrade.CritChance or Upgrade.Cell : _druid || u != Upgrade.SummonHealth).ToList();
         for (int i = 0; i < _offers.Length; i++)
         {
             int draw = _random.RandiRange(0, pool.Count - 1);
@@ -177,6 +178,7 @@ public partial class Main
             };
             _picks[i].GetNode<TextureRect>("StatIcon").Texture = symbol?.Icon;
             _picks[i].TooltipText = symbol?.Name(_druid) ?? "";
+            GardenUpgradeButton(_picks[i], _offers[i]);
         }
         _choices.Show();
         if (_screen.Name == "WaveRewards") _picks[0].GrabFocus();
@@ -197,6 +199,7 @@ public partial class Main
             _expansion.GetChildren().OfType<Button>().First().GrabFocus();
             return;
         }
+        if (ChooseGardenUpgrade(upgrade)) return;
         var stats = _baseStats;
         _baseStats = upgrade switch
         {

@@ -44,7 +44,7 @@ public partial class Main
         List<Rect2>? positions = null;
         foreach (var (item, device) in _devices)
         {
-            if (item.Module.Income == 0) continue;
+            if (item.Module.Income == 0 || (_gardener && _time <= 0)) continue;
             item.MiningSeconds += delta;
             int cycles = (int)((item.MiningSeconds + 1e-9) / interval);
             if (cycles == 0) continue;

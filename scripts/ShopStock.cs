@@ -41,12 +41,13 @@ internal sealed class ShopStock
 
     internal bool Druid { get; set; }
     internal bool Gambler { get; set; }
+    internal bool Gardener { get; set; }
     private bool Available(Module m) => m.Role == ModuleRole.Shared ||
         m.Role == (Druid ? ModuleRole.Druid : ModuleRole.Engineer);
 
     public Module RandomUpgrade()
     {
-        if (Druid) throw new InvalidOperationException("The druid has no upgraded stock.");
+        if (Druid || Gardener) throw new InvalidOperationException("The druid has no upgraded stock.");
         var weapons = Module.Catalog.Concat(Module.Expansion).Concat(ResearchProgress.Equipment)
             .Where(m => m.IsWeapon && Available(m)).ToArray();
         return weapons[RandomSource.Next(weapons.Length)].Upgrade();
@@ -54,6 +55,14 @@ internal sealed class ShopStock
 
     public void Refresh(ResearchProgress research, int wavesCleared)
     {
+        if (Gardener)
+        {
+            var seeds = GardenerPlants.ShopPool(research.Tier);
+            for (int i = 0; i < SlotCount; i++)
+                if (!_locks[i]) _offers[i] = new PlacedModule(seeds[_firstShop ? i % seeds.Length : RandomSource.Next(seeds.Length)], default);
+            _firstShop = false;
+            return;
+        }
         int equipmentTier = Druid || Gambler ? 4 : research.Tier;
         var pool = Module.Catalog.Concat(Module.Expansion.Where(m => (int)m.Tier < equipmentTier))
             .Concat(ResearchProgress.Equipment.Take(research.Tier switch { 1 => 0, 2 => 1, _ => 3 }))

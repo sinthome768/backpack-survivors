@@ -46,6 +46,7 @@ public partial class ShopCard : Panel
             { Passive: { Growth: > 0 } growth } => growth.GrowthDescription,
             _ => ""
         };
+        if (module != null && GardenerPlants.IsGarden(module)) TooltipText = GardenerPlants.Tooltip(new PlacedModule(module,default));
         BuyButton.TooltipText = TooltipText;
         if (module is null) return;
 

@@ -11,6 +11,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/portraits/gambler.png" id="gambler_portrait"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/gardener.png" id="gardener_portrait"]
+
 [sub_resource type="StyleBoxFlat" id="Surface"]
 bg_color = Color(0.071, 0.070, 0.076, 1)
 
@@ -215,6 +217,22 @@ toggle_mode = true
 button_group = SubResource("BaseChoices")
 text = "Gambler"
 icon = ExtResource("gambler_portrait")
+expand_icon = true
+script = ExtResource("feedback_button")
+
+[node name="Gardener" type="Button" parent="Roster/Choices"]
+custom_minimum_size = Vector2(176, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"RetroCompact"
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 36
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+button_group = SubResource("BaseChoices")
+text = "Gardener"
+icon = ExtResource("gardener_portrait")
 expand_icon = true
 script = ExtResource("feedback_button")
 

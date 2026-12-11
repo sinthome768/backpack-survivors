@@ -26,7 +26,7 @@ public partial class Main
         _ => module
     };
 
-    private BoostLink[] EquippedBoostLinks() => _backpack.BoostLinks(_research.Has(Tech.TotemResonance));
+    private BoostLink[] EquippedBoostLinks() => _gardener ? GardenerPlants.GrowthLinks(_backpack) : _backpack.BoostLinks(_research.Has(Tech.TotemResonance));
 
     private int EquippedCount(string device) => _backpack.Items.Count(item => item.Module.DeviceScene == device);
 

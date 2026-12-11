@@ -80,6 +80,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/pixel-svg/scatter-gun.svg" id="ic_scatter_gun"]
 
+[ext_resource type="Script" path="res://scripts/GardenGrowthPreview.cs" id="garden_preview"]
+
 [sub_resource type="StyleBoxFlat" id="Surface"]
 bg_color = Color(0.072, 0.071, 0.076, 1)
 
@@ -1154,3 +1156,97 @@ theme_override_colors/font_color = Color(0.64, 0.85, 0.9, 1)
 
 [node name="Motion" type="AnimationPlayer" parent="ResearchPanel"]
 libraries = {&"": SubResource("unfoldLib")}
+
+[node name="GardenGrowthPreview" type="Control" parent="."]
+mouse_filter = 2
+z_index = 9
+script = ExtResource("garden_preview")
+
+[node name="GardenerStudies" type="Control" parent="ResearchPanel"]
+visible = false
+mouse_filter = 2
+
+[node name="BaseI" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 163.0
+offset_right = 672.0
+offset_bottom = 227.0
+text = "I"
+
+
+[node name="BaseII" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 295.0
+offset_right = 672.0
+offset_bottom = 359.0
+text = "II"
+
+
+[node name="BaseIII" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 427.0
+offset_right = 672.0
+offset_bottom = 491.0
+text = "III"
+
+
+[node name="BaseIV" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 608.0
+offset_top = 559.0
+offset_right = 672.0
+offset_bottom = 623.0
+text = "IV"
+
+
+[node name="Salvage" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 320.0
+offset_top = 181.0
+offset_right = 384.0
+offset_bottom = 245.0
+icon = ExtResource("ic_salvager")
+
+
+[node name="Vouchers" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 145.0
+offset_right = 496.0
+offset_bottom = 209.0
+icon = ExtResource("tome")
+
+
+[node name="Grant" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 896.0
+offset_top = 181.0
+offset_right = 960.0
+offset_bottom = 245.0
+theme_override_font_sizes/font_size = 32
+text = ""
+
+
+[node name="Locks" parent="ResearchPanel/GardenerStudies" instance=ExtResource("tech")]
+offset_left = 432.0
+offset_top = 409.0
+offset_right = 496.0
+offset_bottom = 473.0
+
+
+
+[node name="Padlock" type="Node2D" parent="ResearchPanel/GardenerStudies/Locks"]
+position = Vector2(6, 5)
+scale = Vector2(2, 2)
+
+
+[node name="Shackle" type="Line2D" parent="ResearchPanel/GardenerStudies/Locks/Padlock"]
+points = PackedVector2Array(9,13,9,7,11,5,16,5,18,7,18,13)
+width = 2.0
+default_color = Color(0.95, 0.94, 0.91, 1)
+
+
+[node name="Body" type="Polygon2D" parent="ResearchPanel/GardenerStudies/Locks/Padlock"]
+polygon = PackedVector2Array(6,12,20,12,20,21,6,21)
+color = Color(0.95, 0.94, 0.91, 1)
+
+
+[node name="Keyhole" type="Polygon2D" parent="ResearchPanel/GardenerStudies/Locks/Padlock"]
+polygon = PackedVector2Array(12,14,15,14,15,18,12,18)
+color = Color(0.15, 0.13, 0.11, 1)

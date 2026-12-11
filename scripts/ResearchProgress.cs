@@ -160,9 +160,9 @@ internal sealed class ResearchProgress
         return true;
     }
 
-    public void Reset(bool druid = false, bool gambler = false)
+    public void Reset(bool druid = false, bool gambler = false, bool gardener = false)
     {
-        Catalog = gambler ? GamblerTree : druid ? DruidTree : Tree;
+        Catalog = gardener ? GardenerPlants.Research : gambler ? GamblerTree : druid ? DruidTree : Tree;
         OreDice.Reset();
         ResearchDice.Reset();
         Points = 0;

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://qa/GardenerTrial.cs" id="test"]
+[ext_resource type="PackedScene" path="res://scenes/Main.tscn" id="game"]
+
+[node name="GardenerTrial" type="Node"]
+script = ExtResource("test")
+
+[node name="Game" parent="." instance=ExtResource("game")]

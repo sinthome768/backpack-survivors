@@ -53,7 +53,7 @@ public partial class Main : Control
     private ModuleSlot? _hoveredSlot;
     private ShopShelf[] _shelves = null!;
     private readonly Dictionary<Tech, Button> _engineerStudies = new(), _druidStudies = new(), _gamblerStudies = new();
-    private Dictionary<Tech, Button> _studies => _research.Catalog == ResearchProgress.GamblerTree
+    private Dictionary<Tech, Button> _studies => _gardener ? _gardenStudies : _research.Catalog == ResearchProgress.GamblerTree
         ? _gamblerStudies : _research.Catalog == ResearchProgress.DruidTree ? _druidStudies : _engineerStudies;
     private PanelContainer _studyTip = null!;
     private Tech? _inspectedStudy;
@@ -98,7 +98,7 @@ public partial class Main : Control
     private int _health;
     private static readonly BaseCombatStats StartingStats = new();
     private bool _druid, _gambler;
-    private Module StartingEquipment => _druid ? DruidTotems.Modules[0] : _gambler ? GamblerKit.Cards : StartingWeapon;
+    private Module StartingEquipment => _gardener ? GardenerPlants.Catalog[0].Mature : _druid ? DruidTotems.Modules[0] : _gambler ? GamblerKit.Cards : StartingWeapon;
     private static Module StartingWeapon => Module.Catalog[0];
     private BaseCombatStats _baseStats = StartingStats;
     private BaseCombatStats _loadoutStats = StartingStats;
@@ -173,8 +173,9 @@ public partial class Main : Control
         _action.Pressed += StartWave;
         var baseChoice = GetNode<Button>("CharacterSelect/Roster/Choices/MiningBase");
         var druidChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Druid");
+        var gardenChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Gardener");
         var gamblerChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Gambler");
-        Button SelectedCharacter() => _gambler ? gamblerChoice : _druid ? druidChoice : baseChoice;
+        Button SelectedCharacter() => _gardener ? gardenChoice : _gambler ? gamblerChoice : _druid ? druidChoice : baseChoice;
         var deploy = GetNode<Button>("CharacterSelect/StatsPanel/Confirm");
         var version = GetNode<Button>("MainMenu/Version");
         version.Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
@@ -191,6 +192,8 @@ public partial class Main : Control
             druidChoice.ButtonPressed = false;
             gamblerChoice.ButtonPressed = false;
             _druid = _gambler = false;
+            _gardener = false;
+            gardenChoice.ButtonPressed = false;
             RefreshProfile();
             ShowScreen("CharacterSelect", "Roster/Choices/MiningBase");
         };
@@ -218,13 +221,15 @@ public partial class Main : Control
         {
             _druid = druidChoice.ButtonPressed;
             _gambler = gamblerChoice.ButtonPressed;
+            _gardener = gardenChoice.ButtonPressed;
             RefreshProfile();
-            bool chosen = baseChoice.ButtonPressed || _druid || _gambler;
+            bool chosen = baseChoice.ButtonPressed || _druid || _gambler || _gardener;
             deploy.Disabled = !chosen;
             deploy.FocusMode = chosen ? FocusModeEnum.All : FocusModeEnum.None;
         }
         baseChoice.Toggled += SelectCharacter;
         druidChoice.Toggled += SelectCharacter;
+        gardenChoice.Toggled += SelectCharacter;
         gamblerChoice.Toggled += SelectCharacter;
         var difficultyPage = GetNode<DifficultySelect>("DifficultySelect");
         deploy.Pressed += () =>
@@ -248,14 +253,14 @@ public partial class Main : Control
             profile.GetNode<TextureRect>("Portrait").Texture = chosen.Icon;
             profile.GetNode<Label>("Character").Text = chosen.Text;
             ShowLuck("CharacterSelect/StatsPanel/Luck", GamblerKit.LuckAt(1));
-            profile.GetNode<Label>("Description").Text = _gambler ? "Roll 5D6 for ore and 2D4 for RP. No mining."
+            profile.GetNode<Label>("Description").Text = _gardener ? "Grow seeds into larger plants. Defend through shields and retaliation." : _gambler ? "Roll 5D6 for ore and 2D4 for RP. No mining."
                 : _druid ? "Totems summon animals throughout each wave."
                 : "A standard engineering site that can upgrade weapons.\nStarts with one immovable mining device.";
             var row = profile.GetNode<Control>("StartingWeapon");
             row.GetNode<TextureRect>("Icon").Texture = StartingEquipment.Icon;
-            row.GetNode<Label>("Name").Text = _druid ? $"{StartingEquipment.Name} ×2"
+            row.GetNode<Label>("Name").Text = _gardener ? UiText.Translate("2 mature vines + 1 mature nut") : _druid ? $"{StartingEquipment.Name} ×2"
                 : _gambler ? $"{StartingEquipment.Name} + {GamblerKit.StartingCoil.Name}" : StartingEquipment.Name;
-            row.TooltipText = _druid ? DruidTotems.Tooltip(StartingEquipment, StartingStats)
+            row.TooltipText = _gardener ? UiText.Translate("2 mature vines + 1 mature nut") : _druid ? DruidTotems.Tooltip(StartingEquipment, StartingStats)
                 : StartingStats.WeaponTooltip(StartingEquipment, _gambler ? GamblerKit.StartingCoil.AdjacentDamage : 0);
             ShowBaseStats(GetNode<GridContainer>("CharacterSelect/StatsPanel/Stats"), StartingStats);
         }
@@ -318,6 +323,8 @@ public partial class Main : Control
         BindStudies("DruidStudies", ResearchProgress.DruidTree.Keys, _druidStudies);
         BindStudies("GamblerStudies", ResearchProgress.GamblerTree.Keys, _gamblerStudies);
         BindCodex();
+        BindStudies("GardenerStudies", GardenerPlants.Research.Keys, _gardenStudies);
+        GetNode<GardenGrowthPreview>("Shop/GardenGrowthPreview").Game = this;
         ShowMenu();
         if (DisplayServer.GetName() == "headless" && OS.GetCmdlineUserArgs().Contains("--release-smoke"))
             VerifyReleaseVersion();
@@ -608,6 +615,7 @@ public partial class Main : Control
             upgrade.Disabled = _gold < item.Module.NextUpgradeCost;
         }
         _menuPanel.Size = new Vector2(_menuPanel.Size.X, upgrade.Visible ? 238 : 201);
+        SetPlantMenuDescription(item);
         _menuPanel.Position = _moduleMenu.GetLocalMousePosition().Clamp(Vector2.Zero, _moduleMenu.Size - _menuPanel.Size);
         _moduleMenu.Show();
         return true;
@@ -670,7 +678,7 @@ public partial class Main : Control
     }
 
     private bool CanOrderUpgrade(ModuleSlot slot, PlacedModule item) =>
-        !_druid && IsPreparing && slot.InBackpack && _research.Has(Tech.Workshop) &&
+        !_druid && !_gardener && IsPreparing && slot.InBackpack && _research.Has(Tech.Workshop) &&
         item.Module.CanUpgrade && !item.IsUpgrading;
 
     private void UpgradeWeapon()
@@ -719,7 +727,7 @@ public partial class Main : Control
             (link.Booster.Module.DeviceScene == "AmplifierCoil" ? link.Contacts.Length : 1));
     private int DeviceIncome(PlacedModule item) => EffectiveDevice(item.Module).Income;
     private int ScienceIncome() => _druid || _gambler ? 0 : 1 + _backpack.Items.Sum(item => item.Module.Science);
-    private bool HasWeapon() => _backpack.Items.Any(item => item.Module.IsArmament);
+    private bool HasWeapon() => _backpack.Items.Any(item => item.Module.IsArmament || (_gardener && GardenerPlants.Find(item.Module)?.Kind is PlantKind.Thorn or PlantKind.Pod));
 
     private bool CanShop => IsPreparing && _screen.Name != "Codex" && !_moduleMenu.Visible && _cellTrade == CellTrade.None;
     private bool CanRefreshShop => CanShop && (_freeRefreshes > 0 || _gold >= ShopStock.RefreshCost) &&
@@ -753,7 +761,7 @@ public partial class Main : Control
             int requiredTier = study.Headquarters ? study.Tier - 1 : study.Tier;
             status = UiText.Format("{0} RP", study.Cost);
             if (_research.Tier < requiredTier)
-                status += UiText.Format(_druid ? "  /  Requires Grove {0}" : "  /  Requires Base {0}",
+                status += UiText.Format(_gardener ? "  /  Requires Greenhouse {0}" : _druid ? "  /  Requires Grove {0}" : "  /  Requires Base {0}",
                     new[] { "I", "II", "III", "IV" }[requiredTier - 1]);
             else if (tech == Tech.LastChance && !_research.MeetsPrerequisite(tech))
                 status += UiText.Translate("  /  Requires either branch");
@@ -970,6 +978,7 @@ public partial class Main : Control
                 ? stats.WeaponTooltip(module, bonus)
                 : $"{module.Name}\n{module.Describe(item.PassiveWaveClears)}";
             if (module.Effect is { } effect) tooltip += "\n" + EffectHint(effect);
+            if (GardenerPlants.IsGarden(module)) { tooltip = GardenerPlants.Tooltip(item); detail = GardenerPlants.Find(module) == null ? detail : GardenerPlants.IsMature(module) ? UiText.Translate("Mature") : $"{GardenerPlants.ProgressOf(item)}/2"; }
             if (module.Passive is { Growth: > 0 } growth) tooltip += "\n" + growth.GrowthDescription;
             if (!item.IsFixed) tooltip += $"\n{module.TierName}";
             slot.ShowModule(item, item.IsUpgrading ? "OFF" : detail,
@@ -982,6 +991,7 @@ public partial class Main : Control
 
     private void ShowBaseStats(GridContainer grid, BaseCombatStats stats)
     {
+        if (_gardener) { ShowGardenStats(grid, stats); return; }
         void SetStat(string node, StatSymbol symbol, string amount)
         {
             var icon = grid.GetNode<TextureRect>(node + "Icon");
@@ -1003,7 +1013,7 @@ public partial class Main : Control
     {
         RefreshEquipmentStats();
         ShowBaseStats(GetNode<GridContainer>("Shop/BaseStatsPanel/Stats"), _loadoutStats);
-        LabelAt("Shop/BaseStatsPanel/Title").Text = _druid ? "Summon stats" : "Base stats";
+        LabelAt("Shop/BaseStatsPanel/Title").Text = _gardener ? "Garden stats" : _druid ? "Summon stats" : "Base stats";
         RefreshSlots(_slots, EquippedBoostLinks());
         for (int i = 0; i < _shelves.Length; i++)
             _shelves[i].ShowStock(_stock, i * ShopStock.PerShelf, CanBuy, EffectiveDevice, _difficulty,
@@ -1044,7 +1054,7 @@ public partial class Main : Control
         if (_researchPanel.Visible && _inspectedStudy is Tech inspected) InspectStudy(inspected);
 
         _action.Disabled = !CanShop || !HasWeapon();
-        _action.TooltipText = CanShop && _action.Disabled ? UiText.Translate("Equip a weapon.") : "";
+        _action.TooltipText = CanShop && _action.Disabled ? UiText.Translate(_gardener ? "Equip a retaliation plant." : "Equip a weapon.") : "";
         RefreshHeader();
     }
 
@@ -1092,24 +1102,27 @@ public partial class Main : Control
         _backpack.Add(new PlacedModule(StartingEquipment, new Vector2I(2, 1)));
         if (_druid) _backpack.Add(new PlacedModule(StartingEquipment, new Vector2I(1, 3)));
         if (_gambler) _backpack.Add(new PlacedModule(GamblerKit.StartingCoil, new Vector2I(1, 1)));
+        if (_gardener) StartGarden();
         _wave = 0;
         _previousElite = null;
         _gold = 16;
         _baseStats = StartingStats with { SpeedAffectsSummonsOnly = _druid };
         _loadoutStats = _baseStats;
         _health = MaxHealth;
-        _research.Reset(_druid, _gambler);
+        _research.Reset(_druid, _gambler, _gardener);
         RecordCodexStart();
         _souls = 0;
         _inspectedStudy = null;
-        _researchPanel.GetNode<Control>("Studies").Visible = !_druid && !_gambler;
+        _researchPanel.GetNode<Control>("Studies").Visible = !_druid && !_gambler && !_gardener;
         _researchPanel.GetNode<Control>("GamblerStudies").Visible = _gambler;
         _researchPanel.GetNode<Control>("DruidStudies").Visible = _druid;
-        _researchPanel.GetNode<Node2D>("Branches").Visible = !_druid && !_gambler;
+        _researchPanel.GetNode<Node2D>("Branches").Visible = !_druid && !_gambler && !_gardener;
         _freeRefreshes = 0;
         _armoryOffer = null;
         _stock.Druid = _druid;
         _stock.Gambler = _gambler;
+        _researchPanel.GetNode<Control>("GardenerStudies").Visible = _gardener;
+        _stock.Gardener = _gardener;
         _stock.Reset();
         _researchPanel.Hide();
         _phase = Phase.Preparing;
@@ -1128,6 +1141,7 @@ public partial class Main : Control
         _repairPerTick = EquippedCount("RepairStation") * 6;
         _repairElapsed = 0;
         _revivalGrace = 0;
+        PrepareGardenCombat();
         _waveKills = _waveExperience = _waveSoulResearch = _waveMinedOre = 0;
         _collectors.Clear();
         if (_history != null)
@@ -1173,7 +1187,7 @@ public partial class Main : Control
                 device.GetNodeOrNull<AnimationPlayer>("AnimationPlayer")?.Play("work");
         }
         foreach (var link in links)
-            _formation.ConnectDevices(_devices[link.Booster], _devices[link.Weapon]);
+            if (!_gardener) _formation.ConnectDevices(_devices[link.Booster], _devices[link.Weapon]);
 
         _phase = Phase.Fighting;
         _activeWave = Balance.ForWave(_wave);
@@ -1185,9 +1199,9 @@ public partial class Main : Control
         _spawned = _generatedEnemies = 0;
         PrepareEncounter();
         RefreshSlots(_battleSlots, links);
-        GetNode<TextureRect>("Battle/Columns/Loadout/EngineerBackdrop").Visible = !_druid && !_gambler;
+        GetNode<TextureRect>("Battle/Columns/Loadout/EngineerBackdrop").Visible = !_druid && !_gambler && !_gardener;
         GetNode<TextureRect>("Battle/Columns/Loadout/GamblerBackdrop").Visible = _gambler;
-        GetNode<TextureRect>("Battle/Columns/Loadout/DruidBackdrop").Visible = _druid;
+        GetNode<TextureRect>("Battle/Columns/Loadout/DruidBackdrop").Visible = _druid || _gardener;
         ShowScreen("Battle");
         RefreshHeader();
         RefreshBattleStatus();
@@ -1214,6 +1228,7 @@ public partial class Main : Control
         else if (previousSeconds > 0)
             HideSpawnWarnings();
         TickSummons(dt);
+        TickGarden(dt);
         UpdateEnemyResonance();
         // A queen can append newborns during this tick. They move on the next one.
         for (int i = 0, count = _enemies.Count; i < count; i++)
@@ -1228,13 +1243,15 @@ public partial class Main : Control
                     {
                         if (recipient.Position.DistanceTo(strike.Target) <= 30) recipient.TakeHit(strike.Damage);
                     }
-                    else TakeContactDamage(strike.Damage, strike.IsContact);
+                    else { TakeContactDamage(strike.Damage, strike.IsContact); GardenRetaliate(enemy, strike.Damage); }
                 }
             }
             else
             {
                 if (_time == 0 && enemy.IsPatrolling) enemy.EndPatrol(EnemyContact(enemy.Position));
-                TakeContactDamage(enemy.Advance(dt));
+                int contactDamage = enemy.Advance(dt);
+                TakeContactDamage(contactDamage);
+                GardenRetaliate(enemy, contactDamage);
             }
         }
 
@@ -1632,6 +1649,7 @@ public partial class Main : Control
                     if (item.PassiveWaveClears % 2 == 0) _runLuck++;
                 }
             }
+            if (_gardener) _gardenGrowth = GardenerPlants.ClearWave(_backpack, _storage);
             payout = dice?.Sum() ?? Balance.BaseGold(_wave);
             science = researchDice?.Sum() ?? ScienceIncome();
             _gold += payout;

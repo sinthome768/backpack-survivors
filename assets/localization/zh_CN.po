@@ -1647,3 +1647,163 @@ msgstr "工程基地和德鲁伊可选，共 6 档难度。守住 15 波后可�
 
 msgid "Run History shows kills, income, HP and purchases by wave.\nThe Windows x64 installer includes automatic update checks at launch."
 msgstr "游戏历史可逐波查看击杀、收入、生命和购买记录。\n提供 Windows x64 安装包，启动时自动检查更新。"
+
+msgid "Gardener"
+msgstr "园丁"
+
+
+
+
+msgid "Seedling · Growth {0}/2"
+msgstr "幼苗 · 成长 {0}/2"
+
+msgid "Mature"
+msgstr "成熟"
+
+msgid "Mature footprint:"
+msgstr "成熟占格："
+
+
+msgid "Mother Root"
+msgstr "母根"
+
+msgid "Growth Tonic"
+msgstr "生长素"
+
+msgid "Garden stats"
+msgstr "植物属性"
+
+msgid "Equip a retaliation plant."
+msgstr "请装备反击植物。"
+
+msgid "Grow seeds into larger plants. Defend through shields and retaliation."
+msgstr "种下幼苗，为成熟后的植物预留空间。\n依靠护盾和反击守住基地。"
+
+msgid "2 mature vines + 1 mature nut"
+msgstr "两株成熟荆棘藤、一株成熟坚果"
+
+msgid "Reflect 5 damage when the base is hit."
+msgstr "基地受击时，对攻击者反击 5 点伤害。"
+
+msgid "Reflect 16 damage when the base is hit."
+msgstr "基地受击时，对攻击者反击 16 点伤害。"
+
+msgid "Start each wave with 10 shield."
+msgstr "每波开场提供 10 点护盾。"
+
+msgid "Start each wave with 60 shield."
+msgstr "每波开场提供 60 点护盾。"
+
+msgid "Restore 2 health every 5 seconds."
+msgstr "每 5 秒恢复 2 点生命。"
+
+msgid "Restore 6 health every 5 seconds."
+msgstr "每 5 秒恢复 6 点生命。"
+
+msgid "When hit, retaliate around the base for 10 damage. Cooldown: 2 seconds."
+msgstr "基地受击时对周围敌人造成 10 点伤害，冷却 2 秒。"
+
+msgid "When hit, retaliate around the base for 30 damage. Cooldown: 2 seconds."
+msgstr "基地受击时对周围敌人造成 30 点伤害，冷却 2 秒。"
+
+msgid "Produces 5 ore every 20 seconds. Contacting enemies take 3 damage per second."
+msgstr "每 20 秒产出 5 矿石。接触根系的敌人每秒受到 3 点伤害。"
+
+msgid "Adjacent seedlings gain one extra growth per cleared wave. Does not stack."
+msgstr "相邻幼苗每守过一波额外成长一次，同一株不叠加。"
+
+msgid "Seeds and growth tonic are available."
+msgstr "种子和生长素进入货池。"
+
+msgid "Unlock Burst Pods. Plant damage and shield +10% per greenhouse tier."
+msgstr "解锁爆裂种荚。每升一本，植物伤害与护盾增加 10%。"
+
+msgid "Plant damage and shield +10% per greenhouse tier."
+msgstr "每升一本，植物伤害与护盾增加 10%。"
+
+msgid "  /  Requires Greenhouse {0}"
+msgstr "  /  需要温室 {0}"
+
+msgid "Retaliation +3"
+msgstr "反击强度 +3"
+
+msgid "Starting shield +12"
+msgstr "开波护盾 +12"
+
+msgid "Plant damage +10%"
+msgstr "植物伤害 +10%"
+
+msgid "Restore +2 health every 5 seconds"
+msgstr "每 5 秒恢复生命 +2"
+
+msgid "Retaliation"
+msgstr "反击强度"
+
+msgid "Starting shield"
+msgstr "额外开波护盾"
+
+msgid "Plant damage"
+msgstr "植物伤害"
+
+msgid "Health per 5 seconds"
+msgstr "每 5 秒额外恢复"
+
+msgid "Base health"
+msgstr "基地生命上限"
+
+msgid "Waves to mature"
+msgstr "成熟所需波数"
+
+msgid "Thorn Vine"
+msgstr "荆棘藤"
+
+msgid "Thorn Vine Seed"
+msgstr "荆棘藤种子"
+
+msgid "Nut Shrub"
+msgstr "坚果灌木"
+
+msgid "Nut Shrub Seed"
+msgstr "坚果灌木种子"
+
+msgid "Dew Flower"
+msgstr "露珠花"
+
+msgid "Dew Flower Seed"
+msgstr "露珠花种子"
+
+msgid "Burst Pod"
+msgstr "爆裂种荚"
+
+msgid "Burst Pod Seed"
+msgstr "爆裂种荚种子"
+
+msgid "Ore Sprout"
+msgstr "矿芽"
+
+msgid "Ore Sprout Seed"
+msgstr "矿芽种子"
+
+msgid "Greenhouse I"
+msgstr "温室 I"
+
+msgid "Greenhouse II"
+msgstr "温室 II"
+
+msgid "Greenhouse III"
+msgstr "温室 III"
+
+msgid "Greenhouse IV"
+msgstr "温室 IV"
+
+msgid "Grows automatically after a cleared wave. Moves to storage if equipment space is blocked."
+msgstr "守过波次后自动生长，装备区空间不足时移入仓库。"
+
+msgid "If storage also has no room, growth waits until a later wave."
+msgstr "仓库也放不下时保留进度，之后波末重试。"
+
+msgid "Plants matured: {0} · Moved to storage: {1}"
+msgstr "成熟植物：{0} · 移入仓库：{1}"
+
+msgid "No room in either grid: {0} waiting"
+msgstr "装备区和仓库均无空间：{0} 株等待生长"
