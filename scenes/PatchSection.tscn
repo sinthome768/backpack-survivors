@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="PatchSection" type="VBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="Topic" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.29, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="Body" type="Label" parent="."]
+layout_mode = 2
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3

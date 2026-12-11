@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/MainMenu.tscn" id="MainMenu"]
 [ext_resource type="PackedScene" path="res://scenes/Codex.tscn" id="Codex"]
 [ext_resource type="PackedScene" path="res://scenes/History.tscn" id="History"]
+[ext_resource type="PackedScene" path="res://scenes/PatchNotes.tscn" id="PatchNotes"]
 [ext_resource type="PackedScene" path="res://scenes/MortarShell.tscn" id="MortarShell"]
 [ext_resource type="PackedScene" path="res://scenes/PulseBolt.tscn" id="PulseBolt"]
 [ext_resource type="PackedScene" path="res://scenes/Results.tscn" id="Results"]
@@ -68,6 +69,10 @@ visible = false
 layout_mode = 1
 
 [node name="History" parent="." instance=ExtResource("History")]
+visible = false
+layout_mode = 1
+
+[node name="PatchNotes" parent="." instance=ExtResource("PatchNotes")]
 visible = false
 layout_mode = 1
 

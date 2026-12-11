@@ -1568,3 +1568,73 @@ msgstr "母虫幼虫"
 
 msgid "Keeps attacking after the Brood Queen dies."
 msgstr "由晶巢母虫孵化，母虫死亡后仍会继续进攻。"
+
+msgid "Checking for updates"
+msgstr "正在检查更新"
+
+msgid "Downloading update"
+msgstr "正在下载更新"
+
+msgid "Installing update"
+msgstr "正在安装更新"
+
+msgid "Update failed"
+msgstr "更新失败"
+
+msgid "Continue playing"
+msgstr "继续游戏"
+
+# 更新日志
+msgid "Patch Notes"
+msgstr "更新日志"
+
+msgid "Content Updates"
+msgstr "内容更新"
+
+msgid "Bug Fixes"
+msgstr "Bug 修复"
+
+msgid "Quality of Life"
+msgstr "体验优化"
+
+msgid "Patch notes and automatic updates"
+msgstr "更新日志与自动更新"
+
+msgid "Select the version in the bottom right of the main menu to read current and past patch notes."
+msgstr "点击主菜单右下角的版本号，查看本次及往期更新。"
+
+msgid "Fixed module icons shifting on hover when there were no stats to show."
+msgstr "修复了悬停无数值模块时图标偏移的问题。"
+
+msgid "Starting with this version, the Windows main menu shows download progress. If an update fails, you can keep playing."
+msgstr "从本版起，Windows 版在主菜单显示更新进度。更新失败时可继续游戏。"
+
+msgid "The Gambler, Codex and cell trading"
+msgstr "赌徒、图鉴与装备格买卖"
+
+msgid "The Gambler rolls 5D6 for ore and 2D4 for research after each win. Upgrade dice one at a time.\nEffects boost adjacent Card Shooters and Dice Revolvers. Luck improves your odds of revival with Last Chance.\nBuy cells for 20, 24, then 30 ore and up. Sell one empty cell per wave for 20 ore.\nThe Codex tracks 58 modules, characters, summons, enemies and research across runs.\nEnemy HP drops in waves 1–4 and is halved in wave 1. Bonus HP rises from 1% to 10% over waves 6–15.\nEngineering Base attack speed and damage upgrades rise from 10% to 15%. Mortar damage rises from 22 to 25, Heavy Mortar from 50 to 55.\nDruid research now costs 25 souls instead of 20, or 22 instead of 18 with Soul Gathering. Summon rate and damage upgrades drop from 10% to 7%.\nAnimals need 40 and 72 XP for levels 4 and 5, up from 32 and 56. Split Nest spawns 2 offspring instead of 3."
+msgstr "新增赌徒，无法采矿。每波胜利后掷骰赚取矿石（5D6）和科研点（2D4），骰子可逐颗升级。\n特效模块强化相邻的飞牌器和骰子左轮。幸运越高，「死里逃生」复活概率越高。\n所有角色均可买卖装备格。前三格依次花费 20、24、30 矿石，每波可卖一个空格换回 20 矿石。\n新增图鉴，跨局记录 58 件模块及角色、召唤物、敌人和科技的收集进度。\n前 4 波敌人生命下调，首波减半。第 6 至 15 波额外生命从 1% 逐波增至 10%。\n工程基地攻速和伤害倍率升级从 10% 提至 15%。迫击炮伤害从 22 提至 25，重型迫击炮从 50 提至 55。\n德鲁伊每点科研所需灵魂从 20 增至 25，「聚魂」后从 18 增至 22。召唤速度和伤害倍率升级从 10% 降至 7%。\n动物升至 4、5 级所需经验从 32、56 增至 40、72。裂生巢的幼崽从 3 只减至 2 只。"
+
+msgid "Added an optional CRT filter and clearer backpack and storage grids. Hover over an Evolution totem to see targets and attack cooldowns."
+msgstr "新增可关闭的 CRT 滤镜，优化背包和仓库格线。悬停精英化图腾可查看动物的目标和攻击冷却。"
+
+msgid "More reliable update checks"
+msgstr "自动更新修复"
+
+msgid "Fixed update checks failing when GitHub hit its request limit."
+msgstr "修复 GitHub 请求次数受限时无法检查更新的问题。"
+
+msgid "Windows release checks"
+msgstr "Windows 发布检查"
+
+msgid "Windows builds now verify the main menu version before release."
+msgstr "Windows 版发布前自动核对主菜单版本号。"
+
+msgid "First Windows test build"
+msgstr "Windows 首测"
+
+msgid "Choose the Engineering Base or Druid. Defend against 15 waves on six difficulties, then continue in Endless mode.\nBuild your defenses in a 5×5 backpack. Buy modules, expand and research upgrades between waves."
+msgstr "工程基地和德鲁伊可选，共 6 档难度。守住 15 波后可进入无尽模式。\n在 5×5 背包里布置防线，波间购买模块、扩建背包、研究科技。"
+
+msgid "Run History shows kills, income, HP and purchases by wave.\nThe Windows x64 installer includes automatic update checks at launch."
+msgstr "游戏历史可逐波查看击杀、收入、生命和购买记录。\n提供 Windows x64 安装包，启动时自动检查更新。"

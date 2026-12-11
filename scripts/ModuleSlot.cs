@@ -151,7 +151,7 @@ public partial class ModuleSlot : PanelContainer
 
     internal void ShowEquipmentHover(bool hovered)
     {
-        _detail.Visible = hovered;
+        _detail.Visible = hovered && !string.IsNullOrWhiteSpace(_detail.Text);
         _style.BgColor = hovered ? _cellFill.Lerp(_style.BorderColor, 0.08f) : _cellFill;
         if (DisplayedItem is not { } item) return;
         int borderWidth = GetThemeConstant(hovered ? "hover_outline_width" : "outline_width", "ModuleFootprint");

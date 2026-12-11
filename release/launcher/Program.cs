@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using Velopack;
-using Velopack.Sources;
 
 VelopackApp.Build().SetAutoApplyOnStartup(false).Run();
 
@@ -8,31 +7,13 @@ using var instance = new Mutex(true, @"Local\BackpackSurvivorsLauncher", out boo
 if (!firstInstance)
     return 0;
 
-try
-{
-    var updater = new UpdateManager(new SimpleWebSource(
-        "https://github.com/sinthome768/backpack-survivors/releases/latest/download/"));
-    if (updater.IsInstalled)
-    {
-        var update = updater.CheckForUpdatesAsync().GetAwaiter().GetResult();
-        if (update != null)
-        {
-            updater.DownloadUpdatesAsync(update).GetAwaiter().GetResult();
-            updater.ApplyUpdatesAndRestart(update, args);
-        }
-    }
-}
-catch (Exception error)
-{
-    Trace.TraceWarning("Update check or download failed: {0}", error.Message);
-}
-
 var game = new ProcessStartInfo
 {
     FileName = Path.Combine(AppContext.BaseDirectory, "BackpackSurvivorsGame.exe"),
     WorkingDirectory = AppContext.BaseDirectory,
     UseShellExecute = false,
 };
+game.Environment["BACKPACK_SURVIVORS_LAUNCHER_PID"] = Environment.ProcessId.ToString();
 foreach (string arg in args)
     game.ArgumentList.Add(arg);
 

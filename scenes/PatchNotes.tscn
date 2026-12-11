@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/PatchNotes.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="button"]
+[ext_resource type="PackedScene" path="res://scenes/PatchVersion.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/PatchSection.tscn" id="section"]
+
+[node name="PatchNotes" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("page")
+VersionScene = ExtResource("row")
+SectionScene = ExtResource("section")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.041, 0.044, 0.052, 1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 58.0
+offset_top = 36.0
+offset_right = 700.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 40
+text = "Patch Notes"
+
+[node name="Back" type="Button" parent="."]
+offset_left = 1090.0
+offset_top = 48.0
+offset_right = 1222.0
+offset_bottom = 94.0
+theme_type_variation = &"RetroCompact"
+text = "Back"
+script = ExtResource("button")
+
+[node name="List" type="ScrollContainer" parent="."]
+offset_left = 58.0
+offset_top = 123.0
+offset_right = 342.0
+offset_bottom = 664.0
+horizontal_scroll_mode = 0
+
+[node name="Versions" type="VBoxContainer" parent="List"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Paper" type="ColorRect" parent="."]
+offset_left = 362.0
+offset_top = 123.0
+offset_right = 1222.0
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.071, 0.070, 0.076, 1)
+
+[node name="Heading" type="Label" parent="Paper"]
+offset_left = 30.0
+offset_top = 16.0
+offset_right = 830.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 32
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Paper"]
+offset_left = 30.0
+offset_top = 76.0
+offset_right = 830.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.33, 0.29, 0.23, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="Paper"]
+offset_left = 30.0
+offset_top = 96.0
+offset_right = 844.0
+offset_bottom = 518.0
+horizontal_scroll_mode = 0
+focus_mode = 2
+
+[node name="Inset" type="MarginContainer" parent="Paper/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 18
+
+[node name="Sections" type="VBoxContainer" parent="Paper/Scroll/Inset"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 22

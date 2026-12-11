@@ -170,7 +170,15 @@ public partial class Main : Control
         var gamblerChoice = GetNode<Button>("CharacterSelect/Roster/Choices/Gambler");
         Button SelectedCharacter() => _gambler ? gamblerChoice : _druid ? druidChoice : baseChoice;
         var deploy = GetNode<Button>("CharacterSelect/StatsPanel/Confirm");
-        LabelAt("MainMenu/Version").Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
+        var version = GetNode<Button>("MainMenu/Version");
+        version.Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
+        var notes = GetNode<PatchNotes>("PatchNotes");
+        version.Pressed += () =>
+        {
+            notes.OpenLatest();
+            ShowScreen("PatchNotes", "Back");
+        };
+        notes.GetNode<Button>("Back").Pressed += ClosePatchNotes;
         GetNode<Button>("MainMenu/Play").Pressed += () =>
         {
             baseChoice.ButtonPressed = false;
@@ -312,17 +320,23 @@ public partial class Main : Control
     private async void VerifyReleaseVersion()
     {
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        var version = LabelAt("MainMenu/Version");
+        var version = GetNode<Button>("MainMenu/Version");
         var bounds = version.GetGlobalRect();
         var viewport = GetViewportRect();
         if (!version.IsVisibleInTree() || !viewport.Encloses(bounds) || bounds.GetCenter().X <= viewport.GetCenter().X ||
             bounds.GetCenter().Y <= viewport.GetCenter().Y)
         {
-            GD.PushError($"Version label is outside the main menu's bottom-right corner: {bounds} in {viewport}");
+            GD.PushError($"Version button is outside the main menu's bottom-right corner: {bounds} in {viewport}");
             GetTree().Quit(1);
             return;
         }
         GD.Print($"Release main menu: {version.Text}, language: {TranslationServer.GetLocale()}, bounds: {bounds}");
+        var updatePanel = GetNode<MenuUpdateStatus>("MainMenu/UpdateStatus");
+        if (updatePanel.IsVisibleInTree())
+        {
+            bool canPlay = !GetNode<Button>("MainMenu/Play").Disabled;
+            GD.Print($"Release update panel: {updatePanel.Message}, Start enabled: {canPlay}");
+        }
         await StopMusicForExit();
         GetTree().Quit();
     }
@@ -341,7 +355,14 @@ public partial class Main : Control
         }
     }
 
-    private async void QuitGame()
+    internal void QuitForUpdate(System.Action scheduleUpdate)
+    {
+        if (_quitting) return;
+        scheduleUpdate();
+        QuitGame();
+    }
+
+    internal async void QuitGame()
     {
         if (_quitting) return;
         _quitting = true;
@@ -421,6 +442,7 @@ public partial class Main : Control
 
     private void CloseSettings() => ShowScreen("MainMenu", "Settings");
     private void CloseHistory() => ShowScreen("MainMenu", "History");
+    private void ClosePatchNotes() => ShowScreen("MainMenu", "Version");
     private void CloseVideoSettings() => ShowScreen("Settings", "Video");
 
     private ModuleGrid Grid(bool equipped) => equipped ? _backpack : _storage;
@@ -815,6 +837,8 @@ public partial class Main : Control
             CloseVideoSettings();
         else if (_screen.Name == "History")
             CloseHistory();
+        else if (_screen.Name == "PatchNotes")
+            ClosePatchNotes();
         else if (_screen.Name == "Codex")
             CloseCodex();
         else

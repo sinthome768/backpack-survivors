@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+[ext_resource type="Script" path="res://scripts/MenuUpdateStatus.cs" id="update_status"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/weathered_temple.png" id="frame"]
 [ext_resource type="Texture2D" path="res://assets/ui/tiny-lore/icons/icon_lit_torch.png" id="torch"]
@@ -16,6 +17,32 @@ texture_margin_left = 36.0
 texture_margin_top = 36.0
 texture_margin_right = 36.0
 texture_margin_bottom = 36.0
+
+[sub_resource type="StyleBoxFlat" id="UpdateDialog"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.085, 0.082, 0.09, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.67, 0.56, 0.39, 1)
+
+[sub_resource type="StyleBoxFlat" id="UpdateTrack"]
+bg_color = Color(0.13, 0.125, 0.132, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.28, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="UpdateFill"]
+bg_color = Color(0.76, 0.44, 0.14, 1)
+
+[sub_resource type="Theme" id="UpdateSegmentsTheme"]
+Panel/styles/panel = SubResource("UpdateTrack")
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -115,22 +142,214 @@ offset_bottom = 556.0
 text = "Quit"
 theme_type_variation = &"RetroCompact"
 
-[node name="Version" type="Label" parent="."]
+[node name="Version" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -192.0
-offset_top = -44.0
-offset_right = -24.0
-offset_bottom = -20.0
+offset_left = -116.0
+offset_top = -52.0
+offset_right = -16.0
+offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "Patch Notes"
+theme_type_variation = &"RetroCompact"
+theme_override_colors/font_color = Color(0.72, 0.69, 0.63, 1)
+theme_override_font_sizes/font_size = 20
+alignment = 2
+flat = true
+script = ExtResource("feedback_button")
+
+[node name="UpdateStatus" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("update_status")
+FilledSegment = SubResource("UpdateFill")
+
+[node name="Backdrop" type="ColorRect" parent="UpdateStatus"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="UpdateStatus"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="UpdateStatus/Center"]
+custom_minimum_size = Vector2(416, 176)
+layout_mode = 2
+theme_override_styles/panel = SubResource("UpdateDialog")
+
+[node name="Contents" type="VBoxContainer" parent="UpdateStatus/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="UpdateMessage" type="Label" parent="UpdateStatus/Center/Panel/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="UpdateProgress" type="HBoxContainer" parent="UpdateStatus/Center/Panel/Contents"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="UpdateSegments" type="HBoxContainer" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = SubResource("UpdateSegmentsTheme")
+theme_override_constants/separation = 3
+
+[node name="Segment01" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment02" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment03" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment04" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment05" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment06" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment07" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment08" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment09" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment10" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment11" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment12" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment13" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment14" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment15" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment16" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment17" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment18" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment19" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Segment20" type="Panel" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress/UpdateSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="UpdatePercentage" type="Label" parent="UpdateStatus/Center/Panel/Contents/UpdateProgress"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
 auto_translate_mode = 2
-theme_override_colors/font_color = Color(0.60, 0.59, 0.56, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 20
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="UpdateQuit" type="Button" parent="UpdateStatus/Center/Panel/Contents"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"
+theme_type_variation = &"RetroCompact"
+script = ExtResource("feedback_button")
+
+[node name="UpdateContinue" type="Button" parent="UpdateStatus/Center/Panel/Contents"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(144, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue playing"
+theme_type_variation = &"RetroPrimary"
+script = ExtResource("feedback_button")

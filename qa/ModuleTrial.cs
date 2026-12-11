@@ -83,6 +83,7 @@ public partial class Main
         var start = Slot(false, gun.Origin);
         var end = Slot(false, gun.Origin + Vector2I.Right);
         var point = Hover(end);
+        Check(end.GetNode<Label>("Content/Artwork/Detail").IsVisibleInTree(), "Hover displays a weapon's damage");
         Click(point);
         Check(_storage.At(start.Cell) == gun, "Single click equipped the module");
         Rotate();
@@ -654,6 +655,8 @@ public partial class Main
                 slot.ShowEquipmentHover(true);
                 check(style.BorderColor.IsEqualApprox(border) && HasOutline(style, item.Shape, slot.Cell, 4),
                     $"Hovered footprint: {module.Name}, cell {slot.Cell}");
+                check(!slot.GetNode<Label>("Content/Artwork/Detail").Visible,
+                    $"Empty hover label occupied a row: {module.Name}, cell {slot.Cell}");
                 if (module.DeviceScene == "HeavyMortar")
                 {
                     var artwork = slot.GetNode<Control>("Content/Artwork");

@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="button"]
+
+[sub_resource type="StyleBoxFlat" id="Rest"]
+content_margin_left = 18.0
+content_margin_right = 14.0
+bg_color = Color(0.079, 0.077, 0.084, 1)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 18.0
+content_margin_right = 14.0
+bg_color = Color(0.145, 0.126, 0.111, 1)
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+content_margin_left = 18.0
+content_margin_right = 14.0
+bg_color = Color(0.22, 0.16, 0.105, 1)
+border_width_left = 4
+border_color = Color(1, 0.72, 0.29, 1)
+
+[node name="PatchVersion" type="Button"]
+custom_minimum_size = Vector2(0, 64)
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("Rest")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+toggle_mode = true
+alignment = 0
+script = ExtResource("button")
+
+[node name="Date" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -156.0
+offset_right = -18.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.73, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+vertical_alignment = 1

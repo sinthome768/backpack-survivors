@@ -67,6 +67,20 @@ public partial class Main
         for (int frame = 0; frame < 300 && InputLocked; frame++)
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Check(!InputLocked && _phase == Phase.Fighting, "enter battle");
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
+        foreach (var group in _battleSlots.Where(s => s.DisplayedItem != null).GroupBy(s => s.DisplayedItem))
+        {
+            var icons = group.Select(s => s.GetNode<TextureRect>("Content/Artwork/Icon")).ToArray();
+            var restingPositions = icons.Select(icon => icon.GlobalPosition).ToArray();
+            var hovered = group.Last();
+            hovered.EmitSignal(Control.SignalName.MouseEntered);
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            Check(group.All(s => !s.GetNode<Label>("Content/Artwork/Detail").Visible)
+                && icons.Select(icon => icon.GlobalPosition).SequenceEqual(restingPositions),
+                $"Hovering {group.Key!.Module.BaseName} introduced an empty row or moved its icon");
+            hovered.EmitSignal(Control.SignalName.MouseExited);
+        }
 
         var slot = _battleSlots.Single(s => s.Cell == Vector2I.Right);
         int Shown() => _eliteAnimalPreviews.Count(preview => preview.IsVisibleInTree());

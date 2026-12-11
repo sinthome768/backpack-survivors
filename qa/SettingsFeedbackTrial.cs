@@ -226,8 +226,9 @@ public partial class Main
         SpawnEnemy(NextEnemyKind(), new Vector2(366, 252));
         var enemy = _enemies.Single();
         enemy.IncomingMultiplier = 1.15m;
-        enemy.Hit(8, Vector2.Right);
-        Check(Popups().SequenceEqual(new[] { "9" }), "Damage popup should match rounded hit");
+        // Keep the wave-one crawler alive for the timer check below.
+        enemy.Hit(5, Vector2.Right);
+        Check(Popups().SequenceEqual(new[] { "6" }), "Damage popup should match rounded hit");
         foreach (var popup in _floatingText.GetChildren()) popup.Free();
         damage.ButtonPressed = false;
         resources.ButtonPressed = true;
