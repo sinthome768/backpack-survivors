@@ -1569,14 +1569,14 @@ msgstr "母虫幼虫"
 msgid "Keeps attacking after the Brood Queen dies."
 msgstr "由晶巢母虫孵化，母虫死亡后仍会继续进攻。"
 
-msgid "Checking for updates"
-msgstr "正在检查更新"
+msgid "Connecting"
+msgstr "正在连接"
 
 msgid "Downloading update"
 msgstr "正在下载更新"
 
-msgid "Installing update"
-msgstr "正在安装更新"
+msgid "Update complete, restarting"
+msgstr "更新完成，正在重启"
 
 msgid "Update failed"
 msgstr "更新失败"
@@ -1597,11 +1597,20 @@ msgstr "Bug 修复"
 msgid "Quality of Life"
 msgstr "体验优化"
 
+msgid "Update progress and patch notes"
+msgstr "自动更新提示与更新日志"
+
+msgid "The game shows this version's patch notes after a successful update."
+msgstr "更新成功并重启后，自动显示本次更新日志。"
+
+msgid "Improved automatic update progress messages.\nThe Windows game, launcher and installer now use the Engineer portrait as their icon."
+msgstr "优化了自动更新的进度提示。\nWindows 游戏、启动器和安装包的图标换成了工程师头像。"
+
 msgid "Backpack menu and new icon"
 msgstr "背包主菜单与新图标"
 
-msgid "The main menu is now a 6×4 backpack. Click a module to select it, then click it again to open it. Drag to move it. Press R or right-click to rotate.\nStars twinkle over a rocky plain. A ringed planet slowly brightens and dims as three bugs crawl across the ground."
-msgstr "主菜单变成了一个 6×4 的背包。单击选中模块，再点一次进入。拖动可重新摆放，按 R 或右键旋转。\n主菜单背景换成了星球荒原。星点交替闪烁，带环行星缓慢变亮变暗，三只小虫在地表爬行。"
+msgid "The main menu is now a 6×4 backpack. Click a module to select it, then click it again to open it. Drag to move it. Press R or right-click to rotate.\nImproved background visuals."
+msgstr "主菜单变成了一个 6×4 的背包。单击选中模块，再点一次进入。拖动可重新摆放，按 R 或右键旋转。\n优化了背景表现。"
 
 msgid "The Windows game, launcher and installer now share a colorful backpack icon."
 msgstr "Windows 游戏、启动器和安装包统一使用彩色背包图标。"

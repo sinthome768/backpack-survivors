@@ -14,7 +14,7 @@ Agent 开工前请从 [AGENTS.md](AGENTS.md) 进入，阅读 [项目注意事项
 
 ## Windows 安装与更新
 
-首次从 [GitHub Releases](https://github.com/sinthome768/backpack-survivors/releases/latest) 下载 `BackpackSurvivors-win-Setup.exe`。之后通过快捷方式启动游戏。主菜单打开后弹窗会检查更新，有新版本时显示分格进度条和下载百分比，安装后自动重启。检查和下载期间可以退出游戏。更新失败时可点「继续游戏」关闭弹窗并开局。点击主菜单右下角的版本号可查看[更新日志](CHANGELOG.md)，默认打开最新版本。选择其他版本查看当次改动，点击「返回」或按 Esc 回到主菜单。
+首次从 [GitHub Releases](https://github.com/sinthome768/backpack-survivors/releases/latest) 下载 `BackpackSurvivors-win-Setup.exe`。之后通过快捷方式启动游戏。主菜单弹窗依次显示「正在连接」「正在下载更新」「更新完成，正在重启」。下载期间可查看分格进度条和百分比，连接和下载时可以退出。更新成功后，游戏重启并弹出本次[更新日志](CHANGELOG.md)。查看完毕或遇到更新失败时，点击「继续游戏」返回主菜单。右下角的版本号也可打开更新日志，查看往期记录。
 
 发布时先更新 `project.godot` 的 `config/version`，按[项目注意事项](docs/项目注意事项.md)同步写好仓库和游戏内中英文更新日志。推送提交后，再单独推送同版本的 Git 标签（例如 `v0.1.1`）。GitHub Actions 会导出 Windows x64 版，验证主菜单的版本号，然后发布安装包和更新包。需要手动补跑时，在 Actions 的 Windows release 工作流中填写已经存在的版本标签。本地也可以运行 `release/Build-Windows.ps1`，传入 Godot .NET 的控制台可执行文件、Velopack CLI 和新的输出目录。
 
