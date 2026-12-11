@@ -1597,6 +1597,15 @@ msgstr "Bug 修复"
 msgid "Quality of Life"
 msgstr "体验优化"
 
+msgid "Backpack menu and new icon"
+msgstr "背包主菜单与新图标"
+
+msgid "The main menu is now a 6×4 backpack. Click a module to select it, then click it again to open it. Drag to move it. Press R or right-click to rotate.\nStars twinkle over a rocky plain. A ringed planet slowly brightens and dims as three bugs crawl across the ground."
+msgstr "主菜单变成了一个 6×4 的背包。单击选中模块，再点一次进入。拖动可重新摆放，按 R 或右键旋转。\n主菜单背景换成了星球荒原。星点交替闪烁，带环行星缓慢变亮变暗，三只小虫在地表爬行。"
+
+msgid "The Windows game, launcher and installer now share a colorful backpack icon."
+msgstr "Windows 游戏、启动器和安装包统一使用彩色背包图标。"
+
 msgid "Patch notes and automatic updates"
 msgstr "更新日志与自动更新"
 

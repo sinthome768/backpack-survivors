@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="Backpack Survivors"
-config/version="0.1.5"
+config/version="0.1.6"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
+config/icon="res://assets/pack/pack256.png"
+config/windows_native_icon="res://assets/pack/Backpack.ico"
 
 [display]
 

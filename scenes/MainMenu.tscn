@@ -1,22 +1,47 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
+[ext_resource type="Script" path="res://scripts/PackMenu.cs" id="menu"]
 [ext_resource type="Script" path="res://scripts/MenuUpdateStatus.cs" id="update_status"]
-
-[ext_resource type="Texture2D" path="res://assets/ui/hexany/Panels/Transparent/weathered_temple.png" id="frame"]
-[ext_resource type="Texture2D" path="res://assets/ui/tiny-lore/icons/icon_lit_torch.png" id="torch"]
-
 [ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://scenes/MenuLandscape.tscn" id="landscape"]
+[ext_resource type="Texture2D" path="res://assets/pack/satchel.png" id="satchel"]
+[ext_resource type="Texture2D" path="res://assets/pack/Play0.png" id="Play0"]
+[ext_resource type="Texture2D" path="res://assets/pack/markPlay.png" id="markPlay"]
+[ext_resource type="Texture2D" path="res://assets/pack/Play1.png" id="Play1"]
+[ext_resource type="Texture2D" path="res://assets/pack/Play2.png" id="Play2"]
+[ext_resource type="Texture2D" path="res://assets/pack/Play3.png" id="Play3"]
+[ext_resource type="Texture2D" path="res://assets/pack/Codex0.png" id="Codex0"]
+[ext_resource type="Texture2D" path="res://assets/pack/markCodex.png" id="markCodex"]
+[ext_resource type="Texture2D" path="res://assets/pack/Codex1.png" id="Codex1"]
+[ext_resource type="Texture2D" path="res://assets/pack/Codex2.png" id="Codex2"]
+[ext_resource type="Texture2D" path="res://assets/pack/Codex3.png" id="Codex3"]
+[ext_resource type="Texture2D" path="res://assets/pack/History0.png" id="History0"]
+[ext_resource type="Texture2D" path="res://assets/pack/markHistory.png" id="markHistory"]
+[ext_resource type="Texture2D" path="res://assets/pack/History1.png" id="History1"]
+[ext_resource type="Texture2D" path="res://assets/pack/History2.png" id="History2"]
+[ext_resource type="Texture2D" path="res://assets/pack/History3.png" id="History3"]
+[ext_resource type="Texture2D" path="res://assets/pack/Settings0.png" id="Settings0"]
+[ext_resource type="Texture2D" path="res://assets/pack/markSettings.png" id="markSettings"]
+[ext_resource type="Texture2D" path="res://assets/pack/Settings1.png" id="Settings1"]
+[ext_resource type="Texture2D" path="res://assets/pack/Quit0.png" id="Quit0"]
+[ext_resource type="Texture2D" path="res://assets/pack/markQuit.png" id="markQuit"]
 
-[sub_resource type="StyleBoxFlat" id="Surface"]
-bg_color = Color(0.071, 0.070, 0.076, 1)
-
-[sub_resource type="StyleBoxTexture" id="Border"]
-texture = ExtResource("frame")
-texture_margin_left = 36.0
-texture_margin_top = 36.0
-texture_margin_right = 36.0
-texture_margin_bottom = 36.0
+[ext_resource type="Texture2D" path="res://assets/pack/selCodex0.png" id="selCodex0"]
+[ext_resource type="Texture2D" path="res://assets/pack/selCodex1.png" id="selCodex1"]
+[ext_resource type="Texture2D" path="res://assets/pack/selCodex2.png" id="selCodex2"]
+[ext_resource type="Texture2D" path="res://assets/pack/selCodex3.png" id="selCodex3"]
+[ext_resource type="Texture2D" path="res://assets/pack/selHistory0.png" id="selHistory0"]
+[ext_resource type="Texture2D" path="res://assets/pack/selHistory1.png" id="selHistory1"]
+[ext_resource type="Texture2D" path="res://assets/pack/selHistory2.png" id="selHistory2"]
+[ext_resource type="Texture2D" path="res://assets/pack/selHistory3.png" id="selHistory3"]
+[ext_resource type="Texture2D" path="res://assets/pack/selPlay0.png" id="selPlay0"]
+[ext_resource type="Texture2D" path="res://assets/pack/selPlay1.png" id="selPlay1"]
+[ext_resource type="Texture2D" path="res://assets/pack/selPlay2.png" id="selPlay2"]
+[ext_resource type="Texture2D" path="res://assets/pack/selPlay3.png" id="selPlay3"]
+[ext_resource type="Texture2D" path="res://assets/pack/selQuit0.png" id="selQuit0"]
+[ext_resource type="Texture2D" path="res://assets/pack/selSettings0.png" id="selSettings0"]
+[ext_resource type="Texture2D" path="res://assets/pack/selSettings1.png" id="selSettings1"]
 
 [sub_resource type="StyleBoxFlat" id="UpdateDialog"]
 content_margin_left = 28.0
@@ -44,6 +69,8 @@ bg_color = Color(0.76, 0.44, 0.14, 1)
 [sub_resource type="Theme" id="UpdateSegmentsTheme"]
 Panel/styles/panel = SubResource("UpdateTrack")
 
+[sub_resource type="StyleBoxEmpty" id="Blank"]
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -53,94 +80,820 @@ grow_horizontal = 2
 grow_vertical = 2
 texture_filter = 1
 theme = ExtResource("theme")
+script = ExtResource("menu")
 
-[node name="Background" type="ColorRect" parent="."]
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.041, 0.044, 0.052, 1)
+[node name="Landscape" parent="." instance=ExtResource("landscape")]
 
-[node name="MenuSurface" type="Panel" parent="."]
-offset_left = 354.0
-offset_top = 130.0
-offset_right = 926.0
-offset_bottom = 590.0
+[node name="Backpack" type="TextureRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 720.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Surface")
-
-[node name="MenuBorder" type="Panel" parent="."]
-offset_left = 346.0
-offset_top = 122.0
-offset_right = 934.0
-offset_bottom = 598.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Border")
-
-[node name="Torch" type="TextureRect" parent="."]
-offset_left = 616.0
-offset_top = 161.0
-offset_right = 664.0
-offset_bottom = 209.0
-mouse_filter = 2
-texture = ExtResource("torch")
+texture = ExtResource("satchel")
 expand_mode = 1
-stretch_mode = 5
 
 [node name="Title" type="Label" parent="."]
-offset_left = 398.0
-offset_top = 211.0
-offset_right = 882.0
-offset_bottom = 281.0
+offset_left = 100.0
+offset_top = 19.0
+offset_right = 1180.0
+offset_bottom = 121.0
 mouse_filter = 2
-theme_override_font_sizes/font_size = 48
 text = "Backpack Survivors"
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Play" type="Button" parent="."]
-script = ExtResource("feedback_button")
-offset_left = 516.0
-offset_top = 286.0
-offset_right = 764.0
-offset_bottom = 332.0
+offset_left = 340.0
+offset_top = 196.0
+offset_right = 640.0
+offset_bottom = 396.0
+mouse_filter = 2
+flat = true
+shortcut_feedback = false
+theme_override_styles/normal = SubResource("Blank")
+theme_override_styles/hover = SubResource("Blank")
+theme_override_styles/pressed = SubResource("Blank")
+theme_override_styles/focus = SubResource("Blank")
+theme_override_styles/disabled = SubResource("Blank")
+
+[node name="Turn0" type="Control" parent="Play"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = true
+
+[node name="Surface" type="TextureRect" parent="Play/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Play0")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Play/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selPlay0")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Play/Turn0"]
+offset_left = 68.0
+offset_top = 51.0
+offset_right = 132.0
+offset_bottom = 115.0
+mouse_filter = 2
+texture = ExtResource("markPlay")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Play/Turn0"]
+offset_left = 4.0
+offset_top = 121.0
+offset_right = 196.0
+offset_bottom = 177.0
+mouse_filter = 2
 text = "Start"
-theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn1" type="Control" parent="Play"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 300.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Play/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 300.0
+mouse_filter = 2
+texture = ExtResource("Play1")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Play/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 300.0
+mouse_filter = 2
+texture = ExtResource("selPlay1")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Play/Turn1"]
+offset_left = 68.0
+offset_top = 51.0
+offset_right = 132.0
+offset_bottom = 115.0
+mouse_filter = 2
+texture = ExtResource("markPlay")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Play/Turn1"]
+offset_left = 4.0
+offset_top = 121.0
+offset_right = 196.0
+offset_bottom = 177.0
+mouse_filter = 2
+text = "Start"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn2" type="Control" parent="Play"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Play/Turn2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Play2")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Play/Turn2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selPlay2")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Play/Turn2"]
+offset_left = 168.0
+offset_top = 51.0
+offset_right = 232.0
+offset_bottom = 115.0
+mouse_filter = 2
+texture = ExtResource("markPlay")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Play/Turn2"]
+offset_left = 104.0
+offset_top = 121.0
+offset_right = 296.0
+offset_bottom = 177.0
+mouse_filter = 2
+text = "Start"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn3" type="Control" parent="Play"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 300.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Play/Turn3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 300.0
+mouse_filter = 2
+texture = ExtResource("Play3")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Play/Turn3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 300.0
+mouse_filter = 2
+texture = ExtResource("selPlay3")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Play/Turn3"]
+offset_left = 68.0
+offset_top = 151.0
+offset_right = 132.0
+offset_bottom = 215.0
+mouse_filter = 2
+texture = ExtResource("markPlay")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Play/Turn3"]
+offset_left = 4.0
+offset_top = 221.0
+offset_right = 196.0
+offset_bottom = 277.0
+mouse_filter = 2
+text = "Start"
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Codex" type="Button" parent="."]
-script = ExtResource("feedback_button")
-offset_left = 516.0
-offset_top = 342.0
-offset_right = 764.0
-offset_bottom = 388.0
+offset_left = 740.0
+offset_top = 196.0
+offset_right = 940.0
+offset_bottom = 396.0
+mouse_filter = 2
+flat = true
+shortcut_feedback = false
+theme_override_styles/normal = SubResource("Blank")
+theme_override_styles/hover = SubResource("Blank")
+theme_override_styles/pressed = SubResource("Blank")
+theme_override_styles/focus = SubResource("Blank")
+theme_override_styles/disabled = SubResource("Blank")
+
+[node name="Turn0" type="Control" parent="Codex"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = true
+
+[node name="Surface" type="TextureRect" parent="Codex/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Codex0")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Codex/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selCodex0")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Codex/Turn0"]
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("markCodex")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Codex/Turn0"]
+offset_left = 69.0
+offset_top = 20.0
+offset_right = 189.0
+offset_bottom = 80.0
+mouse_filter = 2
 text = "Codex"
-theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn1" type="Control" parent="Codex"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Codex/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Codex1")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Codex/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selCodex1")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Codex/Turn1"]
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("markCodex")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Codex/Turn1"]
+offset_left = 69.0
+offset_top = 20.0
+offset_right = 189.0
+offset_bottom = 80.0
+mouse_filter = 2
+text = "Codex"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn2" type="Control" parent="Codex"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Codex/Turn2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Codex2")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Codex/Turn2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selCodex2")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Codex/Turn2"]
+offset_left = 26.0
+offset_top = 134.0
+offset_right = 58.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("markCodex")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Codex/Turn2"]
+offset_left = 69.0
+offset_top = 120.0
+offset_right = 189.0
+offset_bottom = 180.0
+mouse_filter = 2
+text = "Codex"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn3" type="Control" parent="Codex"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Codex/Turn3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Codex3")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Codex/Turn3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selCodex3")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Codex/Turn3"]
+offset_left = 26.0
+offset_top = 134.0
+offset_right = 58.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("markCodex")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Codex/Turn3"]
+offset_left = 69.0
+offset_top = 120.0
+offset_right = 189.0
+offset_bottom = 180.0
+mouse_filter = 2
+text = "Codex"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="History" type="Button" parent="."]
-script = ExtResource("feedback_button")
-offset_left = 516.0
-offset_top = 398.0
-offset_right = 764.0
-offset_bottom = 444.0
+offset_left = 340.0
+offset_top = 396.0
+offset_right = 540.0
+offset_bottom = 596.0
+mouse_filter = 2
+flat = true
+shortcut_feedback = false
+theme_override_styles/normal = SubResource("Blank")
+theme_override_styles/hover = SubResource("Blank")
+theme_override_styles/pressed = SubResource("Blank")
+theme_override_styles/focus = SubResource("Blank")
+theme_override_styles/disabled = SubResource("Blank")
+
+[node name="Turn0" type="Control" parent="History"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="History/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("History0")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="History/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selHistory0")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="History/Turn0"]
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("markHistory")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="History/Turn0"]
+offset_left = 69.0
+offset_top = 20.0
+offset_right = 189.0
+offset_bottom = 80.0
+mouse_filter = 2
 text = "Run History"
-theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn1" type="Control" parent="History"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="History/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("History1")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="History/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selHistory1")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="History/Turn1"]
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("markHistory")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="History/Turn1"]
+offset_left = 69.0
+offset_top = 20.0
+offset_right = 189.0
+offset_bottom = 80.0
+mouse_filter = 2
+text = "Run History"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn2" type="Control" parent="History"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="History/Turn2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("History2")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="History/Turn2"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selHistory2")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="History/Turn2"]
+offset_left = 26.0
+offset_top = 134.0
+offset_right = 58.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("markHistory")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="History/Turn2"]
+offset_left = 69.0
+offset_top = 120.0
+offset_right = 189.0
+offset_bottom = 180.0
+mouse_filter = 2
+text = "Run History"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn3" type="Control" parent="History"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = true
+
+[node name="Surface" type="TextureRect" parent="History/Turn3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("History3")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="History/Turn3"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selHistory3")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="History/Turn3"]
+offset_left = 26.0
+offset_top = 134.0
+offset_right = 58.0
+offset_bottom = 166.0
+mouse_filter = 2
+texture = ExtResource("markHistory")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="History/Turn3"]
+offset_left = 69.0
+offset_top = 120.0
+offset_right = 189.0
+offset_bottom = 180.0
+mouse_filter = 2
+text = "Run History"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Settings" type="Button" parent="."]
-script = ExtResource("feedback_button")
-offset_left = 516.0
-offset_top = 454.0
-offset_right = 764.0
-offset_bottom = 500.0
+offset_left = 640.0
+offset_top = 396.0
+offset_right = 840.0
+offset_bottom = 496.0
+mouse_filter = 2
+flat = true
+shortcut_feedback = false
+theme_override_styles/normal = SubResource("Blank")
+theme_override_styles/hover = SubResource("Blank")
+theme_override_styles/pressed = SubResource("Blank")
+theme_override_styles/focus = SubResource("Blank")
+theme_override_styles/disabled = SubResource("Blank")
+
+[node name="Turn0" type="Control" parent="Settings"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+visible = true
+
+[node name="Surface" type="TextureRect" parent="Settings/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("Settings0")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Settings/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("selSettings0")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Settings/Turn0"]
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("markSettings")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Settings/Turn0"]
+offset_left = 69.0
+offset_top = 20.0
+offset_right = 189.0
+offset_bottom = 80.0
+mouse_filter = 2
 text = "Settings"
-theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turn1" type="Control" parent="Settings"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 200.0
+mouse_filter = 2
+visible = false
+
+[node name="Surface" type="TextureRect" parent="Settings/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("Settings1")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Settings/Turn1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("selSettings1")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Settings/Turn1"]
+offset_left = 34.0
+offset_top = 65.0
+offset_right = 66.0
+offset_bottom = 97.0
+mouse_filter = 2
+texture = ExtResource("markSettings")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Settings/Turn1"]
+offset_left = 0.0
+offset_top = 107.0
+offset_right = 100.0
+offset_bottom = 141.0
+mouse_filter = 2
+text = "Settings"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Quit" type="Button" parent="."]
-script = ExtResource("feedback_button")
-offset_left = 516.0
-offset_top = 510.0
-offset_right = 764.0
-offset_bottom = 556.0
+offset_left = 840.0
+offset_top = 496.0
+offset_right = 940.0
+offset_bottom = 596.0
+mouse_filter = 2
+flat = true
+shortcut_feedback = false
+theme_override_styles/normal = SubResource("Blank")
+theme_override_styles/hover = SubResource("Blank")
+theme_override_styles/pressed = SubResource("Blank")
+theme_override_styles/focus = SubResource("Blank")
+theme_override_styles/disabled = SubResource("Blank")
+
+[node name="Turn0" type="Control" parent="Quit"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+visible = true
+
+[node name="Surface" type="TextureRect" parent="Quit/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("Quit0")
+expand_mode = 1
+
+[node name="Outline" type="TextureRect" parent="Quit/Turn0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("selQuit0")
+expand_mode = 1
+visible = false
+
+[node name="Mark" type="TextureRect" parent="Quit/Turn0"]
+offset_left = 34.0
+offset_top = 18.0
+offset_right = 66.0
+offset_bottom = 50.0
+mouse_filter = 2
+texture = ExtResource("markQuit")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Quit/Turn0"]
+offset_left = 0.0
+offset_top = 57.0
+offset_right = 100.0
+offset_bottom = 91.0
+mouse_filter = 2
 text = "Quit"
-theme_type_variation = &"RetroCompact"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.949, 0.937, 0.914, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Version" type="Button" parent="."]
 layout_mode = 1
@@ -165,6 +918,7 @@ flat = true
 script = ExtResource("feedback_button")
 
 [node name="UpdateStatus" type="Control" parent="."]
+z_index = 5
 visible = false
 layout_mode = 1
 anchors_preset = 15

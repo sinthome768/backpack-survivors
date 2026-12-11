@@ -50,5 +50,6 @@ if ($UsePreviousRelease) {
 }
 
 & $Vpk pack -u BackpackSurvivors -v $version -p $gameDir -o $packageDir `
+    --icon (Join-Path $repoRoot 'assets/pack/Backpack.ico') `
     --runtime win-x64 --mainExe BackpackSurvivorsLauncher.exe --packTitle 'Backpack Survivors'
 if ($LASTEXITCODE -ne 0) { throw 'Velopack packaging failed.' }

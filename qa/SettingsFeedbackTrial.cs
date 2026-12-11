@@ -33,6 +33,7 @@ public partial class SettingsFeedbackTrial : Node
             GD.PushError(error.ToString());
             exit = 1;
         }
+        game.GetNode<AudioStreamPlayer>("Feedback/Confirm").Stop();
         await game.StopMusicForExit();
         game.QueueFree();
         await ToSignal(tree, SceneTree.SignalName.ProcessFrame);

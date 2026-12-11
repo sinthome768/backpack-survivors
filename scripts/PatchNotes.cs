@@ -9,6 +9,11 @@ public partial class PatchNotes : Control
 
     private static readonly Release[] Releases =
     [
+        new("v0.1.6", "2026-12-11", "Backpack menu and new icon",
+            "The main menu is now a 6×4 backpack. Click a module to select it, then click it again to open it. Drag to move it. Press R or right-click to rotate." +
+            "\nStars twinkle over a rocky plain. A ringed planet slowly brightens and dims as three bugs crawl across the ground.",
+            "—",
+            "The Windows game, launcher and installer now share a colorful backpack icon."),
         new("v0.1.5", "2026-12-11", "Patch notes and automatic updates",
             "Select the version in the bottom right of the main menu to read current and past patch notes.",
             "Fixed module icons shifting on hover when there were no stats to show.",

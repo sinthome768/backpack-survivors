@@ -80,7 +80,7 @@ public partial class Main : Control
     private AudioStreamPlayer _crawlerHit = null!, _armorHit = null!;
     private bool _changingPage;
     private bool _quitting;
-    private bool InputLocked => _changingPage || _quitting || _researchMotion.IsPlaying();
+    internal bool InputLocked => _changingPage || _quitting || _researchMotion.IsPlaying();
     private Label _timer = null!;
     private int _lastBatchStart = -1;
     private int _batchesSpawned;
@@ -140,6 +140,12 @@ public partial class Main : Control
         _crawlerHit = GetNode<AudioStreamPlayer>("Feedback/CrawlerHit");
         _armorHit = GetNode<AudioStreamPlayer>("Feedback/ArmorHit");
         var hoverSound = GetNode<AudioStreamPlayer>("Feedback/Hover");
+        var menu = GetNode<PackMenu>("MainMenu");
+        menu.Hovered += () =>
+        {
+            if (!InputLocked && !hoverSound.Playing) hoverSound.Play();
+        };
+        menu.Confirmed += () => { if (!InputLocked) _confirmSound.Play(); };
         foreach (var button in FindChildren("*", "Button").OfType<FeedbackButton>())
         {
             button.Hovered += () =>
