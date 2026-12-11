@@ -326,8 +326,52 @@ public partial class Main : Control
         BindStudies("GardenerStudies", GardenerPlants.Research.Keys, _gardenStudies);
         GetNode<GardenGrowthPreview>("Shop/GardenGrowthPreview").Game = this;
         ShowMenu();
-        if (DisplayServer.GetName() == "headless" && OS.GetCmdlineUserArgs().Contains("--release-smoke"))
-            VerifyReleaseVersion();
+        if (DisplayServer.GetName() == "headless")
+        {
+            var args = OS.GetCmdlineUserArgs();
+            if (args.Contains("--release-smoke"))
+                VerifyReleaseVersion();
+            else if (args.Contains("--release-update-smoke"))
+                VerifyReleaseUpdate();
+        }
+    }
+
+    private async void VerifyReleaseUpdate()
+    {
+        var panel = GetNode<MenuUpdateStatus>("MainMenu/UpdateStatus");
+        var play = GetNode<Button>("MainMenu/Play");
+        var percentage = panel.GetNode<Label>("%UpdatePercentage");
+        string last = "";
+        ulong deadline = Time.GetTicksMsec() + 180_000;
+        while (Time.GetTicksMsec() < deadline)
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            if (!panel.IsVisibleInTree()) continue;
+
+            var progress = percentage.IsVisibleInTree() ? $" {percentage.Text}" : "";
+            var state = panel.Message + progress;
+            if (state != last)
+                GD.Print($"Release update state: {state}");
+            last = state;
+
+            if (panel.Message == "Patch Notes")
+            {
+                var version = panel.GetNode<Label>("%UpdateNotesVersion").Text;
+                var sections = panel.GetNode<Control>("%UpdateNotes/Inset/Sections");
+                if (!play.Disabled || version != GetNode<Button>("MainMenu/Version").Text ||
+                    sections.GetChildCount() != 3)
+                    break;
+                panel.GetNode<Button>("%UpdateContinue").EmitSignal(Button.SignalName.Pressed);
+                if (panel.Visible || play.Disabled)
+                    break;
+                GD.Print($"Release update passed: {version} patch notes, Start enabled after Continue");
+                QuitGame();
+                return;
+            }
+            if (panel.Message == "Update failed") break;
+        }
+        GD.PushError("Release update did not reach and dismiss the version's patch notes.");
+        GetTree().Quit(1);
     }
 
     private async void VerifyReleaseVersion()

@@ -13,12 +13,15 @@ public partial class MenuUpdateStatus : Control
     private const string RestartArgument = "--backpack-update-from=";
 
     [Export] public StyleBox FilledSegment { get; set; } = null!;
+    [Export] public PackedScene NotesSection { get; set; } = null!;
 
     private Button[] _menuButtons = [];
     private Label _status = null!;
     private Control _progress = null!;
     private Panel[] _segments = [];
     private Label _percentage = null!;
+    private ScrollContainer _notes = null!;
+    private Label _notesVersion = null!;
     private Button _quit = null!;
     private Button _continue = null!;
     private int _percent;
@@ -37,6 +40,8 @@ public partial class MenuUpdateStatus : Control
         _progress = GetNode<Control>("%UpdateProgress");
         _segments = GetNode<Control>("%UpdateSegments").GetChildren().OfType<Panel>().ToArray();
         _percentage = GetNode<Label>("%UpdatePercentage");
+        _notes = GetNode<ScrollContainer>("%UpdateNotes");
+        _notesVersion = GetNode<Label>("%UpdateNotesVersion");
         _quit = GetNode<Button>("%UpdateQuit");
         _continue = GetNode<Button>("%UpdateContinue");
         _menuButtons = GetParent().GetChildren().OfType<Button>().Where(button => !button.Disabled).ToArray();
@@ -53,19 +58,27 @@ public partial class MenuUpdateStatus : Control
             var source = new SimpleWebSource(FeedUrl, timeout: 0.5);
             var locator = new WindowsVelopackLocator(processImpl: null, customLog: null);
             var updater = new UpdateManager(source, locator: locator);
-            if (!updater.IsInstalled)
+            if (updater.CurrentVersion is not { } installedVersion)
                 return;
 
             string? restartFrom = OS.GetCmdlineUserArgs()
                 .FirstOrDefault(arg => arg.StartsWith(RestartArgument, StringComparison.Ordinal));
             if (restartFrom != null)
             {
-                if (restartFrom == RestartArgument + updater.CurrentVersion)
+                if (SemanticVersion.TryParse(restartFrom[RestartArgument.Length..], out var previousVersion) &&
+                    installedVersion > previousVersion)
+                    ShowUpdatedNotes(installedVersion);
+                else
                     ShowFailure();
                 return;
             }
+            if (Environment.GetEnvironmentVariable("BACKPACK_SURVIVORS_UPDATE_RESTART") == "1")
+            {
+                ShowUpdatedNotes(installedVersion);
+                return;
+            }
 
-            ShowDialog("Checking for updates");
+            ShowDialog("Connecting");
             _quit.GrabFocus(hideFocus: true);
             _checking = true;
             DrawSegments(0, 1);
@@ -88,13 +101,14 @@ public partial class MenuUpdateStatus : Control
 
             SetProcess(false);
             ShowProgress(100);
-            _status.Text = "Installing update";
-            _quit.Disabled = true;
+            _status.Text = "Update complete, restarting";
+            _quit.Hide();
+            await ToSignal(GetTree().CreateTimer(1.0, ignoreTimeScale: true), SceneTreeTimer.SignalName.Timeout);
 
             // Leave both Windows executables in the install directory closed during replacement.
             GetParent().GetParent<Main>().QuitForUpdate(() =>
                 UpdateExe.Apply(locator, update.TargetFullRelease, silent: true, waitPid: launcherPid,
-                    restart: true, restartArgs: RestartArguments(updater.CurrentVersion!.ToString())));
+                    restart: true, restartArgs: RestartArguments(installedVersion.ToString())));
         }
         catch (Exception error)
         {
@@ -146,13 +160,27 @@ public partial class MenuUpdateStatus : Control
         Show();
     }
 
-    private void ShowFailure()
+    private void ShowUpdatedNotes(SemanticVersion installedVersion)
+    {
+        if (PatchNotes.FindRelease($"v{installedVersion}") is not { } release)
+            return;
+        PatchNotes.FillSections(_notes.GetNode<VBoxContainer>("Inset/Sections"), NotesSection, release);
+        _notes.ScrollVertical = 0;
+        _notesVersion.Text = release.Version;
+        _notesVersion.Show();
+        _notes.Show();
+        ShowDismissibleDialog("Patch Notes");
+    }
+
+    private void ShowFailure() => ShowDismissibleDialog("Update failed");
+
+    private void ShowDismissibleDialog(string message)
     {
         SetProcess(false);
         _progress.Hide();
         _quit.Hide();
         _continue.Show();
-        ShowDialog("Update failed");
+        ShowDialog(message);
         _continue.GrabFocus(hideFocus: true);
     }
 

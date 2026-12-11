@@ -41,12 +41,9 @@ if (!(Get-ChildItem -LiteralPath $gameDir -Recurse -Filter 'BackpackSurvivors.dl
 if ($LASTEXITCODE -ne 0) { throw 'Launcher build failed.' }
 
 if ($UsePreviousRelease) {
-    $previous = & gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName'
-    if ($LASTEXITCODE -ne 0) { throw 'Could not read previous GitHub releases.' }
-    if ($previous) {
-        & $Vpk download github --repoUrl 'https://github.com/sinthome768/backpack-survivors' -o $packageDir
-        if ($LASTEXITCODE -ne 0) { throw 'Could not download the previous update package.' }
-    }
+    & $Vpk download http --url 'https://github.com/sinthome768/backpack-survivors/releases/latest/download/' `
+        --allowEmptyChannel -o $packageDir
+    if ($LASTEXITCODE -ne 0) { throw 'Could not download the previous update package.' }
 }
 
 & $Vpk pack -u BackpackSurvivors -v $version -p $gameDir -o $packageDir `

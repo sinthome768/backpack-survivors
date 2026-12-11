@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/FeedbackButton.cs" id="feedback_button"]
 [ext_resource type="Script" path="res://scripts/PackMenu.cs" id="menu"]
 [ext_resource type="Script" path="res://scripts/MenuUpdateStatus.cs" id="update_status"]
+[ext_resource type="PackedScene" path="res://scenes/PatchSection.tscn" id="update_notes_section"]
 [ext_resource type="Theme" path="res://scenes/RetroInterfaceTheme.tres" id="theme"]
 [ext_resource type="PackedScene" path="res://scenes/MenuLandscape.tscn" id="landscape"]
 [ext_resource type="Texture2D" path="res://assets/pack/satchel.png" id="satchel"]
@@ -928,6 +929,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("update_status")
 FilledSegment = SubResource("UpdateFill")
+NotesSection = ExtResource("update_notes_section")
 
 [node name="Backdrop" type="ColorRect" parent="UpdateStatus"]
 layout_mode = 1
@@ -958,11 +960,25 @@ layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="UpdateMessage" type="Label" parent="UpdateStatus/Center/Panel/Contents"]
+[node name="Heading" type="HBoxContainer" parent="UpdateStatus/Center/Panel/Contents"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="UpdateMessage" type="Label" parent="UpdateStatus/Center/Panel/Contents/Heading"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+
+[node name="UpdateNotesVersion" type="Label" parent="UpdateStatus/Center/Panel/Contents/Heading"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+auto_translate_mode = 2
+theme_override_colors/font_color = Color(0.79, 0.73, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
 
 [node name="UpdateProgress" type="HBoxContainer" parent="UpdateStatus/Center/Panel/Contents"]
 unique_name_in_owner = true
@@ -1088,6 +1104,23 @@ auto_translate_mode = 2
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="UpdateNotes" type="ScrollContainer" parent="UpdateStatus/Center/Panel/Contents"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(620, 312)
+layout_mode = 2
+focus_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Inset" type="MarginContainer" parent="UpdateStatus/Center/Panel/Contents/UpdateNotes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 12
+
+[node name="Sections" type="VBoxContainer" parent="UpdateStatus/Center/Panel/Contents/UpdateNotes/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 18
 
 [node name="UpdateQuit" type="Button" parent="UpdateStatus/Center/Panel/Contents"]
 unique_name_in_owner = true

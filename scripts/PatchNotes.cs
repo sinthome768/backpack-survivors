@@ -5,13 +5,18 @@ public partial class PatchNotes : Control
     [Export] public PackedScene VersionScene { get; set; } = null!;
     [Export] public PackedScene SectionScene { get; set; } = null!;
 
-    private record Release(string Version, string Date, string Title, string Content, string Fixes, string Improvements);
+    internal sealed record Release(string Version, string Date, string Title, string Content, string Fixes, string Improvements);
 
     private static readonly Release[] Releases =
     [
+        new("v0.1.7", "2026-12-11", "Update progress and patch notes",
+            "The game shows this version's patch notes after a successful update.",
+            "—",
+            "Improved automatic update progress messages." +
+            "\nThe Windows game, launcher and installer now use the Engineer portrait as their icon."),
         new("v0.1.6", "2026-12-11", "Backpack menu and new icon",
             "The main menu is now a 6×4 backpack. Click a module to select it, then click it again to open it. Drag to move it. Press R or right-click to rotate." +
-            "\nStars twinkle over a rocky plain. A ringed planet slowly brightens and dims as three bugs crawl across the ground.",
+            "\nImproved background visuals.",
             "—",
             "The Windows game, launcher and installer now share a colorful backpack icon."),
         new("v0.1.5", "2026-12-11", "Patch notes and automatic updates",
@@ -71,25 +76,34 @@ public partial class PatchNotes : Control
         Display(Releases[0]);
     }
 
+    internal static Release? FindRelease(string version) =>
+        System.Array.Find(Releases, release => release.Version == version);
+
     private void Display(Release release)
     {
         GetNode<Label>("Paper/Heading").Text = release.Title;
-        foreach (var child in _sections.GetChildren())
-        {
-            _sections.RemoveChild(child);
-            child.QueueFree();
-        }
-        AddSection("Content Updates", release.Content);
-        AddSection("Bug Fixes", release.Fixes);
-        AddSection("Quality of Life", release.Improvements);
+        FillSections(_sections, SectionScene, release);
         GetNode<ScrollContainer>("Paper/Scroll").ScrollVertical = 0;
     }
 
-    private void AddSection(string topic, string body)
+    internal static void FillSections(VBoxContainer sections, PackedScene sectionScene, Release release)
     {
-        var section = SectionScene.Instantiate<VBoxContainer>();
-        section.GetNode<Label>("Topic").Text = topic;
-        section.GetNode<Label>("Body").Text = body;
-        _sections.AddChild(section);
+        foreach (var child in sections.GetChildren())
+        {
+            sections.RemoveChild(child);
+            child.QueueFree();
+        }
+
+        AddSection("Content Updates", release.Content);
+        AddSection("Bug Fixes", release.Fixes);
+        AddSection("Quality of Life", release.Improvements);
+
+        void AddSection(string topic, string body)
+        {
+            var section = sectionScene.Instantiate<VBoxContainer>();
+            section.GetNode<Label>("Topic").Text = topic;
+            section.GetNode<Label>("Body").Text = body;
+            sections.AddChild(section);
+        }
     }
 }
