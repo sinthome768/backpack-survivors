@@ -43,6 +43,14 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Use the selected workflow's release script for a manual retry
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          git fetch --no-tags --depth=1 origin $env:GITHUB_SHA
+          git restore --source=$env:GITHUB_SHA -- release/Build-Windows.ps1
+
       - name: Install Godot .NET and Windows export template
         shell: pwsh
         run: |
